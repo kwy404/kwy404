@@ -38,7 +38,7 @@ export function termIsland(I) {
         case 'orgs': return [(I.topOrgs || []).join(' · ')]
         case 'projects': return (I.projects || []).map((p) => '• ' + p)
         case 'stack': return (I.stackLines || [])
-        case 'contact': return ['thekaway404@gmail.com', 'linkedin.com/in/alexandre-silva-173687256', 'github.com/kwy404']
+        case 'contact': return ['thekaway404@gmail.com', 'linkedin.com/in/alexandre-kohler-173687256', 'github.com/kwy404']
         case 'lang': {
           const l = (arg || '').slice(0, 2).toLowerCase()
           if (!['en', 'pt', 'es', 'ja'].includes(l)) return { c: 'er', s: 'lang en | pt | es | ja' }
@@ -46,7 +46,7 @@ export function termIsland(I) {
           location.href = (document.documentElement.dataset.base || '/') + (l === 'en' ? '' : l + '/'); return '...'
         }
         case 'open': {
-          const map = { github: GH, linkedin: 'https://www.linkedin.com/in/alexandre-silva-173687256/', prs: (I.contribUrl || 'contributions.html'), voodoo: 'https://kwy404.github.io/Voodoo.js/', monsoon: 'https://kwy404.github.io/monsoon/', glyphfox: 'https://kwy404.github.io/glyphfox/' }
+          const map = { github: GH, linkedin: 'https://www.linkedin.com/in/alexandre-kohler-173687256/', prs: (I.contribUrl || 'contributions.html'), voodoo: 'https://kwy404.github.io/Voodoo.js/', monsoon: 'https://kwy404.github.io/monsoon/', glyphfox: 'https://kwy404.github.io/glyphfox/' }
           const u = map[(arg || '').toLowerCase()]; if (!u) return { c: 'er', s: 'open github | linkedin | prs | voodoo | monsoon | glyphfox' }
           location.href = u; return '...'
         }

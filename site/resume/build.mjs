@@ -15,8 +15,8 @@ const I18N = JSON.parse(fs.readFileSync(path.join(HERE, 'i18n.json'), 'utf8'));
 const MERGED = fs.readFileSync(path.join(ROOT, 'MERGED.md'), 'utf8');
 const README = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
 
-const PRS = 215;
-const ORGS = 59;
+const PRS = 225;
+const ORGS = 61;
 
 // ---------- colors and sizes ----------
 const ACCENT = '#6d5dfc';
@@ -28,7 +28,7 @@ const RULE = '#e4e2f5';
 const LINKS = {
   email: 'thekaway404@gmail.com',
   github: 'https://github.com/kwy404',
-  linkedin: 'https://www.linkedin.com/in/alexandre-silva-173687256/',
+  linkedin: 'https://www.linkedin.com/in/alexandre-kohler-173687256/',
   portfolio: 'https://kwy404.github.io/kwy404/',
   whatsapp: 'https://wa.me/5547999500474',
   merged: 'https://github.com/kwy404/kwy404/blob/main/MERGED.md',
@@ -271,7 +271,7 @@ function build(lang) {
   const contacts = [
     { text: LINKS.email, link: 'mailto:' + LINKS.email },
     { text: 'WhatsApp +55 47 99950-0474', link: LINKS.whatsapp },
-    { text: 'linkedin.com/in/alexandre-silva-173687256', link: LINKS.linkedin },
+    { text: 'linkedin.com/in/alexandre-kohler-173687256', link: LINKS.linkedin },
     { text: 'github.com/kwy404', link: LINKS.github },
     { text: 'kwy404.github.io/kwy404', link: LINKS.portfolio + (lang === 'en' ? '' : lang + '/') },
   ];

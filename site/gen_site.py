@@ -20,7 +20,11 @@ ROOT = os.path.dirname(HERE)
 DOCS = os.path.join(ROOT, 'docs')
 sys.path.insert(0, HERE)
 from i18n import I18N  # noqa: E402
+from hire_i18n import SEO, HIRE, BIG  # noqa: E402
 import art  # noqa: E402
+
+for _l, _v in SEO.items():
+    I18N[_l].update(_v)
 
 SITE = 'https://kwy404.github.io'
 BASE = '/kwy404/'
@@ -31,11 +35,14 @@ HOME = {'en': '', 'pt': 'pt/', 'es': 'es/', 'ja': 'ja/'}
 CONTRIB = {'en': 'contributions/', 'pt': 'pt/contribuicoes/', 'es': 'es/contribuciones/', 'ja': 'ja/contributions/'}
 TODAY = date.today().isoformat()
 GH = 'https://github.com/kwy404'
-LINKEDIN = 'https://www.linkedin.com/in/alexandre-silva-173687256/'
+LINKEDIN = 'https://www.linkedin.com/in/alexandre-kohler-173687256/'
 WA = 'https://wa.me/5547999500474'
 PHONE = '+55 47 99950-0474'
 EMAIL = 'thekaway404@gmail.com'
 ZUPTE = 'https://zupte.com'
+ZUPTE_ME = 'https://kwy404.zupte.com'
+NPM = 'https://www.npmjs.com/~kwy404'
+INDEXNOW_KEY = open(os.path.join(HERE, 'indexnow.key'), encoding='utf-8').read().strip()
 VOODOO_CDN = 'https://cdn.jsdelivr.net/npm/voodoojs@1.1.0/dist/voodoo.core.min.js'
 MONSOON_CDN = 'https://cdn.jsdelivr.net/npm/monsooncss@0.2.0/dist/monsoon.min.css'
 OG_IMG = ABS + 'assets/og.png'
@@ -264,6 +271,10 @@ def org_url(lang, o):
     return BASE + CONTRIB[lang] + o['slug'] + '/'
 
 
+def hire_url(lang):
+    return BASE + HIRE[lang]['path']
+
+
 def resume(lang):
     return BASE + 'resume/Alexandre-Kohler-Resume-%s.pdf' % lang
 
@@ -342,12 +353,19 @@ HEAD_JS = ("(function(d){d.classList.remove('no-js');try{var n=navigator,c=n.con
 def person_ld(lang):
     knows = [i for g in STACK for i in g['items']]
     return {
-        '@type': 'Person', '@id': ABS + '#person', 'name': 'Alexandre Kohler', 'alternateName': 'kwy404',
+        '@type': 'Person', '@id': ABS + '#person', 'name': 'Alexandre Kohler', 'givenName': 'Alexandre', 'familyName': 'Kohler',
+        'alternateName': ['kwy404'],
         'jobTitle': 'Senior Full Stack Software Engineer', 'email': 'mailto:' + EMAIL, 'telephone': '+55 47 99950-0474',
         'url': ABS, 'image': ABS + 'assets/avatar.jpg',
+        'description': 'Senior Full Stack Software Engineer in Brusque, Brazil, founder of Zupte, open source contributor with %d merged pull requests in %d organizations. Available for remote freelance, contract and full-time work.' % (N_PRS, N_ORGS),
         'address': {'@type': 'PostalAddress', 'addressLocality': 'Brusque', 'addressRegion': 'SC', 'addressCountry': 'BR'},
-        'sameAs': [GH, LINKEDIN, WA], 'knowsAbout': knows, 'knowsLanguage': ['pt-BR', 'en', 'es'],
+        'homeLocation': {'@type': 'Place', 'name': 'Brusque, Santa Catarina, Brazil'},
+        'sameAs': [GH, LINKEDIN, ZUPTE, ZUPTE_ME, NPM], 'knowsAbout': knows, 'knowsLanguage': ['pt-BR', 'en', 'es'],
+        'hasOccupation': {'@type': 'Occupation', 'name': 'Senior Full Stack Software Engineer',
+                          'occupationLocation': {'@type': 'Country', 'name': 'Brazil'}, 'skills': ', '.join(knows)},
         'worksFor': {'@id': ZUPTE + '/#org'},
+        'contactPoint': {'@type': 'ContactPoint', 'contactType': 'hiring and projects', 'email': EMAIL, 'telephone': '+55 47 99950-0474',
+                         'url': ABS + HIRE['en']['path'], 'availableLanguage': ['Portuguese', 'English', 'Spanish']},
     }
 
 
@@ -391,7 +409,12 @@ def head(lang, title, desc, path, alts, css, js, ld, root=False, noindex=False):
         for l in LANGS:
             h.append('<link rel="alternate" hreflang="%s" href="%s">' % (HREFLANG[l], esc(SITE + alts[l])))
         h.append('<link rel="alternate" hreflang="x-default" href="%s">' % esc(SITE + alts['en']))
-    h += ['<meta property="og:type" content="%s">' % ('profile' if root or path in [BASE + HOME[l] for l in LANGS] else 'website'),
+    is_profile = root or path in [BASE + HOME[l] for l in LANGS]
+    h += ['<meta property="og:type" content="%s">' % ('profile' if is_profile else 'website')]
+    if is_profile:
+        h += ['<meta property="profile:first_name" content="Alexandre">', '<meta property="profile:last_name" content="Kohler">',
+              '<meta property="profile:username" content="kwy404">']
+    h += [
           '<meta property="og:site_name" content="Alexandre Kohler (kwy404)">',
           '<meta property="og:title" content="%s">' % esc(title),
           '<meta property="og:description" content="%s">' % esc(desc),
@@ -411,7 +434,8 @@ def head(lang, title, desc, path, alts, css, js, ld, root=False, noindex=False):
           '<link rel="icon" href="%sassets/favicon.svg" type="image/svg+xml">' % BASE,
           '<link rel="icon" href="%sassets/favicon-32.png" sizes="32x32" type="image/png">' % BASE,
           '<link rel="apple-touch-icon" href="%sassets/apple-touch-icon.png">' % BASE,
-          '<link rel="manifest" href="%ssite.webmanifest">' % BASE]
+          '<link rel="manifest" href="%ssite.webmanifest">' % BASE,
+          '<link rel="me" href="%s">' % GH, '<link rel="me" href="%s">' % LINKEDIN]
     if lang != 'ja':
         h += ['<link rel="preconnect" href="https://fonts.googleapis.com">',
               '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
@@ -449,6 +473,7 @@ def nav(lang, alts, on_home):
     links = [('#work', n['work']), ('#founder', X(lang, 'nav_founder')), ('#projects', n['projects']), ('#stack', n['stack']), ('#contact', n['contact'])]
     a = ''.join('<a href="%s%s" @click="go()">%s</a>' % (pre, h, esc(t)) for h, t in links)
     a += '<a href="%s" @click="go()">%s</a>' % (BASE + CONTRIB[lang], esc(n['all_prs']))
+    a += '<a class="hire-l" href="%s" @click="go()">%s</a>' % (hire_url(lang), esc(HIRE[lang]['nav']))
     return ('<a class="skip" href="#main">%s</a>\n'
             '<header class="nav" v-data="nav()" @keydown.esc="lang = false">'
             '<div class="wrap nav-in">'
@@ -487,12 +512,28 @@ def footer(lang, alts):
             '<div class="built"><span>%s</span>%s</div>'
             '<nav class="foot-l" aria-label="%s">%s</nav>'
             '</div>'
+            '%s'
             '<div class="foot mt-4"><span>&copy; %s %s</span>'
             '<span class="hint">%s</span>'
             '<span class="sig">kwy404</span></div>'
             '</div></footer>') % (
-        esc(I['footer_built']), built, esc(X(lang, 'langs')), langs, date.today().year, esc(I['footer_rights']),
+        esc(I['footer_built']), built, esc(X(lang, 'langs')), langs, foot_contact(lang), date.today().year, esc(I['footer_rights']),
         esc(I['footer_hint']).replace('/', '<kbd>/</kbd>', 1), )
+
+
+def foot_contact(lang):
+    H = HIRE[lang]
+    E = EXTRA[lang]
+    links = [
+        ('<a href="mailto:%s">%s%s</a>' % (EMAIL, icon('mail', 'gi sm'), EMAIL)),
+        ('<a href="%s" rel="me noopener">%s%s</a>' % (LINKEDIN, icon('brand-linkedin', 'gi sm'), esc(E['linkedin']))),
+        ('<a href="%s" rel="noopener">%s%s</a>' % (WA, icon('smartphone', 'gi sm'), esc(E['whatsapp']))),
+        ('<a href="%s" rel="me noopener">%s%s</a>' % (GH, icon('brand-github', 'gi sm'), esc(E['github']))),
+        ('<a href="%s" rel="noopener">%s%s (zupte.com)</a>' % (ZUPTE, icon('rocket', 'gi sm'), esc(H['foot_founder']))),
+        ('<a class="hire-l" href="%s">%s%s</a>' % (hire_url(lang), icon('send', 'gi sm'), esc(H['nav']))),
+    ]
+    return ('<div class="foot foot-c mt-4"><b>Alexandre Kohler (kwy404)</b><nav class="foot-l" aria-label="%s">%s</nav></div>' % (
+        esc(H['foot_contact']), ''.join(links)))
 
 
 def i18n_json(lang):
@@ -547,10 +588,11 @@ def home_body(lang):
     s.append('<section class="hero" id="top" v-pre><div class="wrap hero-g">'
              '<div>'
              '<span class="pill"><span class="dot"><i></i></span><b>%s</b></span>'
-             '<h1>%s <span class="gt">%s</span></h1>'
+             '<h1><span class="h1-name">%s</span> %s <span class="gt">%s</span></h1>'
              '<p class="lead">%s</p>'
              '<div class="cta">'
-             '<a class="btn pri" href="#contact">%s%s</a>'
+             '<a class="btn pri" href="%s">%s%s</a>'
+             '<a class="btn" href="#contact">%s%s</a>'
              '<a class="btn" href="%s" rel="me noopener">%s%s</a>'
              '<a class="btn" href="%s" download>%s%s</a>'
              '</div>'
@@ -563,7 +605,8 @@ def home_body(lang):
              '</div></div>'
              '<div class="art">%s</div>'
              '</div></section>' % (
-                 esc(I['pill']), esc(I['h1_a']), esc(I['h1_b']), T(lang, 'lead'),
+                 esc(I['pill']), esc(I['h1_name']), esc(I['h1_a']), esc(I['h1_b']), T(lang, 'lead'),
+                 hire_url(lang), icon('briefcase', 'gi sm'), esc(HIRE[lang]['nav']),
                  icon('mail', 'gi sm'), esc(I['cta_contact']), GH, icon('brand-github', 'gi sm'), esc(I['cta_github']),
                  resume(lang), icon('book', 'gi sm'), esc(E['resume']),
                  esc(I['cta_terminal']).replace('/', '<kbd>/</kbd>', 1),
@@ -619,6 +662,17 @@ def home_body(lang):
         for ic, name, g in zip(STACK_ICONS, I['stack_groups'].values(), STACK))
     s.append('<section class="s" id="stack" v-pre><div class="wrap"><span class="eyebrow">%s %s</span><h2 class="rv">%s</h2><div class="stack">%s</div></div></section>' % (
         icon('layers', 'gi sm'), esc(I['stack_eyebrow']), esc(I['stack_title']), st))
+    # hire call to action
+    H = HIRE[lang]
+    s.append('<section class="s" id="hire" v-pre><div class="wrap"><div class="card spot hire-cta rv">'
+             '<div><span class="eyebrow">%s %s</span><h2>%s</h2><p>%s</p>'
+             '<div class="cta"><a class="btn pri" href="%s">%s%s</a><a class="btn" href="mailto:%s">%s%s</a></div></div>'
+             '<ul><li>%s<span><b>%s</b>%s</span></li><li>%s<span><b>%s</b>%s</span></li></ul>'
+             '</div></div></section>' % (
+                 icon('briefcase', 'gi sm'), esc(H['eyebrow']), esc(H['cta_title']), esc(H['cta_text']),
+                 hire_url(lang), esc(H['cta_btn']), icon('arrow-right', 'gi sm'), EMAIL, icon('mail', 'gi sm'), esc(H['cta_mail']),
+                 icon('rocket'), esc(H['paths'][0]['t']), esc(H['paths'][0]['d']),
+                 icon('users'), esc(H['paths'][1]['t']), esc(H['paths'][1]['d'])))
     # contact
     s.append('<section class="s" id="contact"><div class="wrap"><div class="contact">'
              '<span class="eyebrow" v-pre>%s %s</span><h2 v-pre>%s</h2><p class="sub" v-pre>%s</p>'
@@ -738,6 +792,91 @@ def org_body(lang, o):
         ''.join(repos), esc(E['related']), ''.join(org_card(lang, x) for x in rel),
         BASE + CONTRIB[lang], esc(E['all']), icon('arrow-right', 'gi sm'), BASE + HOME[lang], esc(I['back']))
 
+# ---------------------------------------------------------------- hire
+
+
+def hire_fill(lang, text):
+    return text.replace('{prs}', str(N_PRS)).replace('{orgs}', str(N_ORGS)).replace('{big}', BIG)
+
+
+def hire_body(lang):
+    I = I18N[lang]
+    H = HIRE[lang]
+    E = EXTRA[lang]
+    s = []
+    s.append('<div class="wrap" v-pre><ol class="crumbs"><li><a href="%s">%s</a></li><li aria-current="page">%s</li></ol>'
+             '<header class="page-h"><span class="eyebrow">%s %s</span><h1>%s</h1><p class="sub hire-lead">%s</p>'
+             '<div class="cta"><a class="btn pri" href="mailto:%s">%s%s</a><a class="btn" href="%s" rel="noopener">%s%s</a>'
+             '<a class="btn" href="%s" rel="me noopener">%s%s</a><a class="btn" href="%s" download>%s%s</a></div></header></div>' % (
+                 BASE + HOME[lang], esc(E['home']), esc(H['eyebrow']),
+                 icon('briefcase', 'gi sm'), esc(H['eyebrow']), esc(H['h1']), hire_fill(lang, H['lead']),
+                 EMAIL, icon('mail', 'gi sm'), EMAIL, WA, icon('smartphone', 'gi sm'), esc(E['whatsapp']),
+                 LINKEDIN, icon('brand-linkedin', 'gi sm'), esc(E['linkedin']), resume(lang), icon('book', 'gi sm'), esc(E['resume_short'])))
+    # two paths
+    cards = []
+    for ic, p in zip(['rocket', 'users'], H['paths']):
+        pts = ''.join('<li>%s%s</li>' % (icon('check', 'gi sm'), esc(x)) for x in p['pts'])
+        cards.append('<article class="card spot path"><span class="tile">%s</span><h3>%s</h3><p>%s</p><ul>%s</ul></article>' % (
+            icon(ic, 'gi lg'), esc(p['t']), esc(p['d']), pts))
+    s.append('<section class="s" id="paths" v-pre><div class="wrap"><h2>%s</h2><div class="paths">%s</div></div></section>' % (
+        esc(H['paths_title']), ''.join(cards)))
+    # services
+    svc_icons = ['server', 'layers', 'code', 'search', 'git-merge', 'wrench']
+    svc = ''.join('<article class="card svc-c"><h3>%s%s</h3><p>%s</p></article>' % (icon(ic, 'gi sm'), esc(x['t']), esc(x['d']))
+                  for ic, x in zip(svc_icons, H['svc']))
+    s.append('<section class="s" id="services" v-pre><div class="wrap"><h2>%s</h2><div class="svc">%s</div></div></section>' % (
+        esc(H['svc_title']), svc))
+    # stack and availability
+    st = ''.join('<div class="card"><h3>%s%s</h3><div class="chips">%s</div></div>' % (
+        icon(ic, 'gi sm'), esc(name), ''.join('<span class="chip">%s</span>' % esc(x) for x in g['items']))
+        for ic, name, g in zip(STACK_ICONS, I['stack_groups'].values(), STACK))
+    av = ''.join('<li>%s%s</li>' % (icon(ic, 'gi sm'), esc(x)) for ic, x in zip(['globe', 'map-pin', 'users', 'briefcase'], H['avail']))
+    s.append('<section class="s" id="stack" v-pre><div class="wrap"><h2>%s</h2><div class="stack">%s</div>'
+             '<h2 class="avail-h">%s</h2><ul class="avail">%s</ul></div></section>' % (
+                 esc(H['stack_title']), st, esc(H['avail_title']), av))
+    # proof
+    top = ''.join(org_card(lang, o) for o in ORGS_SORTED[:12])
+    s.append('<section class="s" id="proof" v-pre><div class="wrap"><h2>%s</h2><p class="sub">%s</p><div class="orgs">%s</div>'
+             '<p class="more"><a class="btn" href="%s">%s%s</a></p><p class="sub founder-note">%s</p></div></section>' % (
+                 esc(H['proof_title']), esc(hire_fill(lang, H['proof_text'])), top,
+                 BASE + CONTRIB[lang], esc(T(lang, 'orgs_more')), icon('arrow-right', 'gi sm'), H['founder']))
+    # faq
+    faq = ''.join('<details class="card faq-i"><summary>%s</summary><p>%s</p></details>' % (esc(f['q']), esc(f['a'])) for f in H['faq'])
+    s.append('<section class="s" id="faq" v-pre><div class="wrap"><h2>%s</h2><div class="faq">%s</div></div></section>' % (esc(H['faq_title']), faq))
+    # contact
+    s.append('<section class="s" id="contact" v-pre><div class="wrap"><div class="contact">'
+             '<span class="eyebrow">%s %s</span><h2>%s</h2><p class="sub">%s</p><div class="cta">'
+             '<a class="btn pri" href="mailto:%s">%s%s</a>'
+             '<a class="btn" href="%s" rel="noopener">%s%s %s</a>'
+             '<a class="btn" href="%s" rel="me noopener">%s%s</a>'
+             '<a class="btn" href="%s" rel="me noopener">%s%s</a>'
+             '</div></div></div></section>' % (
+                 icon('send', 'gi sm'), esc(I['contact_eyebrow']), esc(H['contact_title']), esc(H['contact_sub']),
+                 EMAIL, icon('mail', 'gi sm'), EMAIL, WA, icon('smartphone', 'gi sm'), esc(E['whatsapp']), esc(PHONE),
+                 LINKEDIN, icon('brand-linkedin', 'gi sm'), esc(E['linkedin']), GH, icon('brand-github', 'gi sm'), esc(E['github'])))
+    return '\n'.join(s)
+
+
+def hire_ld(lang):
+    H = HIRE[lang]
+    url = SITE + hire_url(lang)
+    return [person_ld(lang), zupte_ld(), website_ld(),
+            {'@type': 'WebPage', '@id': url + '#page', 'url': url, 'name': H['title'], 'description': H['desc'],
+             'inLanguage': HREFLANG[lang], 'isPartOf': {'@id': ABS + '#website'}, 'about': {'@id': ABS + '#person'},
+             'mainEntity': {'@id': ABS + '#service'}, 'dateModified': TODAY, 'primaryImageOfPage': OG_IMG},
+            {'@type': 'ProfessionalService', '@id': ABS + '#service', 'name': 'Alexandre Kohler (kwy404), Senior Full Stack Software Engineer',
+             'description': H['desc'], 'url': url, 'image': ABS + 'assets/avatar.jpg', 'email': EMAIL, 'telephone': '+55 47 99950-0474',
+             'address': {'@type': 'PostalAddress', 'addressLocality': 'Brusque', 'addressRegion': 'SC', 'addressCountry': 'BR'},
+             'areaServed': 'Worldwide', 'availableLanguage': ['Portuguese', 'English', 'Spanish'],
+             'founder': {'@id': ABS + '#person'}, 'employee': {'@id': ABS + '#person'},
+             'knowsAbout': [i for g in STACK for i in g['items']], 'serviceType': H['svc_type'],
+             'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': H['svc_title'], 'itemListElement': [
+                 {'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': x['t'], 'description': x['d']}} for x in H['svc']]},
+             'sameAs': [GH, LINKEDIN]},
+            {'@type': 'FAQPage', '@id': url + '#faq', 'inLanguage': HREFLANG[lang], 'mainEntity': [
+                {'@type': 'Question', 'name': f['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': f['a']}} for f in H['faq']]},
+            crumbs_ld([(EXTRA[lang]['home'], ABS + HOME[lang]), (H['eyebrow'], url)])]
+
 # ---------------------------------------------------------------- 404
 
 
@@ -748,7 +887,7 @@ def nf_page(css, js):
     body = ('<section class="lost" v-pre><div>%s<h1>%s</h1><p class="sub" style="margin:0 auto 28px">%s</p><div class="cta" style="justify-content:center">%s</div></div></section>') % (
         art.eye404_svg(), esc(I['nf_title']), esc(I['nf_text']), homes)
     alts = {l: BASE + HOME[l] for l in LANGS}
-    return '\n'.join([head('en', I['nf_title'] + ' | kwy404', I['nf_text'], BASE + '404.html', None, css, js, [person_ld('en'), website_ld()], noindex=True),
+    return '\n'.join([head('en', I['nf_title'] + ' | Alexandre Kohler (kwy404)', I['nf_text'], BASE + '404.html', None, css, js, [person_ld('en'), website_ld()], noindex=True),
                       '<body>', '<div class="bgfx" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div></div>', sprite(),
                       nav('en', alts, False), '<main id="main">', body, '</main>', footer('en', alts), term_island('en'), i18n_json('en'),
                       '</body>', '</html>', ''])
@@ -768,7 +907,7 @@ def write(path_url, content):
 
 def clean():
     for l in LANGS:
-        for d in [HOME[l], CONTRIB[l]]:
+        for d in [HOME[l], CONTRIB[l], HIRE[l]['path']]:
             if d:
                 p = os.path.join(DOCS, d)
                 if os.path.isdir(p):
@@ -861,6 +1000,12 @@ def main():
         ld.append(lst)
         pages.append(write(path, page(lang, title, T(lang, 'contrib_description'), path, contrib_alts, contrib_css, js, ld,
                                       contrib_body(lang), extra_scripts=search_scripts())))
+    # hire pages
+    hire_alts = {l: hire_url(l) for l in LANGS}
+    hire_css = [css['core'], css['sections'], css['contrib'], css['eggs']]
+    for lang in LANGS:
+        path = hire_url(lang)
+        pages.append(write(path, page(lang, HIRE[lang]['title'], HIRE[lang]['desc'], path, hire_alts, hire_css, js, hire_ld(lang), hire_body(lang))))
     # org pages
     for o in ORGS_SORTED:
         alts = {l: org_url(l, o) for l in LANGS}
@@ -883,13 +1028,13 @@ def main():
             ld.append(lst)
             pages.append(write(path, page(lang, title + ' | kwy404', desc, path, alts, contrib_css, js, ld, org_body(lang, o))))
     # sitemap
-    groups = [home_alts, contrib_alts] + [{l: org_url(l, o) for l in LANGS} for o in ORGS_SORTED]
+    groups = [home_alts, hire_alts, contrib_alts] + [{l: org_url(l, o) for l in LANGS} for o in ORGS_SORTED]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for gi, g in enumerate(groups):
         for l in LANGS:
             sm.append('<url><loc>%s</loc><lastmod>%s</lastmod><changefreq>%s</changefreq><priority>%s</priority>' % (
-                esc(SITE + g[l]), TODAY, 'weekly' if gi < 2 else 'monthly', '1.0' if gi == 0 else ('0.8' if gi == 1 else '0.6')))
+                esc(SITE + g[l]), TODAY, 'weekly' if gi < 3 else 'monthly', ['1.0', '0.9', '0.8'][gi] if gi < 3 else '0.6'))
             for l2 in LANGS:
                 sm.append('<xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (HREFLANG[l2], esc(SITE + g[l2])))
             sm.append('<xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % esc(SITE + g['en']))
@@ -898,6 +1043,11 @@ def main():
     open(os.path.join(DOCS, 'sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(sm) + '\n')
     open(os.path.join(DOCS, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\n\nSitemap: %ssitemap.xml\n' % ABS)
     open(os.path.join(DOCS, '.nojekyll'), 'w').write('')
+    # IndexNow key file (Bing, Yandex, Seznam, Naver); site/indexnow.sh sends the sitemap URLs after a push
+    for old in glob.glob(os.path.join(DOCS, '*.txt')):
+        if re.fullmatch(r'[0-9a-f]{32}\.txt', os.path.basename(old)):
+            os.remove(old)
+    open(os.path.join(DOCS, INDEXNOW_KEY + '.txt'), 'w').write(INDEXNOW_KEY)
     manifest = {'name': 'Alexandre Kohler (kwy404)', 'short_name': 'kwy404', 'description': T('en', 'description'),
                 'start_url': BASE, 'scope': BASE, 'display': 'standalone', 'background_color': '#050507', 'theme_color': '#050507',
                 'icons': [{'src': BASE + 'assets/icon-192.png', 'sizes': '192x192', 'type': 'image/png'},
