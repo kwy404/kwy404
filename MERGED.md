@@ -1,6 +1,6 @@
 # All merged pull requests
 
-219 merged pull requests in 59 organizations and community projects, grouped by organization.
+225 merged pull requests in 61 organizations and community projects, grouped by organization.
 
 Back to the [profile](https://github.com/kwy404).
 
@@ -48,13 +48,14 @@ Back to the [profile](https://github.com/kwy404).
 | | [Include package.json name, main, type, exports and imports in the fingerprint](https://github.com/google/wireit/pull/1546) |
 
 
-### <a href="https://github.com/puppeteer"><img src="https://github.com/puppeteer.png?size=80" width="20" height="20" align="top" alt=""></a> Puppeteer <sub>1</sub>
+### <a href="https://github.com/puppeteer"><img src="https://github.com/puppeteer.png?size=80" width="20" height="20" align="top" alt=""></a> Puppeteer <sub>2</sub>
 
 | Repository | Pull request |
 | --- | --- |
 | [puppeteer/puppeteer](https://github.com/puppeteer/puppeteer)<br><sub>JavaScript API for Chrome and Firefox</sub> | [fix: remove injected scripts when clearing custom query handlers](https://github.com/puppeteer/puppeteer/pull/15507) |
+| | [fix: let off() remove listeners added with once()](https://github.com/puppeteer/puppeteer/pull/15806) |
 
-### <a href="https://github.com/microsoft"><img src="https://github.com/microsoft.png?size=80" width="20" height="20" align="top" alt=""></a> Microsoft <sub>15</sub>
+### <a href="https://github.com/microsoft"><img src="https://github.com/microsoft.png?size=80" width="20" height="20" align="top" alt=""></a> Microsoft <sub>16</sub>
 
 | Repository | Pull request |
 | --- | --- |
@@ -62,6 +63,7 @@ Back to the [profile](https://github.com/kwy404).
 | | [fix(openapi3): escape the service title when converting from OpenAPI](https://github.com/microsoft/typespec/pull/12092) |
 | [microsoft/vscode-languageserver-node](https://github.com/microsoft/vscode-languageserver-node)<br><sub>Language Server Protocol client and server for VS Code</sub> | [Fix ColorPresentation.is rejecting presentations with a textEdit](https://github.com/microsoft/vscode-languageserver-node/pull/1865) |
 | | [Fix FoldingRange.is checking startLine twice instead of endLine](https://github.com/microsoft/vscode-languageserver-node/pull/1866) |
+| [microsoft/vscode-json-languageservice](https://github.com/microsoft/vscode-json-languageservice)<br><sub>JSON language service used by VS Code and Monaco</sub> | [Fix keybinding symbol name for non-string keys](https://github.com/microsoft/vscode-json-languageservice/pull/376) |
 | [microsoft/debugpy](https://github.com/microsoft/debugpy)<br><sub>Debug Adapter Protocol implementation for Python</sub> | [Skip the value of an overridden DEBUGPY_EXTRA_ARGV switch](https://github.com/microsoft/debugpy/pull/2077) |
 | [microsoft/vscode-python-environments](https://github.com/microsoft/vscode-python-environments)<br><sub>Python environments and packages in VS Code</sub> | [fix: expand ~ in python.venvFolders entries](https://github.com/microsoft/vscode-python-environments/pull/1828) |
 | | [fix: substitute every ${VAR} reference when merging env files](https://github.com/microsoft/vscode-python-environments/pull/1829) |
@@ -135,11 +137,12 @@ Back to the [profile](https://github.com/kwy404).
 | [ossf/cve-bin-tool](https://github.com/ossf/cve-bin-tool)<br><sub>Finds known vulnerabilities in binaries and SBOMs</sub> | [fix: detect Ruby gems with platform or four segment versions](https://github.com/ossf/cve-bin-tool/pull/5922) |
 | | [fix: handle hashes and continuation lines in requirements.txt](https://github.com/ossf/cve-bin-tool/pull/6087) |
 
-### <a href="https://github.com/finos"><img src="https://github.com/finos.png?size=80" width="20" height="20" align="top" alt=""></a> FINOS <sub>1</sub>
+### <a href="https://github.com/finos"><img src="https://github.com/finos.png?size=80" width="20" height="20" align="top" alt=""></a> FINOS <sub>2</sub>
 
 | Repository | Pull request |
 | --- | --- |
 | [finos/git-proxy](https://github.com/finos/git-proxy)<br><sub>Push protections and policies on top of Git</sub> | [fix: avoid duplicate repo permission grants in the mongo sink](https://github.com/finos/git-proxy/pull/1747) |
+| | [fix: match repo name filters case-insensitively in the mongo sink](https://github.com/finos/git-proxy/pull/1892) |
 
 ### <a href="https://github.com/auth0"><img src="https://github.com/auth0.png?size=80" width="20" height="20" align="top" alt=""></a> Auth0 <sub>1</sub>
 
@@ -286,12 +289,13 @@ The two Spectrum fixes were carried into maintainer pull requests so CI could ru
 | | [Guard cellToChildren and uncompactCells output allocations](https://github.com/uber/h3-js/pull/239) |
 | | [Sign extend negative child positions in childPosToCell](https://github.com/uber/h3-js/pull/245) |
 
-### <a href="https://github.com/tailwindlabs"><img src="https://github.com/tailwindlabs.png?size=80" width="20" height="20" align="top" alt=""></a> Tailwind Labs <sub>2</sub>
+### <a href="https://github.com/tailwindlabs"><img src="https://github.com/tailwindlabs.png?size=80" width="20" height="20" align="top" alt=""></a> Tailwind Labs <sub>3</sub>
 
 | Repository | Pull request |
 | --- | --- |
 | [tailwindlabs/tailwindcss](https://github.com/tailwindlabs/tailwindcss)<br><sub>Utility first CSS framework</sub> | [Sort breakpoint variants with decimal values numerically](https://github.com/tailwindlabs/tailwindcss/pull/20512) |
 | | [Recognize missing viewport and font-relative length units](https://github.com/tailwindlabs/tailwindcss/pull/20516) |
+| | [Don't crash when `container` padding uses a screen that isn't a breakpoint](https://github.com/tailwindlabs/tailwindcss/pull/20523) |
 
 ### <a href="https://github.com/ValveSoftware"><img src="https://github.com/ValveSoftware.png?size=80" width="20" height="20" align="top" alt=""></a> Valve <sub>2</sub>
 
@@ -319,6 +323,14 @@ The two Spectrum fixes were carried into maintainer pull requests so CI could ru
 | [mrdoob/three.js](https://github.com/mrdoob/three.js)<br><sub>JavaScript 3D library</sub> | [Line3: Fix closest point for degenerate segments in `distanceSqToLine3()`](https://github.com/mrdoob/three.js/pull/34673) |
 | | [Triangle: Fix `closestPointToPoint()` returning `NaN` when `a` equals `b`](https://github.com/mrdoob/three.js/pull/34695) |
 | | [KeyframeTrack: Fix `shift()` ignoring tangent data](https://github.com/mrdoob/three.js/pull/34951) |
+
+### <a href="https://github.com/chartjs"><img src="https://github.com/chartjs.png?size=80" width="20" height="20" align="top" alt=""></a> Chart.js <sub>1</sub>
+
+Community project, one of the most used JavaScript charting libraries.
+
+| Repository | Pull request |
+| --- | --- |
+| [chartjs/Chart.js](https://github.com/chartjs/Chart.js)<br><sub>Simple HTML5 charts using the canvas element</sub> | [Fix resize update mode being an array when resizeDelay is set](https://github.com/chartjs/Chart.js/pull/12323) |
 
 ### <a href="https://github.com/mui"><img src="https://github.com/mui.png?size=80" width="20" height="20" align="top" alt=""></a> MUI <sub>2</sub>
 
@@ -501,6 +513,14 @@ Community project, the official bridge for running chess engines as Lichess bots
 | --- | --- |
 | [lichess-bot-devs/lichess-bot](https://github.com/lichess-bot-devs/lichess-bot)<br><sub>Bridge between Lichess bots and chess engines</sub> | [Fix crash on empty matchmaking opponent_rating_difference](https://github.com/lichess-bot-devs/lichess-bot/pull/1253) |
 | | [Treat a stalemate as a draw in the game result](https://github.com/lichess-bot-devs/lichess-bot/pull/1271) |
+
+### <a href="https://github.com/niklasf/python-chess"><img src="https://github.com/niklasf.png?size=80" width="20" height="20" align="top" alt=""></a> python-chess <sub>1</sub>
+
+Community project, the chess library for Python used by lichess-bot and many engines and tools.
+
+| Repository | Pull request |
+| --- | --- |
+| [niklasf/python-chess](https://github.com/niklasf/python-chess)<br><sub>Chess library for Python: move generation, PGN, opening books, tablebases and UCI engines</sub> | [Fix `GameNode.set_eval()` dropping mate 0 scores](https://github.com/niklasf/python-chess/pull/1213) |
 
 ### <a href="https://github.com/h3js"><img src="https://github.com/h3js.png?size=80" width="20" height="20" align="top" alt=""></a> h3 <sub>1</sub>
 
