@@ -1,10 +1,10 @@
 # All merged pull requests
 
-225 merged pull requests in 61 organizations and community projects, grouped by organization.
+232 merged pull requests in 61 organizations and community projects, grouped by organization.
 
 Back to the [profile](https://github.com/kwy404).
 
-### <a href="https://github.com/google"><img src="https://github.com/google.png?size=80" width="20" height="20" align="top" alt=""></a> Google <sub>38</sub>
+### <a href="https://github.com/google"><img src="https://github.com/google.png?size=80" width="20" height="20" align="top" alt=""></a> Google <sub>39</sub>
 
 | Repository | Pull request |
 | --- | --- |
@@ -46,6 +46,7 @@ Back to the [profile](https://github.com/kwy404).
 | [google/wireit](https://github.com/google/wireit)<br><sub>Smarter npm scripts with caching and dependencies</sub> | [Log when an HTTP error disables GitHub Actions caching](https://github.com/google/wireit/pull/1517) |
 | | [Report an "env" array as a config error instead of crashing](https://github.com/google/wireit/pull/1518) |
 | | [Include package.json name, main, type, exports and imports in the fingerprint](https://github.com/google/wireit/pull/1546) |
+| [google/comprehensive-rust](https://github.com/google/comprehensive-rust)<br><sub>Rust course used by the Android team at Google</sub> | [bare-metal: say where to run the microcontroller examples from](https://github.com/google/comprehensive-rust/pull/3286) |
 
 
 ### <a href="https://github.com/puppeteer"><img src="https://github.com/puppeteer.png?size=80" width="20" height="20" align="top" alt=""></a> Puppeteer <sub>2</sub>
@@ -103,11 +104,12 @@ Back to the [profile](https://github.com/kwy404).
 | | [fix: map large_binary columns to the Athena binary type](https://github.com/aws/aws-sdk-pandas/pull/3526) |
 | [aws-powertools/powertools-lambda-python](https://github.com/aws-powertools/powertools-lambda-python)<br><sub>Powertools for AWS Lambda (Python)</sub> | [fix(event_handler): emit Max-Age=0 for cookies with max_age=0](https://github.com/aws-powertools/powertools-lambda-python/pull/8488) |
 
-### <a href="https://github.com/siemens"><img src="https://github.com/siemens.png?size=80" width="20" height="20" align="top" alt=""></a> Siemens <sub>1</sub>
+### <a href="https://github.com/siemens"><img src="https://github.com/siemens.png?size=80" width="20" height="20" align="top" alt=""></a> Siemens <sub>2</sub>
 
 | Repository | Pull request |
 | --- | --- |
 | [siemens/ix](https://github.com/siemens/ix)<br><sub>Siemens Industrial Experience design system</sub> | [fix(core): keep sign of negative numbers in convertToAbbreviationString](https://github.com/siemens/ix/pull/2850) |
+| | [fix(core/textarea): accept dimension units in any case](https://github.com/siemens/ix/pull/2999) |
 
 ### <a href="https://github.com/Esri"><img src="https://github.com/Esri.png?size=80" width="20" height="20" align="top" alt=""></a> Esri <sub>1</sub>
 
@@ -177,11 +179,12 @@ The two Spectrum fixes were carried into maintainer pull requests so CI could ru
 | [salesforce/lwc](https://github.com/salesforce/lwc)<br><sub>Lightning Web Components framework</sub> | [fix(ssr-runtime): avoid duplicate classes in classList.replace()](https://github.com/salesforce/lwc/pull/5921) |
 | [salesforce/tough-cookie](https://github.com/salesforce/tough-cookie)<br><sub>RFC 6265 cookies and CookieJar for Node.js</sub> | [fix: treat an infinite max-age as never expiring in expiryTime()](https://github.com/salesforce/tough-cookie/pull/644) |
 
-### <a href="https://github.com/slackapi"><img src="https://github.com/slackapi.png?size=80" width="20" height="20" align="top" alt=""></a> Slack <sub>1</sub>
+### <a href="https://github.com/slackapi"><img src="https://github.com/slackapi.png?size=80" width="20" height="20" align="top" alt=""></a> Slack <sub>2</sub>
 
 | Repository | Pull request |
 | --- | --- |
 | [slackapi/python-slack-sdk](https://github.com/slackapi/python-slack-sdk)<br><sub>Slack Developer Kit for Python</sub> | [fix(oauth): treat naive datetime values as UTC when converting to timestamps](https://github.com/slackapi/python-slack-sdk/pull/1970) |
+| | [fix(scim): keep lists of plain values flat in snake_cased_body](https://github.com/slackapi/python-slack-sdk/pull/1973) |
 
 ### <a href="https://github.com/Tencent"><img src="https://github.com/Tencent.png?size=80" width="20" height="20" align="top" alt=""></a> Tencent <sub>2</sub>
 
@@ -233,13 +236,14 @@ The two Spectrum fixes were carried into maintainer pull requests so CI could ru
 | [react/yoga](https://github.com/react/yoga)<br><sub>Cross-platform flexbox layout engine</sub> | [Fix stale layout when a child switches to `display: contents` after insertion](https://github.com/react/yoga/pull/2028) |
 | | [Fix `Style::operator==` ignoring `boxSizing`](https://github.com/react/yoga/pull/2029) |
 
-### <a href="https://github.com/vuejs"><img src="https://github.com/vuejs.png?size=80" width="20" height="20" align="top" alt=""></a> Vue <sub>3</sub>
+### <a href="https://github.com/vuejs"><img src="https://github.com/vuejs.png?size=80" width="20" height="20" align="top" alt=""></a> Vue <sub>4</sub>
 
 | Repository | Pull request |
 | --- | --- |
 | [vuejs/vitepress](https://github.com/vuejs/vitepress)<br><sub>Vite and Vue powered static site generator</sub> | [fix: insert page title literally into titleTemplate](https://github.com/vuejs/vitepress/pull/5470) |
 | [vuejs/router](https://github.com/vuejs/router)<br><sub>The official router for Vue.js</sub> | [fix(unplugin): keep hex character codes in param segments regexp](https://github.com/vuejs/router/pull/2811) |
 | [vuejs/core](https://github.com/vuejs/core)<br><sub>The core of Vue.js</sub> | [fix(compat): expose _setupProxy for Vue 2.7 compiled script setup (fix #11164)](https://github.com/vuejs/core/pull/15618) |
+| [vuejs/eslint-plugin-vue](https://github.com/vuejs/eslint-plugin-vue)<br><sub>Official ESLint plugin for Vue.js</sub> | [feat(require-name-property): add `checkScriptSetup` option](https://github.com/vuejs/eslint-plugin-vue/pull/3149) |
 
 ### <a href="https://github.com/preactjs"><img src="https://github.com/preactjs.png?size=80" width="20" height="20" align="top" alt=""></a> Preact <sub>1</sub>
 
@@ -369,7 +373,7 @@ Community project, one of the most used JavaScript charting libraries.
 | --- | --- |
 | [trpc/trpc](https://github.com/trpc/trpc)<br><sub>End to end typesafe APIs for TypeScript</sub> | [fix(server): match content-type header case-insensitively](https://github.com/trpc/trpc/pull/7614) |
 
-### <a href="https://github.com/apple"><img src="https://github.com/apple.png?size=80" width="20" height="20" align="top" alt=""></a> Apple <sub>10</sub>
+### <a href="https://github.com/apple"><img src="https://github.com/apple.png?size=80" width="20" height="20" align="top" alt=""></a> Apple <sub>11</sub>
 
 | Repository | Pull request |
 | --- | --- |
@@ -380,6 +384,7 @@ Community project, one of the most used JavaScript charting libraries.
 | | [fix(widget): support format="predicate" in selection()](https://github.com/apple/embedding-atlas/pull/288) |
 | | [fix(backend): detect the file format of URLs with a query string](https://github.com/apple/embedding-atlas/pull/289) |
 | | [fix(viewer): treat DECIMAL columns as quantitative in field stats](https://github.com/apple/embedding-atlas/pull/290) |
+| | [fix(backend): read compressed JSON files such as .jsonl.gz as JSON](https://github.com/apple/embedding-atlas/pull/310) |
 | [apple/pkl](https://github.com/apple/pkl)<br><sub>Configuration as code language with rich validation</sub> | [Fix `String.endsWith` for overlapping regex matches](https://github.com/apple/pkl/pull/1880) |
 | | [Fix lookaround regexes in `String.lastIndexOf` and `replaceLast`](https://github.com/apple/pkl/pull/1908) |
 | [apple/swift-collections](https://github.com/apple/swift-collections)<br><sub>Commonly used data structures for Swift</sub> | [\[BitCollections\] Fix BitSet.Counted.isEqualSet(to:) rejecting sequences with duplicates](https://github.com/apple/swift-collections/pull/749) |
@@ -426,7 +431,7 @@ Community project, one of the most used JavaScript charting libraries.
 | --- | --- |
 | [bluesky-social/social-app](https://github.com/bluesky-social/social-app)<br><sub>The Bluesky app for web, iOS and Android</sub> | [Fix YouTube embed start time for h/m/s timestamps](https://github.com/bluesky-social/social-app/pull/11796) |
 
-### <a href="https://github.com/bytedance"><img src="https://github.com/bytedance.png?size=80" width="20" height="20" align="top" alt=""></a> ByteDance <sub>25</sub>
+### <a href="https://github.com/bytedance"><img src="https://github.com/bytedance.png?size=80" width="20" height="20" align="top" alt=""></a> ByteDance <sub>26</sub>
 
 | Repository | Pull request |
 | --- | --- |
@@ -437,6 +442,7 @@ Community project, one of the most used JavaScript charting libraries.
 | | [fix(server): print network URLs for the IPv6 wildcard host](https://github.com/web-infra-dev/rsbuild/pull/8724) |
 | | [fix(core): override output.filename functions in environments config](https://github.com/web-infra-dev/rsbuild/pull/8846) |
 | | [fix(core): wrap IPv6 hosts in brackets for dev.assetPrefix true](https://github.com/web-infra-dev/rsbuild/pull/8866) |
+| | [fix(core): normalize shorthand output options in environments when merging configs](https://github.com/web-infra-dev/rsbuild/pull/8982) |
 | [web-infra-dev/rslib](https://github.com/web-infra-dev/rslib)<br><sub>Library build tool, powered by Rsbuild</sub> | [fix(dts): handle object externals inside arrays](https://github.com/web-infra-dev/rslib/pull/1939) |
 | | [fix(shims): insert CJS `import.meta.url` shim after directives](https://github.com/web-infra-dev/rslib/pull/1971) |
 | | [fix(dts): support `.mts` and `.cts` entries in bundle mode](https://github.com/web-infra-dev/rslib/pull/1976) |
@@ -496,7 +502,7 @@ Community project, one of the most used JavaScript charting libraries.
 | --- | --- |
 | [python-poetry/poetry](https://github.com/python-poetry/poetry)<br><sub>Python packaging and dependency management</sub> | [fix: do not fail when uninstalling a path dependency whose source is gone](https://github.com/python-poetry/poetry/pull/11093) |
 
-### <a href="https://github.com/patroni"><img src="https://github.com/patroni.png?size=80" width="20" height="20" align="top" alt=""></a> Patroni <sub>2</sub>
+### <a href="https://github.com/patroni"><img src="https://github.com/patroni.png?size=80" width="20" height="20" align="top" alt=""></a> Patroni <sub>3</sub>
 
 Community project, started at Zalando, for PostgreSQL high availability.
 
@@ -504,6 +510,7 @@ Community project, started at Zalando, for PostgreSQL high availability.
 | --- | --- |
 | [patroni/patroni](https://github.com/patroni/patroni)<br><sub>High availability for PostgreSQL</sub> | [Fix --generate-config for PostgreSQL older than 19](https://github.com/patroni/patroni/pull/3734) |
 | | [Read PATRONI_RESTAPI_THREAD_POOL_SIZE from the environment](https://github.com/patroni/patroni/pull/3775) |
+| | [Read PATRONI_CONSUL_SCHEME from the environment](https://github.com/patroni/patroni/pull/3831) |
 
 ### <a href="https://github.com/lichess-bot-devs"><img src="https://github.com/lichess-bot-devs.png?size=80" width="20" height="20" align="top" alt=""></a> lichess-bot <sub>2</sub>
 
