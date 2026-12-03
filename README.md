@@ -1,8 +1,8 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kwy404/kwy404/1528fff749ac479e605506ce544d677eadcc328f/dark.svg"><img alt="Alexandre Kohler, Senior Full Stack Software Engineer in Brusque, Brazil, with 232 merged pull requests in 61 organizations including Google, Microsoft, Meta, Apple, Amazon Web Services, Mozilla, NVIDIA, Netflix, Cloudflare, ByteDance, Uber, Valve, Adobe, Salesforce, Shopify and GitHub" src="https://raw.githubusercontent.com/kwy404/kwy404/1528fff749ac479e605506ce544d677eadcc328f/light.svg" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kwy404/kwy404/1a40f1fd0249b75aad683ec3dba1ae286c506194/dark.svg"><img alt="Alexandre Kohler, Senior Full Stack Software Engineer in Brusque, Brazil, with 233 merged pull requests in 61 organizations including Google, Microsoft, Meta, Apple, Amazon Web Services, Mozilla, NVIDIA, Netflix, Cloudflare, ByteDance, Uber, Valve, Adobe, Salesforce, Shopify and GitHub" src="https://raw.githubusercontent.com/kwy404/kwy404/1a40f1fd0249b75aad683ec3dba1ae286c506194/light.svg" width="100%"></picture>
 
 # Alexandre Kohler, Senior Full Stack Software Engineer
 
-Senior Full Stack Software Engineer with more than 10 years of experience building backend systems, APIs and microservices. I work with TypeScript, Node.js, NestJS, Fastify, Python, Go, Rust, PHP, Laravel, Java and Spring Boot on the back end, React and Vue on the front end, and PostgreSQL, Redis, Kafka, Docker and AWS for data and infrastructure. Based in Brusque, SC, Brazil (UTC-3) and available for remote work. Open source contributor with 232 merged pull requests in 61 organizations, including Google, Microsoft, Meta, Apple, Amazon, Mozilla, NVIDIA, Netflix, Cloudflare, ByteDance, Uber, Valve, Adobe, Salesforce and Shopify.
+Senior Full Stack Software Engineer with more than 10 years of experience building backend systems, APIs and microservices. I work with TypeScript, Node.js, NestJS, Fastify, Python, Go, Rust, PHP, Laravel, Java and Spring Boot on the back end, React and Vue on the front end, and PostgreSQL, Redis, Kafka, Docker and AWS for data and infrastructure. Based in Brusque, SC, Brazil (UTC-3) and available for remote work. Open source contributor with 233 merged pull requests in 61 organizations, including Google, Microsoft, Meta, Apple, Amazon, Mozilla, NVIDIA, Netflix, Cloudflare, ByteDance, Uber, Valve, Adobe, Salesforce and Shopify.
 
 In open source I fix bugs in parsers, protocol handling, build tooling and web platform code. Every pull request starts from a failing test and explains the root cause.
 
@@ -10,11 +10,11 @@ In open source I fix bugs in parsers, protocol handling, build tooling and web p
 
 ## Open source contributions
 
-**232 merged pull requests in 61 organizations.** Every pull request, grouped by organization, is listed in [MERGED.md](https://github.com/kwy404/kwy404/blob/main/MERGED.md).
+**233 merged pull requests in 61 organizations.** Every pull request, grouped by organization, is listed in [MERGED.md](https://github.com/kwy404/kwy404/blob/main/MERGED.md).
 
 <div align="center">
 
-<a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Akwy404+org%3Agoogle&type=pullrequests"><img src="https://github.com/google.png?size=80" width="40" height="40" alt="Google: 39 merged pull requests" title="Google: 39 merged pull requests"></a>&nbsp;
+<a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Akwy404+org%3Agoogle&type=pullrequests"><img src="https://github.com/google.png?size=80" width="40" height="40" alt="Google: 40 merged pull requests" title="Google: 40 merged pull requests"></a>&nbsp;
 <a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Akwy404+org%3Amicrosoft&type=pullrequests"><img src="https://github.com/microsoft.png?size=80" width="40" height="40" alt="Microsoft: 16 merged pull requests" title="Microsoft: 16 merged pull requests"></a>&nbsp;
 <a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Akwy404+org%3Ameta&type=pullrequests"><img src="https://github.com/meta.png?size=80" width="40" height="40" alt="Meta: 5 merged pull requests" title="Meta: 5 merged pull requests"></a>&nbsp;
 <a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Akwy404+org%3Aapple&type=pullrequests"><img src="https://github.com/apple.png?size=80" width="40" height="40" alt="Apple: 11 merged pull requests" title="Apple: 11 merged pull requests"></a>&nbsp;
@@ -73,7 +73,7 @@ In open source I fix bugs in parsers, protocol handling, build tooling and web p
 
 </div>
 
-**Merged pull requests by organization:** Google (39), ByteDance (26), Microsoft (16), Mozilla (11), Apple (11), React (8), Portugol Webstudio (6), Uber (8), Amazon Web Services (5), Meta (5), GitHub (5), Netflix (4), Capital One (5), Adobe (3), Vue (4), three.js (3), NVIDIA (3), Cloudflare (4), Red Hat (3), Salesforce (2), LinkedIn (2), Tailwind Labs (3), Valve (2), MUI (2), Samsung (2), JetBrains (2), Tencent (2), Patroni (3), OpenSSF (2), Automattic (2), Puppeteer (2), FINOS (2), Siemens (2), Slack (2), Esri, IBM, Auth0, JD.com Taro, DiDi, Preact, Discord, Epic Games, Excalidraw, Bootstrap, Shopify, Remix, Strapi, tRPC, Intel, Disney, Bluesky, Python Poetry, lichess-bot, python-chess, Chart.js, h3, Brazilian Utils, Redux, Sony, GitHub Linguist and Hugging Face (1 each).
+**Merged pull requests by organization:** Google (40), ByteDance (26), Microsoft (16), Mozilla (11), Apple (11), React (8), Portugol Webstudio (6), Uber (8), Amazon Web Services (5), Meta (5), GitHub (5), Netflix (4), Capital One (5), Adobe (3), Vue (4), three.js (3), NVIDIA (3), Cloudflare (4), Red Hat (3), Salesforce (2), LinkedIn (2), Tailwind Labs (3), Valve (2), MUI (2), Samsung (2), JetBrains (2), Tencent (2), Patroni (3), OpenSSF (2), Automattic (2), Puppeteer (2), FINOS (2), Siemens (2), Slack (2), Esri, IBM, Auth0, JD.com Taro, DiDi, Preact, Discord, Epic Games, Excalidraw, Bootstrap, Shopify, Remix, Strapi, tRPC, Intel, Disney, Bluesky, Python Poetry, lichess-bot, python-chess, Chart.js, h3, Brazilian Utils, Redux, Sony, GitHub Linguist and Hugging Face (1 each).
 
 ### Highlights
 
