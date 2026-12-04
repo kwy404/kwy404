@@ -1,12 +1,12 @@
 {
   "name": "Alexandre Kohler (kwy404)",
   "short_name": "kwy404",
-  "description": "Alexandre Kohler (kwy404): senior full stack engineer in Brazil with 236 merged pull requests in 62 open source organizations and 26 projects of his own.",
+  "description": "Alexandre Kohler (kwy404): senior full stack engineer in Brazil with 236 merged pull requests in 62 open source organizations and 27 projects of his own.",
   "start_url": "/kwy404/",
   "scope": "/kwy404/",
   "display": "standalone",
-  "background_color": "#0b0a12",
-  "theme_color": "#0b0a12",
+  "background_color": "#f4f1e8",
+  "theme_color": "#16181d",
   "icons": [
     {
       "src": "/kwy404/assets/icon-192.png",

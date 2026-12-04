@@ -213,20 +213,24 @@
   })
   doc.classList.add('is-ready')
 
-  // soft light that follows the pointer on cards
-  if (!matchMedia('(hover: none)').matches) document.addEventListener('pointermove', function (ev) {
-    var c = ev.target.closest && ev.target.closest('.spot')
-    if (!c) return
-    var r = c.getBoundingClientRect()
-    c.style.setProperty('--mx', (ev.clientX - r.left) + 'px'); c.style.setProperty('--my', (ev.clientY - r.top) + 'px')
-  }, { passive: true })
-
-  // hero parallax
-  var art = document.querySelector('.k-visual')
-  if (art && !reduce && !matchMedia('(hover: none)').matches) {
-    addEventListener('pointermove', function (ev) {
-      var x = ev.clientX / innerWidth - 0.5, y = ev.clientY / innerHeight - 0.5
-      art.style.setProperty('--rx', (y * -6).toFixed(2) + 'deg'); art.style.setProperty('--ry', (x * 8).toFixed(2) + 'deg')
-    }, { passive: true })
+  // network map: a legend entry or a line lights its route and dims the others
+  var map = document.querySelector('.k-map')
+  if (map) {
+    var fig = map.closest('[data-map]')
+    var light = function (k) {
+      map.classList.toggle('has-on', k != null)
+      Array.prototype.forEach.call(fig.querySelectorAll('[data-line]'), function (el) {
+        el.classList.toggle('is-on', k != null && el.getAttribute('data-line') === String(k))
+      })
+    }
+    var pick = function (ev) {
+      var el = ev.target.closest && ev.target.closest('[data-line]')
+      light(el ? el.getAttribute('data-line') : null)
+    }
+    fig.addEventListener('pointerover', pick)
+    fig.addEventListener('pointerleave', function () { light(null) })
+    fig.addEventListener('focusin', pick)
+    fig.addEventListener('focusout', function (ev) { if (!fig.contains(ev.relatedTarget)) light(null) })
+    if (reduce && map.pauseAnimations) map.pauseAnimations()
   }
 })()
