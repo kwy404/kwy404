@@ -1,0 +1,9 @@
+<svg class="art k-empty-art" viewBox="0 0 200 150" width="200" height="150" fill="none" aria-hidden="true" focusable="false">
+ <defs><linearGradient id="em-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--a1)"/><stop offset="1" style="stop-color:var(--a2)"/></linearGradient></defs>
+ <g style="fill:var(--line)"><circle cx="30" cy="30" r="2"/><circle cx="60" cy="30" r="2"/><circle cx="90" cy="30" r="2"/><circle cx="30" cy="60" r="2"/><circle cx="30" cy="90" r="2"/><circle cx="60" cy="120" r="2"/><circle cx="170" cy="40" r="2"/><circle cx="170" cy="100" r="2"/></g>
+ <g class="k-bob"><circle cx="92" cy="70" r="34" style="fill:var(--card)" stroke="url(#em-a)" stroke-width="8"/>
+ <path d="M117 96l30 30" stroke="url(#em-a)" stroke-width="12" stroke-linecap="round"/>
+ <circle cx="82" cy="66" r="3.5" style="fill:var(--ink)"/><circle cx="102" cy="66" r="3.5" style="fill:var(--ink)"/>
+ <path d="M84 82q8-5 16 0" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/></g>
+ <path d="M150 30q6-10 14-4t-4 14" stroke="var(--a3)" stroke-width="3" stroke-linecap="round"/><circle cx="160" cy="48" r="2.5" style="fill:var(--a3)"/>
+</svg>

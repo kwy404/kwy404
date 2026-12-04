@@ -1,8 +1,6 @@
 node_modules/
 __pycache__/
 *.pyc
-site/og/og.svg
 node_modules
 site/resume/fonts/
-site/og/fonts/
 site/.cache/

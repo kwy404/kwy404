@@ -1,0 +1,14 @@
+<svg class="art" viewBox="0 0 320 200" width="320" height="200" fill="none" aria-hidden="true" focusable="false">
+ <defs>
+  <linearGradient id="ls-a" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--a2)"/><stop offset="1" style="stop-color:var(--a1)"/></linearGradient>
+  <radialGradient id="ls-g"><stop offset="0" style="stop-color:var(--a3)" stop-opacity=".55"/><stop offset="1" style="stop-color:var(--a3)" stop-opacity="0"/></radialGradient>
+ </defs>
+ <path d="M10 150h300" stroke="url(#ls-a)" stroke-width="4" stroke-linecap="round"/>
+ <path d="M80 150c0-40 40-60 90-70" stroke="var(--a3)" stroke-width="3" stroke-linecap="round"/>
+ <path d="M190 76c14-3 24-4 36-12" stroke="var(--a3)" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"/>
+ <circle cx="80" cy="150" r="7" style="fill:var(--a2)" stroke="var(--bg)" stroke-width="3"/>
+ <circle cx="250" cy="52" r="40" fill="url(#ls-g)" class="k-glow"/>
+ <g class="k-bob"><circle cx="250" cy="52" r="18" style="fill:var(--card)" stroke="var(--a3)" stroke-width="4"/>
+ <path d="M244 46q6-8 12 0t-6 8v4" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><circle cx="250" cy="64" r="2" style="fill:var(--ink)"/></g>
+ <g style="fill:var(--a1)" class="k-twinkle"><circle cx="30" cy="40" r="2.5"/><circle cx="140" cy="30" r="2"/><circle cx="300" cy="120" r="2"/></g>
+</svg>
