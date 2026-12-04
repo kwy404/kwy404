@@ -74,7 +74,7 @@ In open source I fix bugs in parsers, protocol handling, build tooling and web p
 
 </div>
 
-**Merged pull requests by organization:** Google (40), ByteDance (26), Microsoft (16), Mozilla (11), Apple (11), React (8), Portugol Webstudio (6), Uber (8), Amazon Web Services (5), Meta (5), GitHub (5), Netflix (4), Capital One (5), Adobe (5), Vue (4), three.js (3), NVIDIA (3), Cloudflare (4), Red Hat (3), Salesforce (2), LinkedIn (2), Tailwind Labs (3), Valve (2), MUI (2), Samsung (2), JetBrains (2), Tencent (2), Patroni (3), OpenSSF (2), Automattic (2), Puppeteer (2), FINOS (2), Siemens (2), Slack (2), Esri, IBM, Auth0, JD.com Taro, DiDi, Preact, Discord, Epic Games, Excalidraw, Bootstrap, Shopify, Remix, Strapi, tRPC, Intel, Disney, Bluesky, Python Poetry, lichess-bot, python-chess, delta, Chart.js, h3, Brazilian Utils, Redux, Sony, GitHub Linguist and Hugging Face (1 each).
+**Merged pull requests by organization:** Google (40), ByteDance (26), Microsoft (16), Mozilla (11), Apple (11), React (8), Portugol Webstudio (6), Uber (8), Amazon Web Services (5), Meta (5), GitHub (5), Netflix (4), Capital One (5), Adobe (5), Vue (4), three.js (3), NVIDIA (3), Cloudflare (4), Red Hat (3), Salesforce (2), LinkedIn (2), Tailwind Labs (3), Valve (2), MUI (2), Samsung (2), JetBrains (2), Tencent (2), Patroni (3), OpenSSF (2), Automattic (2), Puppeteer (2), FINOS (2), Siemens (2), Slack (2), IBM (2), DiDi (2), Redux (2), lichess-bot (2), Esri, Auth0, JD.com Taro, Preact, Discord, Epic Games, Excalidraw, Bootstrap, Shopify, Remix, Strapi, tRPC, Intel, Disney, Bluesky, Python Poetry, python-chess, delta, Chart.js, h3, Brazilian Utils, Sony, GitHub Linguist and Hugging Face (1 each).
 
 ### Highlights
 
