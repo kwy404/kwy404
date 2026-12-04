@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="t">
+  <title id="t">escapecat logo: a geometric cat slipping out of a square bracket</title>
+  <g>
+    <path d="M108 106 C126 102 128 80 115 72" fill="none" stroke="#FF7A45" stroke-width="9" stroke-linecap="round"/>
+    <path d="M34 114 L44 74 Q48 60 62 60 H86 Q100 60 104 74 L112 114 Z" fill="#FF7A45"/>
+    <path d="M54 58 L52 20 L69 35 H83 L100 20 L98 58 Q96 72 76 74 Q56 72 54 58 Z" fill="#FF7A45"/>
+    <path d="M57 30 L58 42 L65 37 Z M95 30 L94 42 L87 37 Z" fill="#FFC2A3"/>
+    <path d="M62 50 Q67 43 72 50 Q67 57 62 50 Z M80 50 Q85 43 90 50 Q85 57 80 50 Z" fill="#1E1B3A"/>
+    <path d="M73 59 H79 L76 62.5 Z" fill="#1E1B3A"/>
+    <path d="M18 12 H50 V29 H37 V99 H50 V116 H18 Z" fill="#14B8A6"/>
+  </g>
+</svg>

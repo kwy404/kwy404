@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="t">
+  <title id="t">lockbadger: a badger guarding a padlock</title>
+  <g stroke="#f4efe4" stroke-width="3" stroke-linejoin="round" paint-order="stroke">
+    <circle cx="33" cy="30" r="11" fill="#20232e"/>
+    <circle cx="95" cy="30" r="11" fill="#20232e"/>
+    <path d="M64 14C94 14 112 34 112 58C112 80 94 94 64 102C34 94 16 80 16 58C16 34 34 14 64 14Z" fill="#20232e"/>
+  </g>
+  <circle cx="33" cy="31" r="4" fill="#f4efe4"/>
+  <circle cx="95" cy="31" r="4" fill="#f4efe4"/>
+  <path d="M64 16C70 16 74 20 74 28L71 70H57L54 28C54 20 58 16 64 16Z" fill="#f4efe4"/>
+  <path d="M18 54C24 52 32 58 36 68L44 92C30 86 18 74 18 54Z" fill="#f4efe4"/>
+  <path d="M110 54C104 52 96 58 92 68L84 92C98 86 110 74 110 54Z" fill="#f4efe4"/>
+  <circle cx="45" cy="54" r="4" fill="#f5a524"/>
+  <circle cx="83" cy="54" r="4" fill="#f5a524"/>
+  <ellipse cx="64" cy="70" rx="8" ry="5.5" fill="#20232e"/>
+  <path d="M52 92V88A12 12 0 0 1 76 88V92" fill="none" stroke="#f5a524" stroke-width="6" stroke-linecap="round"/>
+  <rect x="36" y="90" width="56" height="34" rx="7" fill="#f5a524" stroke="#20232e" stroke-width="3"/>
+  <circle cx="64" cy="103" r="4.5" fill="#20232e"/>
+  <path d="M61.5 105H66.5L65.5 115H62.5Z" fill="#20232e"/>
+  <rect x="28" y="86" width="18" height="12" rx="6" fill="#20232e" stroke="#f4efe4" stroke-width="2.5"/>
+  <rect x="82" y="86" width="18" height="12" rx="6" fill="#20232e" stroke="#f4efe4" stroke-width="2.5"/>
+</svg>
