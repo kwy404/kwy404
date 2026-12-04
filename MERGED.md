@@ -1,6 +1,6 @@
 # All merged pull requests
 
-233 merged pull requests in 61 organizations and community projects, grouped by organization.
+234 merged pull requests in 62 organizations and community projects, grouped by organization.
 
 Back to the [profile](https://github.com/kwy404).
 
@@ -521,6 +521,14 @@ Community project, the official bridge for running chess engines as Lichess bots
 | --- | --- |
 | [lichess-bot-devs/lichess-bot](https://github.com/lichess-bot-devs/lichess-bot)<br><sub>Bridge between Lichess bots and chess engines</sub> | [Fix crash on empty matchmaking opponent_rating_difference](https://github.com/lichess-bot-devs/lichess-bot/pull/1253) |
 | | [Treat a stalemate as a draw in the game result](https://github.com/lichess-bot-devs/lichess-bot/pull/1271) |
+
+### <a href="https://github.com/dandavison/delta"><img src="https://github.com/dandavison.png?size=80" width="20" height="20" align="top" alt=""></a> delta <sub>1</sub>
+
+Community project, the syntax-highlighting pager for git used by many developers.
+
+| Repository | Pull request |
+| --- | --- |
+| [dandavison/delta](https://github.com/dandavison/delta)<br><sub>Syntax-highlighting pager for git, diff, blame and grep output</sub> | [Don't hyperlink the old path of a renamed file](https://github.com/dandavison/delta/pull/2248) |
 
 ### <a href="https://github.com/niklasf/python-chess"><img src="https://github.com/niklasf.png?size=80" width="20" height="20" align="top" alt=""></a> python-chess <sub>1</sub>
 
