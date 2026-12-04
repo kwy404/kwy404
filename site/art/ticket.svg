@@ -1,0 +1,15 @@
+<svg class="art" viewBox="0 0 320 240" width="320" height="240" fill="none" aria-hidden="true" focusable="false">
+ <g transform="rotate(-7 160 120)">
+  <rect x="26" y="50" width="268" height="140" rx="10" style="fill:var(--card);stroke:var(--ink)" stroke-width="3"/>
+  <rect x="26" y="50" width="268" height="30" rx="10" style="fill:var(--l2)"/><rect x="26" y="66" width="268" height="14" style="fill:var(--l2)"/>
+  <circle cx="26" cy="120" r="12" style="fill:var(--paper)"/><circle cx="294" cy="120" r="12" style="fill:var(--paper)"/>
+  <path d="M214 84v102" style="stroke:var(--line2)" stroke-width="2.5" stroke-dasharray="5 6"/>
+  <path d="M48 140h40l20-20h56l20 20h14" style="stroke:var(--l1)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="48" cy="140" r="7" style="fill:var(--card);stroke:var(--ink)" stroke-width="3.5"/><circle cx="198" cy="140" r="7" style="fill:var(--card);stroke:var(--ink)" stroke-width="3.5"/>
+  <path d="M136 120v-9" style="stroke:var(--l1)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M48 104h70M48 166h104" style="stroke:var(--line2)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M232 100v56M238 100v56M247 100v56M252 100v56M262 100v56M266 100v56M274 100v56" style="stroke:var(--ink)" stroke-width="3"/>
+  <circle cx="58" cy="65" r="6" style="fill:var(--card)"/><path d="M72 65h60" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+ </g>
+ <circle cx="270" cy="44" r="5" class="k-twinkle" style="fill:var(--l4)"/><circle cx="40" cy="214" r="4" class="k-twinkle" style="fill:var(--l3)"/>
+</svg>

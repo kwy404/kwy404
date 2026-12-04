@@ -34,7 +34,7 @@ OFFLINE = '--offline' in sys.argv
 LANGS = ['en', 'pt', 'es', 'ja']
 KEEP = {'resume', 'ae9dd67f5a08f07494da862134bf77d4.txt'}  # not generated here
 ALLOWED_HOSTS = {'cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'}
-FONTS = 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap'
+FONTS = 'https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,400..900;1,500..800&family=Overpass+Mono:wght@400..700&display=swap'
 WARN = []
 
 
@@ -232,8 +232,8 @@ def head(ctx, lang, title, desc, rel, alternates, extra_ld, og_img):
         out.append('<link rel="alternate" hreflang="%s" href="%s">' % (ctx['t'][l2]['hreflang'], base + r2))
     if alternates_ld:
         out.append('<link rel="alternate" hreflang="x-default" href="%s">' % (base + alternates[0][1]))
-    out += ['<meta name="theme-color" content="#f7f6fb" media="(prefers-color-scheme: light)">',
-            '<meta name="theme-color" content="#0b0a12" media="(prefers-color-scheme: dark)">',
+    out += ['<meta name="theme-color" content="#f4f1e8" media="(prefers-color-scheme: light)">',
+            '<meta name="theme-color" content="#0f1318" media="(prefers-color-scheme: dark)">',
             '<meta property="og:type" content="profile">',
             '<meta property="og:site_name" content="kwy404">',
             '<meta property="og:title" content="%s">' % e(title),
@@ -340,21 +340,128 @@ def page(ctx, lang, title, desc, rel, alternates, body, ld, page_kind):
     og = 'assets/og-%s.png' % lang
     return '\n'.join([head(ctx, lang, title, desc, rel, alternates, ld, og),
                       '<body id="top" class="k-body k-page-%s">' % page_kind,
-                      '<div class="k-noise" aria-hidden="true"></div>',
                       header(ctx, lang, page_kind, alternates),
                       '<main id="main">', body, '</main>', footer(ctx, lang),
                       '<script type="application/json" id="k-i18n">%s</script>' % json.dumps(ctx['js_i18n'][lang], ensure_ascii=False),
                       '</body>', '</html>', ''])
 
 
-def section_head(eyebrow, h2, lead, ident, art_svg=''):
-    return ('<div class="k-sec-head"><div><p class="k-eyebrow">%s</p><h2 id="%s-title" class="k-h2">%s</h2>'
-            '<p class="k-lead">%s</p></div>%s</div>') % (e(eyebrow), ident, e(h2), e(lead), art_svg)
+def section_head(eyebrow, h2, lead, ident, line):
+    return ('<div class="k-sec-head" style="--c:var(--l%d)"><span class="k-line-no" aria-hidden="true">%d</span><div>'
+            '<p class="k-eyebrow">%s</p><h2 id="%s-title" class="k-h2">%s</h2><p class="k-lead">%s</p></div></div>') % (
+        line, line, e(eyebrow), ident, e(h2), e(lead))
 
 
-def stat(n, label, ic, suffix=''):
-    return ('<div class="k-stat"><span class="k-tile k-tile-sm">%s</span><div><strong class="k-num" data-count="%d">%d%s</strong>'
-            '<span>%s</span></div></div>') % (icon(ic), n, n, suffix, e(label))
+def stat(n, label, ic=None, suffix=''):
+    return ('<div class="k-stat"><strong class="k-num" data-count="%d">%d%s</strong><span>%s</span></div>') % (n, n, suffix, e(label))
+
+
+# ---------------------------------------------------------------- the network map (hero)
+
+MAP_LINES = 8          # organizations drawn as lines, the rest sit on the circle line
+MAP_C = (360.0, 300.0)  # interchange
+MAP_R0, MAP_R1, MAP_L2 = 44.0, 128.0, 122.0
+
+
+def _u(deg):
+    import math
+    a = math.radians(deg)
+    return math.cos(a), math.sin(a)
+
+
+def _pt(p, d, dist):
+    return p[0] + d[0] * dist, p[1] + d[1] * dist
+
+
+def top_orgs(orgs):
+    return sorted(orgs, key=lambda o: -o['count'])[:MAP_LINES]
+
+
+def network_map(ctx, lang, small=False):
+    """Draws the merged pull requests as a transit map: one line per top organization, its repositories
+    as stops, all lines spiralling into the interchange that holds the total. Coordinates are computed
+    here so the map always follows MERGED.md."""
+    H = ctx['t'][lang]['hero']
+    orgs = ctx['orgs']
+    top = top_orgs(orgs)
+    rest = [o for o in orgs if o not in top]
+    C = MAP_C
+    river = '<path id="k-river%s" d="M-40 596C120 548 250 632 420 592S640 520 780 548" class="k-river"/>' % ('-og' if small else '')
+    river_t = '' if small else ('<text class="k-river-t"><textPath href="#k-river" startOffset="8%%">%s</textPath></text>' % e(H['map_river']))
+    lines, ticks, labels, terms, trains = [], [], [], [], []
+    for k, o in enumerate(top):
+        d1 = -90 + k * 45
+        u1, u2 = _u(d1), _u(d1 + 45)
+        nrm = _u(d1 - 45)                       # labels go to the outer side of the spiral
+        p0, p1 = _pt(C, u1, MAP_R0), _pt(C, u1, MAP_R1)
+        p2 = _pt(p1, u2, MAP_L2)
+        path = 'M%.1f %.1fL%.1f %.1fL%.1f %.1f' % (p2[0], p2[1], p1[0], p1[1], p0[0], p0[1])
+        style = ' style="--c:var(--l%d)"' % (k + 1)
+        lines.append('<path class="k-ln" data-line="%d"%s d="%s"/>' % (k, style, path))
+        # stops: two repositories on the outer segment, labels set the metro way
+        # (horizontal text beside slanted or vertical track, 45 degree text beside level track)
+        names = [r['name'] for r in o['repos'] if len(r['name'].split('/')[-1]) <= 16][:2]
+        n = (-u2[1], u2[0])
+        if n[0] * nrm[0] + n[1] * nrm[1] < 0:
+            n = (-n[0], -n[1])
+        for j, name in enumerate(names):
+            at = _pt(p2, (-u2[0], -u2[1]), 42 + j * 40)
+            t_end = _pt(at, n, 10)
+            ticks.append('<path class="k-tick" data-line="%d"%s d="M%.1f %.1fL%.1f %.1f"><title>%s</title></path>' % (
+                k, style, at[0], at[1], t_end[0], t_end[1], e(name)))
+            short = e(name.split('/')[-1])
+            if abs(u2[1]) < .2:     # level track
+                lx, ly = _pt(at, n, 15)
+                anchor = 'start' if n[1] < 0 else 'end'
+                labels.append('<text class="k-st-l" data-line="%d" x="%.1f" y="%.1f" text-anchor="%s" transform="rotate(-45 %.1f %.1f)">%s</text>' % (
+                    k, lx, ly + 4, anchor, lx, ly, short))
+            else:
+                lx, ly = _pt(at, n, 15)
+                anchor = 'start' if n[0] > .1 else ('end' if n[0] < -.1 else 'middle')
+                labels.append('<text class="k-st-l" data-line="%d" x="%.1f" y="%.1f" text-anchor="%s">%s</text>' % (k, lx, ly + 4, anchor, short))
+        # terminus: the organization
+        tx, ty = _pt(p2, u2, 20)
+        anchor = 'start' if u2[0] > .35 else ('end' if u2[0] < -.35 else 'middle')
+        y0 = ty + (6 if abs(u2[0]) > .35 else (16 if u2[1] > 0 else -14))
+        terms.append('<circle class="k-term" data-line="%d"%s cx="%.1f" cy="%.1f" r="9"/>' % (k, style, p2[0], p2[1]))
+        labels.append('<text class="k-term-l" data-line="%d" x="%.1f" y="%.1f" text-anchor="%s">%s<tspan class="k-term-n" dx="7">%d</tspan></text>' % (
+            k, tx, y0, anchor, e(o['name'] if len(o['name']) < 14 else o['name'].split()[0]), o['count']))
+        if not small:
+            dur = 5.2 + (k % 4) * .7
+            trains.append('<circle class="k-train" data-line="%d"%s r="5"><animateMotion dur="%.1fs" begin="%.1fs" repeatCount="indefinite" '
+                          'path="%s" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .25 1"/>'
+                          '<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.86;1" dur="%.1fs" begin="%.1fs" repeatCount="indefinite"/></circle>' % (
+                              k, style, dur, -k * .8, path, dur, -k * .8))
+    # circle line with every other organization as a small stop, kept clear of the radial lines
+    ring_r = 80
+    dots = []
+    per_gap = -(-len(rest) // MAP_LINES)
+    for i, o in enumerate(rest):
+        gap, idx = divmod(i, per_gap)
+        if gap >= MAP_LINES:
+            gap, idx = MAP_LINES - 1, idx + per_gap
+        a = -90 + gap * 45 + 8 + idx * (29.0 / max(1, per_gap - 1))
+        x, y = _pt(C, _u(a), ring_r)
+        dots.append('<circle class="k-ring-stop" cx="%.1f" cy="%.1f" r="2.6"><title>%s, %d</title></circle>' % (x, y, e(o['name']), o['count']))
+    hub = ('<g class="k-hub"><circle cx="%.0f" cy="%.0f" r="52"/><text class="k-hub-n" x="%.0f" y="%.0f" text-anchor="middle">%d</text>'
+           '<text class="k-hub-l" x="%.0f" y="%.0f" text-anchor="middle">%s</text></g>') % (
+        C[0], C[1], C[0], C[1] + 9, ctx['stats']['prs'], C[0], C[1] + 27, e(H['map_hub']))
+    label = fmt(H['map_label'], n=len(top), prs=ctx['stats']['prs'], rest=len(rest))
+    return ('<svg class="k-map" viewBox="-50 0 820 640" width="820" height="640" role="img" aria-label="%s" focusable="false">'
+            '<g class="k-map-bg">%s%s</g><circle class="k-ring" cx="%.0f" cy="%.0f" r="%d"/>%s<g class="k-lines">%s</g><g class="k-ticks">%s</g>'
+            '%s<g class="k-trains">%s</g>%s<g class="k-labels">%s</g></svg>') % (
+        e(label), river, river_t, C[0], C[1], ring_r, ''.join(dots), ''.join(lines), ''.join(ticks), ''.join(terms), ''.join(trains), hub, ''.join(labels))
+
+
+def map_legend(ctx, lang):
+    H = ctx['t'][lang]['hero']
+    top = top_orgs(ctx['orgs'])
+    rest = len(ctx['orgs']) - len(top)
+    items = ''.join('<li><a href="#org-{slug}" data-line="{k}" style="--c:var(--l{n})"><span class="k-rd">{c}</span><span class="k-lg-name">{name}</span></a></li>'.format(
+        slug=o['slug'], k=k, n=k + 1, c=o['count'], name=e(o['name'])) for k, o in enumerate(top))
+    items += '<li class="k-lg-ring"><a href="#open-source"><span class="k-rd k-rd-ring">{n}</span><span class="k-lg-name">{t}</span></a></li>'.format(
+        n=rest, t=e(fmt(H['map_circle'], rest=rest)))
+    return '<div class="k-legend"><p class="k-legend-t">%s</p><ol>%s</ol></div>' % (e(H['map_lines']), items)
 
 
 # ---------------------------------------------------------------- home page sections
@@ -363,16 +470,14 @@ def hero(ctx, lang):
     T = ctx['t'][lang]
     H = T['hero']
     S = ctx['stats']
-    stats = ''.join([stat(S['prs'], H['stat_prs'], 'git-merge'), stat(S['orgs'], H['stat_orgs'], 'building'),
-                     stat(S['projects'], H['stat_projects'], 'cube'), stat(S['npm'], H['stat_npm'], 'package')])
+    stats = ''.join([stat(S['prs'], H['stat_prs']), stat(S['orgs'], H['stat_orgs']), stat(S['projects'], H['stat_projects']), stat(S['npm'], H['stat_npm'])])
     P = ctx['profile']
     hire = P['base_path'] + T['hire']['path']
     return '''<section class="k-hero" aria-labelledby="hero-title">
- <div class="k-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
  <div class="k-wrap k-hero-grid">
   <div class="k-hero-copy rv">
-   <p class="k-pill">{pin}<span>{eyebrow}</span></p>
-   <h1 id="hero-title" class="k-h1">{h1a} <span class="k-grad">{h1b}</span></h1>
+   <p class="k-sign"><span class="k-sign-dot" aria-hidden="true"></span><span>{eyebrow}</span></p>
+   <h1 id="hero-title" class="k-h1">{h1a} <span class="k-route">{h1b}</span></h1>
    <p class="k-hero-lead">{lead}</p>
    <div class="k-cta">
     <a class="k-btn k-btn-primary k-btn-lg" href="#projects">{cta}{arrow}</a>
@@ -383,53 +488,25 @@ def hero(ctx, lang):
     <li><a href="{npm}">{pkg}<span>npm ~kwy404</span></a></li>
    </ul>
   </div>
-  <div class="k-hero-art rv" style="--d:.12s">{visual}</div>
+  <figure class="k-map-fig rv" style="--d:.1s" data-map>{map}<figcaption>{legend}</figcaption></figure>
  </div>
- <div class="k-wrap"><div class="k-stats rv" style="--d:.2s">{stats}</div></div>
-</section>'''.format(pin=icon('map-pin'), eyebrow=e(H['eyebrow']), h1a=e(H['h1a']), h1b=e(H['h1b']), lead=e(H['lead']),
+ <div class="k-wrap"><div class="k-board rv" style="--d:.15s">{stats}</div></div>
+</section>'''.format(eyebrow=e(H['eyebrow']), h1a=e(H['h1a']), h1b=e(H['h1b']), lead=e(H['lead']),
                      cta=e(H['cta']), arrow=icon('arrow-right'), hire=hire, brief=icon('briefcase'), cta2=e(H['cta2']),
-                     gh=P['github'], ghi=icon('brand-github'), npm=P['npm'], pkg=icon('package'), visual=hero_visual(ctx, lang), stats=stats)
-
-
-def hero_visual(ctx, lang):
-    H = ctx['t'][lang]['hero']
-    code = [('ctx', '1', 'def render(chunks):'),
-            ('ctx', '2', '    out = []'),
-            ('ctx', '3', '    for chunk in chunks:'),
-            ('del', '4', '        out.append(chunk)'),
-            ('add', '4', '        out.append(escape(chunk))'),
-            ('ctx', '5', "    return ''.join(out)"),
-            ('ctx', '6', ''),
-            ('add', '7', 'def test_escapes_markup():'),
-            ('add', '8', "    assert render(['<b>']) == '&lt;b&gt;'")]
-    rows = ''.join('<div class="k-ln k-ln-%s"><span class="k-ln-n">%s</span><span class="k-ln-s" data-s="%s"></span><code>%s</code></div>' % (
-        k, n, {'add': '+', 'del': '-', 'ctx': ''}[k], e(c) or '&nbsp;') for k, n, c in code)
-    avatars = ''.join('<img src="%s" alt="" width="28" height="28" decoding="async">' % o['logo'] for o in ctx['orgs'][:4] if o.get('logo'))
-    return '''<div class="k-visual" role="img" aria-label="{label}">
- <div class="k-beam"></div>
- {graph}
- <div class="k-win">
-  <div class="k-win-bar"><span class="k-dots"><i></i><i></i><i></i></span><span class="k-win-tab is-on">{code_i}html.py</span><span class="k-win-tab">test_html.py</span><span class="k-win-pr">#1381</span></div>
-  <div class="k-win-body">{rows}</div>
- </div>
- <div class="k-float k-float-merge"><span class="k-tile k-tile-merge">{merge}</span><div><strong>{merged}</strong><span>{title}</span></div></div>
- <div class="k-float k-float-test"><span class="k-tile k-tile-ok">{check}</span><div><strong>{checks}</strong><span class="k-bars"><i></i><i></i><i></i><i></i><i></i></span></div></div>
- <div class="k-float k-float-review"><span class="k-avs">{avatars}</span><span>{review}</span></div>
-</div>'''.format(label=e(H['visual_label']), graph=art('hero-graph'), code_i=icon('code', 'i i-xs'), rows=rows,
-                 merge=icon('git-merge'), merged=e(H['visual_merged']), title=e(H['visual_title']), check=icon('check'),
-                 checks=e(H['visual_checks']), avatars=avatars, review=e(H['visual_review']))
+                     gh=P['github'], ghi=icon('brand-github'), npm=P['npm'], pkg=icon('package'),
+                     map=network_map(ctx, lang), legend=map_legend(ctx, lang), stats=stats)
 
 
 def marquee(ctx, lang):
-    items = ''.join('<li><img src="%s" alt="" width="32" height="32" loading="lazy" decoding="async"><span>%s</span></li>' % (o['logo'], e(o['name']))
-                    for o in ctx['orgs'] if o.get('logo'))
-    return '''<section class="k-marquee" aria-label="{label}">
- <p class="k-marquee-label">{label}</p>
- <div class="k-marquee-track"><ul>{items}</ul><ul aria-hidden="true">{items}</ul></div>
+    items = ''.join('<li>%s</li>' % e(o['name']) for o in ctx['orgs'])
+    return '''<section class="k-ticker" aria-label="{label}">
+ <p class="k-ticker-label"><span class="k-ticker-lamp" aria-hidden="true"></span>{label}</p>
+ <div class="k-ticker-win"><div class="k-ticker-track"><ul>{items}</ul><ul aria-hidden="true">{items}</ul></div></div>
 </section>'''.format(label=e(ctx['t'][lang]['marquee']), items=items)
 
 
 CAT_ICON = {'frameworks': 'layers', 'libraries': 'library', 'tools': 'wrench', 'apps': 'app-window'}
+CAT_LINE = {'frameworks': 1, 'libraries': 2, 'tools': 3, 'apps': 4}
 
 
 def project_card(ctx, lang, p):
@@ -445,24 +522,26 @@ def project_card(ctx, lang, p):
     links.append('<a class="k-btn k-btn-sm k-btn-soft" href="https://github.com/%s">%s%s</a>' % (e(p['repo']), icon('brand-github'), e(T['source'])))
     tags = ''.join('<li>%s</li>' % e(t) for t in p.get('tags', []))
     feat = p.get('featured')
+    size = 72 if feat else 44
     logo = '<img src="%s" alt="%s logo" width="%d" height="%d" loading="lazy" decoding="async">' % (
-        p['logo_local'], e(p['name']), 64 if feat else 48, 64 if feat else 48) if p.get('logo_local') else icon(CAT_ICON[p['category']])
-    hue = int(hashlib.md5(p['slug'].encode()).hexdigest()[:4], 16) % 360
+        p['logo_local'], e(p['name']), size, size) if p.get('logo_local') else icon(CAT_ICON[p['category']])
     badge = '<span class="k-badge k-badge-feat">%s%s</span>' % (icon('star', 'i i-xs'), e(T['featured'])) if feat else ''
     npm_line = '<p class="k-pc-npm" v-pre><code>npm i %s</code></p>' % e(p['npm']) if (feat and p.get('npm')) else ''
-    return '''<article class="k-pc{fc} spot" id="p-{slug}" style="--h:{hue}" :class="{{'is-hidden': !show('{slug}')}}">
+    return '''<article class="k-pc{fc}" id="p-{slug}" style="--c:var(--l{line})" :class="{{'is-hidden': !show('{slug}')}}">
  <div class="k-pc-top">
   <span class="k-pc-logo">{logo}</span>
   <div class="k-pc-title"><h3><a href="{href}">{name}</a></h3><p class="k-pc-tag" v-pre>{tagline}</p></div>
  </div>
- <div class="k-pc-badges"><span class="k-badge">{cat_i}{cat}</span>{badge}</div>
- <p class="k-pc-desc" v-pre>{desc}</p>
- {npm_line}
- <ul class="k-tags" v-pre>{tags}</ul>
- <div class="k-pc-links">{links}</div>
-</article>'''.format(fc=' k-pc-feat' if feat else '', slug=p['slug'], hue=hue, logo=logo, href=e(p.get('site') or 'https://github.com/' + p['repo']),
-                     name=e(p['name']), tagline=e(tx['tagline']), cat_i=icon(CAT_ICON[p['category']], 'i i-xs'), cat=e(T[p['category']]),
-                     badge=badge, desc=e(tx['description']), npm_line=npm_line, tags=tags, links=''.join(links))
+ <div class="k-pc-body">
+  <div class="k-pc-badges"><span class="k-badge k-badge-line">{cat}</span>{badge}</div>
+  <p class="k-pc-desc" v-pre>{desc}</p>
+  {npm_line}
+  <ul class="k-tags" v-pre>{tags}</ul>
+  <div class="k-pc-links">{links}</div>
+ </div>
+</article>'''.format(fc=' k-pc-feat' if feat else '', slug=p['slug'], line=CAT_LINE[p['category']], logo=logo,
+                     href=e(p.get('site') or 'https://github.com/' + p['repo']), name=e(p['name']), tagline=e(tx['tagline']),
+                     cat=e(T[p['category']]), badge=badge, desc=e(tx['description']), npm_line=npm_line, tags=tags, links=''.join(links))
 
 
 def projects_section(ctx, lang):
@@ -470,15 +549,12 @@ def projects_section(ctx, lang):
     cats = ['all'] + ctx['cats']
     counts = {c: sum(1 for p in ctx['projects'] if c == 'all' or p['category'] == c) for c in cats}
     seg = ''.join('<button type="button" role="radio" class="k-seg-btn" data-cat="{c}" :aria-checked="String(cat === \'{c}\')" '
-                  ':tabindex="cat === \'{c}\' ? 0 : -1" aria-checked="{ac}" tabindex="{ti}" @click="pick(\'{c}\')">{ic}<span>{label}</span><span class="k-seg-n">{n}</span></button>'.format(
+                  ':tabindex="cat === \'{c}\' ? 0 : -1" aria-checked="{ac}" tabindex="{ti}" @click="pick(\'{c}\')"{st}><span class="k-seg-dot" aria-hidden="true"></span>'
+                  '<span>{label}</span><span class="k-seg-n">{n}</span></button>'.format(
                       c=c, ac='true' if c == 'all' else 'false', ti='0' if c == 'all' else '-1', label=e(T[c]), n=counts[c],
-                      ic=icon('grid' if c == 'all' else CAT_ICON[c], 'i i-xs')) for c in cats)
-    cards = ''.join(project_card(ctx, lang, p) for p in ctx['projects'])
-    for i, p in enumerate(ctx['featured']):
-        size = {0: ' k-pc-big', 3: ' k-pc-wide'}.get(i, '')
-        cards = cards.replace('<article class="k-pc k-pc-feat spot" id="p-%s"' % p['slug'], '<article class="k-pc k-pc-feat%s spot" id="p-%s"' % (size, p['slug']), 1)
-        if i == 0 and p.get('logo_local'):
-            cards = cards.replace('<div class="k-pc-top">', '<img class="k-pc-water" src="%s" alt="" width="320" height="320" loading="lazy" decoding="async"><div class="k-pc-top">' % p['logo_local'], 1)
+                      st='' if c == 'all' else ' style="--c:var(--l%d)"' % CAT_LINE[c]) for c in cats)
+    feats = ''.join(project_card(ctx, lang, p) for p in ctx['projects'] if p.get('featured'))
+    others = ''.join(project_card(ctx, lang, p) for p in ctx['projects'] if not p.get('featured'))
     lead = fmt(T['lead'], projects=len(ctx['projects']))
     return '''<section id="projects" class="k-sec k-sec-projects" aria-labelledby="projects-title">
  <div class="k-wrap">
@@ -495,7 +571,8 @@ def projects_section(ctx, lang):
     </div>
    </div>
    <p class="k-count" aria-live="polite">{{ countText() }}</p>
-   <div class="k-grid-projects">{cards}</div>
+   <div class="k-route-feat">{feats}</div>
+   <div class="k-grid-projects">{others}</div>
    <div class="k-empty" :class="{{'is-on': none()}}">
     {empty_art}
     <h3>{et}</h3><p>{ex}</p>
@@ -503,23 +580,28 @@ def projects_section(ctx, lang):
    </div>
   </div>
  </div>
-</section>'''.format(head=section_head(T['eyebrow'], T['h2'], lead, 'projects', '<div class="k-sec-art" aria-hidden="true">%s</div>' % art('workshop')),
+</section>'''.format(head=section_head(T['eyebrow'], T['h2'], lead, 'projects', 1),
                      fl=e(T['filter_label']), seg=seg, search_i=icon('search', 'i k-search-i'), sl=e(T['search']), ph=e(T['search_ph']),
-                     clear=e(T['clear']), x=icon('x'), cards=cards, empty_art=art('empty'), et=e(T['empty_title']), ex=e(T['empty_text']))
+                     clear=e(T['clear']), x=icon('x'), feats=feats, others=others, empty_art=art('empty'), et=e(T['empty_title']), ex=e(T['empty_text']))
+
+
+def org_line(ctx, o):
+    k = ctx['line_of'].get(o['slug'])
+    return 'var(--l%d)' % (k + 1) if k is not None else 'var(--ring)'
 
 
 def oss_section(ctx, lang):
     T = ctx['t'][lang]['oss']
     S = ctx['stats']
     lead = fmt(T['lead'], prs=S['prs'], orgs=S['orgs'])
-    stats = ''.join([stat(S['prs'], T['stat_prs'], 'git-merge'), stat(S['orgs'], T['stat_orgs'], 'building'), stat(S['repos'], T['stat_repos'], 'git-branch')])
+    stats = ''.join([stat(S['prs'], T['stat_prs']), stat(S['orgs'], T['stat_orgs']), stat(S['repos'], T['stat_repos'])])
     top = sorted(ctx['orgs'], key=lambda o: -o['count'])[:10]
     mx = top[0]['count']
-    bars = ''.join('<li><a href="#org-{slug}" class="k-bar-row" data-open="{slug}"><img src="{logo}" alt="" width="24" height="24" loading="lazy" decoding="async">'
+    bars = ''.join('<li><a href="#org-{slug}" class="k-bar-row" data-open="{slug}" style="--c:{c}"><img src="{logo}" alt="" width="24" height="24" loading="lazy" decoding="async">'
                    '<span class="k-bar-name">{name}</span><span class="k-bar"><i style="--w:{w:.3f}"></i></span><span class="k-bar-n">{n}</span></a></li>'.format(
-                       slug=o['slug'], logo=o.get('logo', ''), name=e(o['name']), w=o['count'] / mx, n=o['count']) for o in top)
-    hl = ''.join('<li class="k-hl"><span class="k-hl-dot" aria-hidden="true"></span><div><p class="k-hl-repo"><a href="{ru}">{repo}</a>'
-                 '<span class="k-hl-stars">{star}{stars} <span class="sr-only">{sl}</span></span></p><p class="k-hl-title" v-pre><a href="{u}">{t}</a></p></div></li>'.format(
+                       slug=o['slug'], c=org_line(ctx, o), logo=o.get('logo', ''), name=e(o['name']), w=o['count'] / mx, n=o['count']) for o in top)
+    hl = ''.join('<li class="k-hl"><p class="k-hl-repo"><a href="{ru}">{repo}</a></p><p class="k-hl-title" v-pre><a href="{u}">{t}</a></p>'
+                 '<p class="k-hl-stars">{star}{stars}<span class="sr-only"> {sl}</span></p></li>'.format(
                      ru=e(h['repo_url']), repo=e(h['repo']), star=icon('star', 'i i-xs'), stars=e(h['stars']), sl=e(T['stars']), u=e(h['url']), t=h['title'])
                  for h in ctx['highlights'])
     cards = []
@@ -530,23 +612,23 @@ def oss_section(ctx, lang):
             prs=''.join('<li><a href="{u}">{ic}<span>{t}{nt}</span><span class="k-pr-n">#{num}</span></a></li>'.format(
                 u=e(p['url']), ic=icon('git-pull-request', 'i i-xs'), t=p['title'], num=p['num'], nt=('<small class="k-pr-note">%s</small>' % p['note']) if p['note'] else '') for p in r['prs'])) for r in o['repos'])
         search = ' '.join([o['name'], o['login']] + [r['name'] for r in o['repos']]).lower()
-        cards.append('''<article class="k-org" id="org-{slug}" :class="{{'is-open': isOpen('{slug}'), 'is-hidden': !match('{slug}')}}" data-q="{q}">
+        cards.append('''<article class="k-org" id="org-{slug}" style="--c:{c}" :class="{{'is-open': isOpen('{slug}'), 'is-hidden': !match('{slug}')}}" data-q="{q}">
  <button class="k-org-head" type="button" aria-controls="org-{slug}-prs" :aria-expanded="String(isOpen('{slug}'))" aria-expanded="false" @click="toggle('{slug}')">
   <img src="{logo}" alt="" width="40" height="40" loading="lazy" decoding="async">
   <span class="k-org-txt"><span class="k-org-name">{name}</span><span class="k-org-meta">{label}</span></span>
   <span class="k-org-count" aria-hidden="true">{n}</span>{chev}
  </button>
  <div class="k-org-body" id="org-{slug}-prs" v-pre>{note}<ul class="k-repos">{repos}</ul></div>
-</article>'''.format(slug=o['slug'], q=e(search), logo=o.get('logo', ''), name=e(o['name']), label=e(prs_label), n=o['count'],
+</article>'''.format(slug=o['slug'], c=org_line(ctx, o), q=e(search), logo=o.get('logo', ''), name=e(o['name']), label=e(prs_label), n=o['count'],
                      chev=icon('chevron-down', 'i i-chev'), note=('<p class="k-org-note">%s</p>' % e(o['note'])) if o['note'] else '', repos=repos))
     P = ctx['profile']
     return '''<section id="open-source" class="k-sec k-sec-oss" aria-labelledby="open-source-title">
  <div class="k-wrap">
   {head}
-  <div class="k-stats k-stats-3 rv">{stats}</div>
+  <div class="k-board k-board-3 rv">{stats}</div>
   <div class="k-oss-grid">
-   <div class="k-panel rv"><h3 class="k-h3">{tt}</h3><ol class="k-bars-list">{bars}</ol></div>
-   <div class="k-panel rv" style="--d:.1s"><h3 class="k-h3">{ht}</h3><ol class="k-hls">{hl}</ol></div>
+   <div class="k-panel k-ridership rv"><h3 class="k-h3">{tt}</h3><ol class="k-bars-list">{bars}</ol></div>
+   <div class="k-departures rv" style="--d:.1s"><h3 class="k-dep-t"><span class="k-ticker-lamp" aria-hidden="true"></span>{ht}</h3><ol class="k-hls">{hl}</ol></div>
   </div>
   <div class="k-orgs" v-data="orgs()">
    <div class="k-orgs-head">
@@ -558,7 +640,7 @@ def oss_section(ctx, lang):
   </div>
   <p class="k-center"><a class="k-btn k-btn-ghost" href="{merged}">{fi}{all}{ar}</a></p>
  </div>
-</section>'''.format(head=section_head(T['eyebrow'], T['h2'], lead, 'open-source', '<div class="k-sec-art" aria-hidden="true">%s</div>' % art('merge')),
+</section>'''.format(head=section_head(T['eyebrow'], T['h2'], lead, 'open-source', 2),
                      stats=stats, tt=e(T['top']), bars=bars, ht=e(T['highlights']), hl=hl, ot=e(T['orgs']), ol=e(T['orgs_lead']),
                      search_i=icon('search', 'i k-search-i'), osl=e(T['search']), oph=e(T['search_ph']), cards=''.join(cards), oe=e(T['orgs_empty']),
                      merged=P['merged_md'], fi=icon('file-text'), all=e(T['all']), ar=icon('arrow-up-right'))
@@ -566,11 +648,12 @@ def oss_section(ctx, lang):
 
 def stack_section(ctx, lang):
     T = ctx['t'][lang]['stack']
-    tiles = ''.join('<div class="k-stack-card rv" style="--d:{d}s"><span class="k-tile">{ic}</span><h3 class="k-h3">{t}</h3><ul class="k-chips">{items}</ul></div>'.format(
-        d=i * 0.06, ic=icon(g['icon']), t=e(T[g['key']]), items=''.join('<li>%s</li>' % e(x) for x in g['items'])) for i, g in enumerate(ctx['profile']['stack']))
+    strips = ''.join('<div class="k-strip rv" style="--c:var(--l{n});--d:{d}s"><h3 class="k-strip-t"><span class="k-rd">{ic}</span>{t}</h3><ol class="k-stops">{items}</ol></div>'.format(
+        n=(i % 5) + 1, d=i * 0.06, ic=icon(g['icon']), t=e(T[g['key']]), items=''.join('<li><span>%s</span></li>' % e(x) for x in g['items']))
+        for i, g in enumerate(ctx['profile']['stack']))
     return '''<section id="stack" class="k-sec k-sec-stack" aria-labelledby="stack-title">
- <div class="k-wrap">{head}<div class="k-stack-grid">{tiles}</div></div>
-</section>'''.format(head=section_head(T['eyebrow'], T['h2'], T['lead'], 'stack'), tiles=tiles)
+ <div class="k-wrap">{head}<div class="k-strips">{strips}</div></div>
+</section>'''.format(head=section_head(T['eyebrow'], T['h2'], T['lead'], 'stack', 3), strips=strips)
 
 
 def contact_band(ctx, lang, heading_id='contact-title'):
@@ -578,8 +661,8 @@ def contact_band(ctx, lang, heading_id='contact-title'):
     C = T['contact']
     return '''<section id="contact" class="k-sec k-sec-contact" aria-labelledby="{hid}">
  <div class="k-wrap">
-  <div class="k-band rv">
-   <div class="k-band-copy">
+  <div class="k-ticket rv">
+   <div class="k-ticket-main">
     <p class="k-eyebrow">{eyebrow}</p>
     <h2 id="{hid}" class="k-h2">{h2}</h2>
     <p class="k-lead">{text}</p>
@@ -597,7 +680,7 @@ def contact_band(ctx, lang, heading_id='contact-title'):
     </ul>
     <p class="k-muted k-founder">{founder} <a href="{zupte}">zupte.com</a></p>
    </div>
-   <div class="k-band-art" aria-hidden="true">{art}</div>
+   <div class="k-ticket-stub" aria-hidden="true">{art}</div>
   </div>
  </div>
 </section>'''.format(hid=heading_id, eyebrow=e(C['eyebrow']), h2=e(C['h2']), text=e(C['text']), mail=P['email'], mail_i=icon('mail'),
@@ -650,11 +733,11 @@ def build_hire(ctx, lang):
                                                                      'es': 'Google, Microsoft, Meta, Apple, Amazon, Netflix, NVIDIA, Mozilla y Cloudflare',
                                                                      'ja': 'Google、Microsoft、Meta、Apple、Amazon、Netflix、NVIDIA、Mozilla、Cloudflare'}[lang])
     alternates = [(l2, ctx['t'][l2]['hire']['path']) for l2 in LANGS]
-    paths = ''.join('<div class="k-path rv" style="--d:{d}s"><span class="k-tile">{ic}</span><h3 class="k-h3">{t}</h3><p>{dd}</p><ul class="k-checks">{pts}</ul></div>'.format(
-        d=i * .08, ic=icon(['rocket', 'briefcase'][i]), t=e(x['t']), dd=e(x['d']), pts=''.join('<li>%s%s</li>' % (icon('check', 'i i-xs'), e(pt)) for pt in x['pts']))
+    paths = ''.join('<div class="k-path rv" style="--d:{d}s;--c:var(--l{n})"><span class="k-rd k-rd-lg">{ic}</span><h3 class="k-h3">{t}</h3><p>{dd}</p><ul class="k-checks">{pts}</ul></div>'.format(
+        d=i * .08, n=i + 1, ic=icon(['rocket', 'briefcase'][i]), t=e(x['t']), dd=e(x['d']), pts=''.join('<li>%s%s</li>' % (icon('check', 'i i-xs'), e(pt)) for pt in x['pts']))
         for i, x in enumerate(H['paths']))
-    svc = ''.join('<div class="k-svc rv spot" style="--d:{d}s"><span class="k-tile">{ic}</span><h3 class="k-h3">{t}</h3><p>{dd}</p></div>'.format(
-        d=i * .05, ic=icon(SVC_ICONS[i % len(SVC_ICONS)]), t=e(x['t']), dd=e(x['d'])) for i, x in enumerate(H['svc']))
+    svc = ''.join('<div class="k-svc rv" style="--d:{d}s;--c:var(--l{n})"><span class="k-rd k-rd-lg">{ic}</span><h3 class="k-h3">{t}</h3><p>{dd}</p></div>'.format(
+        d=i * .05, n=(i % 5) + 1, ic=icon(SVC_ICONS[i % len(SVC_ICONS)]), t=e(x['t']), dd=e(x['d'])) for i, x in enumerate(H['svc']))
     avail = ''.join('<li>%s%s</li>' % (icon(ic, 'i i-xs'), e(a)) for ic, a in zip(['globe', 'map-pin', 'message-circle', 'briefcase'], H['avail']))
     faq = ''.join('''<div class="k-faq-item" :class="{{'is-open': isOpen({i})}}"><h3><button type="button" id="faq-b{i}" aria-controls="faq-p{i}" aria-expanded="false" :aria-expanded="String(isOpen({i}))" @click="toggle({i})"><span>{q}</span>{chev}</button></h3>
 <div class="k-faq-a" id="faq-p{i}" role="region" aria-labelledby="faq-b{i}" v-pre><p>{a}</p></div></div>'''.format(i=i, q=e(x['q']), a=e(x['a']), chev=icon('chevron-down', 'i i-chev'))
@@ -662,12 +745,11 @@ def build_hire(ctx, lang):
     stack = ''.join('<li>%s</li>' % e(x) for g in P['stack'] for x in g['items'][:5])
     founder = H['founder'].replace('<a href="https://zupte.com" rel="noopener">', '<a href="https://zupte.com">')
     body = '''<section class="k-hero k-hero-sub" aria-labelledby="hire-title">
- <div class="k-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
  <div class="k-wrap">
   <nav class="k-crumbs" aria-label="Breadcrumb"><ol><li><a href="{home}">{homel}</a></li><li aria-current="page">{eyebrow}</li></ol></nav>
   <div class="k-sub-grid">
    <div class="rv">
-    <p class="k-pill">{brief}<span>{eyebrow}</span></p>
+    <p class="k-sign"><span class="k-sign-dot" aria-hidden="true"></span><span>{eyebrow}</span></p>
     <h1 id="hire-title" class="k-h1 k-h1-sub">{h1}</h1>
     <p class="k-hero-lead">{lead}</p>
     <div class="k-cta"><a class="k-btn k-btn-primary k-btn-lg" href="mailto:{mail}">{mail_i}{mail}</a><a class="k-btn k-btn-ghost k-btn-lg" href="{resume}">{dl}{rl}</a></div>
@@ -680,12 +762,12 @@ def build_hire(ctx, lang):
 <section class="k-sec k-sec-alt" aria-labelledby="svc-title"><div class="k-wrap"><h2 id="svc-title" class="k-h2">{st}</h2><div class="k-svc-grid">{svc}</div></div></section>
 <section class="k-sec" aria-labelledby="avail-title"><div class="k-wrap"><div class="k-avail-grid">
  <div class="k-panel rv"><h2 id="avail-title" class="k-h3">{at}</h2><ul class="k-checks">{avail}</ul><h3 class="k-h3 k-mt">{stt}</h3><ul class="k-chips">{stack}</ul></div>
- <div class="k-panel k-proof rv" style="--d:.1s"><h2 class="k-h3">{prt}</h2><div class="k-stats k-stats-2">{s1}{s2}</div><p>{prx}</p><p class="k-muted">{founder}</p><a class="k-btn k-btn-soft" href="{home}#open-source">{oss}{ar}</a></div>
+ <div class="k-panel k-proof rv" style="--d:.1s"><h2 class="k-h3">{prt}</h2><div class="k-board k-board-2">{s1}{s2}</div><p>{prx}</p><p class="k-muted">{founder}</p><a class="k-btn k-btn-soft" href="{home}#open-source">{oss}{ar}</a></div>
 </div></div></section>
 <section class="k-sec k-sec-alt" aria-labelledby="faq-title"><div class="k-wrap k-narrow"><h2 id="faq-title" class="k-h2">{ft}</h2><div class="k-faq" v-data="faq()">{faq}</div></div></section>
 '''.format(home=P['base_path'] + url_for(lang), homel=e(T['nav']['home']), brief=icon('briefcase'), eyebrow=e(H['eyebrow']), h1=e(H['h1']),
            lead=lead, mail=P['email'], mail_i=icon('mail'), resume=P['base_path'] + P['resume'][lang], dl=icon('download'), rl=e(T['contact']['resume']),
-           art=art('workshop'), pt=e(H['paths_title']), paths=paths, st=e(H['svc_title']), svc=svc, at=e(H['avail_title']), avail=avail,
+           art=art('ticket'), pt=e(H['paths_title']), paths=paths, st=e(H['svc_title']), svc=svc, at=e(H['avail_title']), avail=avail,
            stt=e(H['stack_title']), stack=stack, prt=e(H['proof_title']), s1=stat(S['prs'], T['oss']['stat_prs'], 'git-merge'),
            s2=stat(S['orgs'], T['oss']['stat_orgs'], 'building'), prx=e(fmt(H['proof_text'], prs=S['prs'], orgs=S['orgs'])), founder=founder,
            oss=e(T['nav']['oss']), ar=icon('arrow-right'), ft=e(H['faq_title']), faq=faq)
@@ -705,9 +787,9 @@ def build_404(ctx):
     N = T['notfound']
     P = ctx['profile']
     others = ''.join('<li><a href="%s" lang="%s">%s</a></li>' % (P['base_path'] + url_for(l), ctx['t'][l]['html_lang'], e(ctx['t'][l]['notfound']['home'])) for l in LANGS[1:])
-    body = '''<section class="k-hero k-hero-sub k-lost" aria-labelledby="lost-title"><div class="k-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+    body = '''<section class="k-hero k-hero-sub k-lost" aria-labelledby="lost-title">
  <div class="k-wrap k-lost-in"><div class="k-lost-art" aria-hidden="true">{art}</div>
- <p class="k-pill">{icon}<span>404</span></p><h1 id="lost-title" class="k-h1 k-h1-sub">{h1}</h1><p class="k-hero-lead">{text}</p>
+ <p class="k-sign"><span class="k-sign-dot" aria-hidden="true"></span><span>404</span></p><h1 id="lost-title" class="k-h1 k-h1-sub">{h1}</h1><p class="k-hero-lead">{text}</p>
  <p class="k-cta k-center"><a class="k-btn k-btn-primary k-btn-lg" href="{home}">{arrow}{homel}</a></p><ul class="k-lost-langs">{others}</ul></div></section>'''.format(
         art=art('lost'), icon=icon('compass'), h1=e(N['h1']), text=e(N['text']), home=P['base_path'], arrow=icon('arrow-right'), homel=e(N['home']), others=others)
     html_ = page(ctx, 'en', N['title'], N['description'], '404.html', [(l, url_for(l)) for l in LANGS], body, [], 'lost')
@@ -751,7 +833,7 @@ def build_meta_files(ctx):
     write('site.webmanifest', json.dumps({
         'name': 'Alexandre Kohler (kwy404)', 'short_name': 'kwy404',
         'description': fmt(ctx['t']['en']['meta']['description'], prs=S['prs'], orgs=S['orgs'], projects=S['projects']),
-        'start_url': P['base_path'], 'scope': P['base_path'], 'display': 'standalone', 'background_color': '#0b0a12', 'theme_color': '#0b0a12',
+        'start_url': P['base_path'], 'scope': P['base_path'], 'display': 'standalone', 'background_color': '#f4f1e8', 'theme_color': '#16181d',
         'icons': [{'src': P['base_path'] + 'assets/icon-192.png', 'sizes': '192x192', 'type': 'image/png'},
                   {'src': P['base_path'] + 'assets/icon-512.png', 'sizes': '512x512', 'type': 'image/png'},
                   {'src': P['base_path'] + 'assets/icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]}, indent=2) + '\n')
@@ -785,7 +867,7 @@ def build_og(ctx):
         cached = os.path.join(CACHE, 'og-%s.png' % lang)
         page_ = fmt(tpl, h1a=e(T['hero']['h1a']), h1b=e(T['hero']['h1b']), prs=S['prs'], orgs=S['orgs'], projects=S['projects'], npm=S['npm'],
                     l_prs=e(T['hero']['stat_prs']), l_orgs=e(T['hero']['stat_orgs']), l_projects=e(T['hero']['stat_projects']),
-                    l_npm=e(T['hero']['stat_npm']), lang=T['html_lang'], mark=ctx['mark'])
+                    l_npm=e(T['hero']['stat_npm']), lang=T['html_lang'], mark=ctx['mark'], map=network_map(ctx, lang, small=True))
         key = hashlib.sha1(page_.encode()).hexdigest()[:12]
         stamp = cached + '.' + key
         if not os.path.exists(stamp) and chrome:
@@ -979,6 +1061,7 @@ def main():
                              for p in projects}} for l in LANGS}
     ctx = {'profile': profile, 't': t, 'projects': projects, 'cats': pdata['categories'], 'featured': [p for p in projects if p.get('featured')],
            'orgs': orgs, 'highlights': highlights, 'stats': stats, 'css': css, 'app_js': app_rel, 'boot_js': boot, 'js_i18n': js_i18n,
+           'line_of': {o['slug']: k for k, o in enumerate(top_orgs(orgs))},
            'mark': art('mark'), 'og_alt': {l: fmt(t[l]['meta']['og_alt'], prs=total, orgs=n_orgs, projects=len(projects)) for l in LANGS}}
     for lang in LANGS:
         build_home(ctx, lang)

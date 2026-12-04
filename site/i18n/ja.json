@@ -35,11 +35,12 @@
     "stat_orgs": "の組織",
     "stat_projects": "個の自作プロジェクト",
     "stat_npm": "個の npm パッケージ",
-    "visual_title": "fix: escape text in the HTML output",
-    "visual_merged": "Merged",
-    "visual_checks": "すべてのチェックに合格",
-    "visual_review": "メンテナーが承認",
-    "visual_label": "テストに合格し差分付きでマージされたプルリクエストのイラスト"
+    "map_label": "マージ済みプルリクエストの路線図。マージ数の多い {n} の組織を路線として描き、{prs} 件すべてが集まる乗換駅へつなげています。環状線にはさらに {rest} の組織があります",
+    "map_hub": "マージ",
+    "map_circle": "環状線にさらに {rest} の組織",
+    "map_river": "upstream",
+    "map_lines": "マージ数の多い路線",
+    "map_stops": "{n} 駅"
   },
   "marquee": "プルリクエストをマージしてくれたメンテナーの組織",
   "projects": {

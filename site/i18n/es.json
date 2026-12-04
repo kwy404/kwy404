@@ -35,11 +35,12 @@
     "stat_orgs": "organizaciones",
     "stat_projects": "proyectos propios",
     "stat_npm": "paquetes en npm",
-    "visual_title": "fix: escape text in the HTML output",
-    "visual_merged": "Merged",
-    "visual_checks": "Todos los tests pasaron",
-    "visual_review": "Aprobado por los mantenedores",
-    "visual_label": "Ilustración de un pull request aceptado con un test que pasa y un diff"
+    "map_label": "Mapa de la red de pull requests aceptados: las {n} organizaciones con más merges dibujadas como líneas que llegan a una estación central con los {prs}, y {rest} organizaciones más en la línea circular",
+    "map_hub": "aceptados",
+    "map_circle": "{rest} organizaciones más en la línea circular",
+    "map_river": "upstream",
+    "map_lines": "Líneas con más merges",
+    "map_stops": "{n} paradas"
   },
   "marquee": "Pull requests aceptados por los mantenedores de",
   "projects": {

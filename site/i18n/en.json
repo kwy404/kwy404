@@ -35,11 +35,12 @@
     "stat_orgs": "organizations",
     "stat_projects": "own projects",
     "stat_npm": "npm packages",
-    "visual_title": "fix: escape text in the HTML output",
-    "visual_merged": "Merged",
-    "visual_checks": "All checks passed",
-    "visual_review": "Approved by maintainers",
-    "visual_label": "Illustration of a merged pull request with a passing test and a diff"
+    "map_label": "Network map of merged pull requests: the {n} organizations with the most merges drawn as lines that run into one interchange holding all {prs}, with {rest} more organizations on the circle line",
+    "map_hub": "merged",
+    "map_circle": "{rest} more organizations on the circle line",
+    "map_river": "upstream",
+    "map_lines": "Lines with the most merges",
+    "map_stops": "{n} stops"
   },
   "marquee": "Pull requests merged by maintainers at",
   "projects": {
