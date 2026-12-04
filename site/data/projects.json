@@ -873,6 +873,39 @@
           "description": "デッドロックしない Node 向けのプロセス間ファイルロック。所有者情報とランダムなトークンを持つアトミックなロックディレクトリ、自動で更新されるロック、保持プロセスが消えたら即座に引き継ぎ、ロックを失うと発火する AbortSignal。"
         }
       }
+    },
+    {
+      "slug": "envyak",
+      "name": "envyak",
+      "category": "libraries",
+      "logo": "https://cdn.jsdelivr.net/gh/kwy404/envyak@029a6ab3632214b84fcf98faf2ccfc544d351d4a/assets/logo.svg",
+      "repo": "kwy404/envyak",
+      "site": "https://kwy404.github.io/envyak/",
+      "npm": "envyak",
+      "tags": [
+        "Environment",
+        "TypeScript",
+        "Validation",
+        "Zero deps"
+      ],
+      "i18n": {
+        "en": {
+          "tagline": "Typed environment variables, every error at once",
+          "description": "Validate and parse environment variables with full TypeScript inference: numbers, booleans, URLs, lists, JSON and dates, every missing or invalid variable reported in one error and secrets never printed. Works on Node, Bun, Deno and edge runtimes."
+        },
+        "pt": {
+          "tagline": "Variáveis de ambiente tipadas, todos os erros de uma vez",
+          "description": "Valida e converte variáveis de ambiente com inferência completa de TypeScript: números, booleanos, URLs, listas, JSON e datas, todas as variáveis ausentes ou inválidas num único erro e segredos nunca impressos. Funciona em Node, Bun, Deno e runtimes de edge."
+        },
+        "es": {
+          "tagline": "Variables de entorno tipadas, todos los errores a la vez",
+          "description": "Valida y convierte variables de entorno con inferencia completa de TypeScript: números, booleanos, URLs, listas, JSON y fechas, todas las variables ausentes o inválidas en un solo error y los secretos nunca se imprimen. Funciona en Node, Bun, Deno y runtimes de edge."
+        },
+        "ja": {
+          "tagline": "型付きの環境変数、エラーはまとめて一度に",
+          "description": "TypeScript の型推論つきで環境変数を検証・変換します。数値、真偽値、URL、リスト、JSON、日付に対応し、不足や不正な変数はすべて一つのエラーで報告し、シークレットの値は決して表示しません。Node、Bun、Deno、エッジランタイムで動きます。"
+        }
+      }
     }
   ]
 }
