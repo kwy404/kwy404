@@ -112,7 +112,7 @@ Selected merged pull requests in widely used projects.
 
 ## Open source projects
 
-Libraries, tools and apps I created and maintain, all MIT licensed, each with its own documentation site.
+Libraries, tools and apps I created and maintain, all MIT licensed (valkyr is MIT or Apache 2.0), each with its own documentation site.
 
 <table>
 <tr><td width="76" align="center"><a href="https://github.com/kwy404/Raiko.js"><img src="https://cdn.jsdelivr.net/gh/kwy404/Raiko.js@main/assets/mascot.svg" width="52" height="52" alt="Raiko.js mascot (full stack TypeScript framework)"></a></td><td><a href="https://github.com/kwy404/Raiko.js"><b>Raiko.js</b></a> · Full stack TypeScript framework<br>Backend and frontend in one file tree: a Next.js style app router with server components, a typed API and client, WebSockets with AES-GCM encryption on Bun, Node, Deno and Cloudflare Workers, auth with OAuth and 2FA, an admin panel with permissions per action, and email templates in TSX. Pages render 24x faster than Next.js 15 on the same Node. <code>npx create-raiko@latest</code> sets up the frontend, CSS, database, sign in and deploy target.<br><a href="https://kwy404.github.io/Raiko.js/">Website</a> · <a href="https://kwy404.github.io/Raiko.js/docs/">Docs</a> · <a href="https://www.npmjs.com/package/raiko.js">npm</a> &nbsp;<a href="https://www.npmjs.com/package/raiko.js"><img src="https://img.shields.io/npm/v/raiko.js?style=flat-square&label=npm&labelColor=30363d&color=8250df" alt="Raiko.js latest version on npm"></a></td></tr>

@@ -702,7 +702,7 @@ def json_ld_home(ctx, lang):
     items = [{'@type': 'ListItem', 'position': i + 1, 'item': {
         '@type': 'SoftwareSourceCode', 'name': p['name'], 'description': (p['i18n'].get(lang) or p['i18n']['en'])['tagline'],
         'codeRepository': 'https://github.com/' + p['repo'], 'url': p.get('site') or 'https://github.com/' + p['repo'],
-        'license': 'https://opensource.org/licenses/MIT', 'author': {'@id': P['base_url'] + '#person'}}} for i, p in enumerate(ctx['projects'])]
+        'license': ['https://opensource.org/licenses/MIT', 'https://www.apache.org/licenses/LICENSE-2.0'] if p['slug'] == 'valkyr' else 'https://opensource.org/licenses/MIT', 'author': {'@id': P['base_url'] + '#person'}}} for i, p in enumerate(ctx['projects'])]
     return [{'@context': 'https://schema.org', '@type': 'ProfilePage', 'url': url, 'name': T['meta']['title'], 'inLanguage': T['html_lang'],
              'dateModified': date.today().isoformat(), 'mainEntity': person},
             {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'kwy404', 'url': P['base_url'], 'inLanguage': [ctx['t'][l]['html_lang'] for l in LANGS]},

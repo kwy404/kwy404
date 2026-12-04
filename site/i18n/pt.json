@@ -46,7 +46,7 @@
   "projects": {
     "eyebrow": "Projetos próprios",
     "h2": "Frameworks, bibliotecas, ferramentas e apps que criei",
-    "lead": "{projects} projetos open source, todos com licença MIT e cada um com seu próprio site. Filtre por tipo ou busque por nome, tag ou ideia.",
+    "lead": "{projects} projetos open source, todos com licença MIT (valkyr é MIT ou Apache 2.0) e cada um com seu próprio site. Filtre por tipo ou busque por nome, tag ou ideia.",
     "filter_label": "Filtrar projetos por tipo",
     "all": "Todos",
     "frameworks": "Frameworks",
@@ -124,7 +124,7 @@
     "merged": "Todos os pull requests aceitos",
     "profile": "Perfil no GitHub",
     "top": "Voltar ao topo",
-    "license": "Os projetos têm licença MIT."
+    "license": "Os projetos têm licença MIT (valkyr é MIT ou Apache 2.0)."
   },
   "notfound": {
     "title": "Página não encontrada | kwy404",
