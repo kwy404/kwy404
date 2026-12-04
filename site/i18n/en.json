@@ -1,0 +1,242 @@
+{
+  "lang": "en",
+  "html_lang": "en",
+  "hreflang": "en",
+  "og_locale": "en_US",
+  "label": "English",
+  "short": "EN",
+  "meta": {
+    "title": "Alexandre Kohler (kwy404) | Full stack open source engineer",
+    "description": "Alexandre Kohler (kwy404): senior full stack engineer in Brazil with {prs} merged pull requests in {orgs} open source organizations and {projects} projects of his own.",
+    "og_alt": "Alexandre Kohler, kwy404: {prs} merged pull requests in {orgs} organizations and {projects} open source projects"
+  },
+  "nav": {
+    "skip": "Skip to content",
+    "projects": "Projects",
+    "oss": "Open source",
+    "stack": "Stack",
+    "contact": "Contact",
+    "hire": "Hire me",
+    "home": "Home",
+    "menu": "Menu",
+    "lang": "Language",
+    "theme_dark": "Switch to dark theme",
+    "theme_light": "Switch to light theme",
+    "theme": "Theme"
+  },
+  "hero": {
+    "eyebrow": "Senior full stack engineer in Brazil, open to remote work",
+    "h1a": "I build open source tools and fix the code",
+    "h1b": "the internet runs on.",
+    "lead": "I am Alexandre Kohler (kwy404). I make frameworks, libraries and apps you can use today, and I send fixes upstream to the projects millions of developers depend on. Every pull request starts from a failing test and explains the root cause.",
+    "cta": "Explore projects",
+    "cta2": "Hire me",
+    "stat_prs": "merged upstream pull requests",
+    "stat_orgs": "organizations",
+    "stat_projects": "own projects",
+    "stat_npm": "npm packages",
+    "visual_title": "fix: escape text in the HTML output",
+    "visual_merged": "Merged",
+    "visual_checks": "All checks passed",
+    "visual_review": "Approved by maintainers",
+    "visual_label": "Illustration of a merged pull request with a passing test and a diff"
+  },
+  "marquee": "Pull requests merged by maintainers at",
+  "projects": {
+    "eyebrow": "Own projects",
+    "h2": "Frameworks, libraries, tools and apps I created",
+    "lead": "{projects} open source projects, all MIT licensed, each with its own website. Filter by kind or search by name, tag or idea.",
+    "filter_label": "Filter projects by kind",
+    "all": "All",
+    "frameworks": "Frameworks",
+    "libraries": "Libraries",
+    "tools": "Tools",
+    "apps": "Apps",
+    "search": "Search projects",
+    "search_ph": "Search by name, tag or idea",
+    "count_one": "1 project",
+    "count": "{n} projects",
+    "featured": "Featured",
+    "website": "Website",
+    "app": "Open",
+    "npm": "npm",
+    "source": "Source",
+    "empty_title": "Nothing matches that yet",
+    "empty_text": "Try another word or show every project.",
+    "clear": "Show all projects",
+    "kbd": "Press / to search"
+  },
+  "oss": {
+    "eyebrow": "Open source contributions",
+    "h2": "Fixes merged upstream, one failing test at a time",
+    "lead": "{prs} merged pull requests in {orgs} organizations. Each one was reviewed and accepted by the maintainers of the project. These are open source contributions, not employment at those companies.",
+    "stat_prs": "merged pull requests",
+    "stat_orgs": "organizations",
+    "stat_repos": "repositories",
+    "highlights": "Highlights in widely used projects",
+    "stars": "stars",
+    "top": "Most merged pull requests by organization",
+    "orgs": "Every organization",
+    "orgs_lead": "Open an organization to see each merged pull request.",
+    "show": "Show pull requests",
+    "hide": "Hide pull requests",
+    "prs_one": "1 pull request",
+    "prs": "{n} pull requests",
+    "all": "Read every merged pull request",
+    "search": "Find an organization",
+    "search_ph": "Organization or repository",
+    "orgs_empty": "No organization matches that search."
+  },
+  "stack": {
+    "eyebrow": "Stack",
+    "h2": "Tools I use to ship",
+    "lead": "More than 10 years building backend systems, APIs and microservices, with typed front ends on top.",
+    "languages": "Languages",
+    "backend": "Back end",
+    "frontend": "Front end and mobile",
+    "data": "Data and messaging",
+    "cloud": "Cloud and infrastructure"
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "h2": "Have a project, a role or a bug? Say hello.",
+    "text": "Based in Brusque, SC, Brazil (UTC-3) and available for remote freelance projects, contracts and full time roles. Email is the fastest way to reach me.",
+    "copy": "Copy email",
+    "copied": "Email copied",
+    "mail": "Send an email",
+    "resume": "Resume (PDF)",
+    "linkedin": "LinkedIn",
+    "whatsapp": "WhatsApp",
+    "github": "GitHub",
+    "npm": "npm",
+    "hire": "How to hire me",
+    "founder": "Founder of Zupte, an event ticketing platform in Brazil."
+  },
+  "footer": {
+    "tagline": "Open source frameworks, libraries and apps, plus fixes merged upstream.",
+    "projects": "Projects",
+    "oss": "Open source",
+    "elsewhere": "Elsewhere",
+    "site": "This site",
+    "built": "Built with",
+    "and": "and",
+    "merged": "All merged pull requests",
+    "profile": "GitHub profile",
+    "top": "Back to top",
+    "license": "Projects are MIT licensed."
+  },
+  "notfound": {
+    "title": "Page not found | kwy404",
+    "description": "This page does not exist. Go back to the portfolio of Alexandre Kohler (kwy404).",
+    "h1": "This page took a wrong branch.",
+    "text": "The address may have changed when the site was rebuilt. Everything lives on the home page now.",
+    "home": "Back to the home page"
+  },
+  "redirect": "This page moved. Continue to the new page.",
+  "hire": {
+    "path": "hire/",
+    "title": "Hire Alexandre Kohler | Senior full stack developer",
+    "desc": "Hire Alexandre Kohler (kwy404), remote senior full stack engineer in Brazil: freelance, contract or full time. TypeScript, Node.js, React, Python, Go.",
+    "eyebrow": "Hire me",
+    "h1": "Hire a senior full stack engineer who ships fixes big teams merge.",
+    "lead": "I am <b>Alexandre Kohler (kwy404)</b>, a Senior Full Stack Software Engineer in Brusque, Brazil, with more than 10 years building backend systems, APIs and microservices. My code is already merged by engineering teams at {big}: <b>{prs} merged pull requests in {orgs} organizations</b>. I am open to freelance projects, contracts and full time remote roles.",
+    "paths_title": "Two ways to work together",
+    "paths": [
+      {
+        "t": "Freelance and projects",
+        "d": "For startups, agencies and companies that need a senior developer for a defined scope.",
+        "pts": [
+          "Backend, APIs and integrations",
+          "Full stack web apps from zero to production",
+          "Fixes, performance work and code review",
+          "Fixed scope or hourly, in English, Portuguese or Spanish"
+        ]
+      },
+      {
+        "t": "Full time and contract roles",
+        "d": "For teams hiring a remote senior software engineer, senior backend engineer or full stack engineer.",
+        "pts": [
+          "Senior, staff level ownership of backend services",
+          "Full time remote or long term contract",
+          "Strong open source track record you can review today",
+          "Overlaps the US work day and the European afternoon"
+        ]
+      }
+    ],
+    "svc_title": "What I can do for you",
+    "svc": [
+      {
+        "t": "Backend and APIs",
+        "d": "REST and GraphQL APIs in Node.js, NestJS, Fastify, Python, Go or PHP, with tests, docs and clear error handling."
+      },
+      {
+        "t": "Microservices",
+        "d": "Services with PostgreSQL, Redis, Kafka or RabbitMQ, Docker and AWS, designed to be observable and easy to run."
+      },
+      {
+        "t": "Full stack apps",
+        "d": "Products end to end with React or Vue on the front and a typed backend, from the first commit to deploy."
+      },
+      {
+        "t": "Code review and audits",
+        "d": "A second pair of senior eyes on your codebase: bugs, security, performance and maintainability, with written findings."
+      },
+      {
+        "t": "Open source fixes",
+        "d": "Bugs in the libraries you depend on fixed upstream, the same way I do it for big open source projects."
+      },
+      {
+        "t": "Rescue and maintenance",
+        "d": "Legacy code, upgrades and migrations (for example Vue 2 to Vue 3), and bugs nobody had time to chase."
+      }
+    ],
+    "stack_title": "Stack",
+    "avail_title": "Availability",
+    "avail": [
+      "Remote, worldwide",
+      "Brusque, SC, Brazil, UTC-3",
+      "Portuguese (native), English and Spanish",
+      "Freelance, contract or full time"
+    ],
+    "proof_title": "Proof you can check",
+    "proof_text": "{prs} merged pull requests in {orgs} organizations. Each one was reviewed and accepted by the maintainers of the project. These are open source contributions, not employment at those companies.",
+    "founder": "I am also the founder of <a href=\"https://zupte.com\" rel=\"noopener\">Zupte (zupte.com)</a>, an event ticketing platform in Brazil that I built end to end, so I know what it takes to run a product in production.",
+    "faq_title": "Questions",
+    "faq": [
+      {
+        "q": "Are you available for freelance projects?",
+        "a": "Yes. I take freelance and project based work: backend, APIs, microservices, full stack apps, code review and bug fixing. Send a short description of the project to thekaway404@gmail.com and I will reply with questions and an estimate."
+      },
+      {
+        "q": "Are you open to full time or contract roles?",
+        "a": "Yes. I am open to remote senior software engineer, senior backend engineer and full stack roles, full time or as a long term contract, with companies anywhere in the world."
+      },
+      {
+        "q": "Did you work at Google, Microsoft or Meta?",
+        "a": "No. My code was reviewed and merged into open source projects run by those companies and many others. They are contributions, listed one by one with links, so you can read every change."
+      },
+      {
+        "q": "What time zone do you work in?",
+        "a": "UTC-3 (Brazil). That overlaps most of the US working day and the European afternoon, and I adapt to the team for meetings."
+      },
+      {
+        "q": "Which technologies do you work with?",
+        "a": "TypeScript, JavaScript, Node.js, NestJS, Fastify, Python, Go, Rust, PHP, Laravel, Java and Spring Boot on the back end, React and Vue on the front end, and PostgreSQL, MySQL, Redis, Kafka, RabbitMQ, Docker and AWS."
+      },
+      {
+        "q": "How do I contact you?",
+        "a": "Email thekaway404@gmail.com, WhatsApp +55 47 99950-0474 or LinkedIn. Email is the fastest."
+      }
+    ],
+    "contact_title": "Tell me about your project or role.",
+    "contact_sub": "I usually reply within one business day.",
+    "svc_type": [
+      "Backend development",
+      "API development",
+      "Microservices",
+      "Full stack web development",
+      "Code review",
+      "Open source maintenance"
+    ]
+  }
+}

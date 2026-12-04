@@ -1,0 +1,242 @@
+{
+  "lang": "es",
+  "html_lang": "es",
+  "hreflang": "es",
+  "og_locale": "es_ES",
+  "label": "Español",
+  "short": "ES",
+  "meta": {
+    "title": "Alexandre Kohler (kwy404) | Dev full stack, código abierto",
+    "description": "Alexandre Kohler (kwy404): ingeniero full stack senior en Brasil con {prs} pull requests aceptados en {orgs} organizaciones de código abierto y {projects} proyectos propios.",
+    "og_alt": "Alexandre Kohler, kwy404: {prs} pull requests aceptados en {orgs} organizaciones y {projects} proyectos de código abierto"
+  },
+  "nav": {
+    "skip": "Saltar al contenido",
+    "projects": "Proyectos",
+    "oss": "Código abierto",
+    "stack": "Stack",
+    "contact": "Contacto",
+    "hire": "Contrátame",
+    "home": "Inicio",
+    "menu": "Menú",
+    "lang": "Idioma",
+    "theme_dark": "Cambiar al tema oscuro",
+    "theme_light": "Cambiar al tema claro",
+    "theme": "Tema"
+  },
+  "hero": {
+    "eyebrow": "Ingeniero full stack senior en Brasil, disponible en remoto",
+    "h1a": "Creo herramientas de código abierto y arreglo el código",
+    "h1b": "que hace funcionar internet.",
+    "lead": "Soy Alexandre Kohler (kwy404). Creo frameworks, bibliotecas y apps que puedes usar hoy, y envío correcciones a los proyectos de los que dependen millones de desarrolladores. Cada pull request empieza con un test que falla y explica la causa raíz.",
+    "cta": "Ver proyectos",
+    "cta2": "Contrátame",
+    "stat_prs": "pull requests aceptados upstream",
+    "stat_orgs": "organizaciones",
+    "stat_projects": "proyectos propios",
+    "stat_npm": "paquetes en npm",
+    "visual_title": "fix: escape text in the HTML output",
+    "visual_merged": "Merged",
+    "visual_checks": "Todos los tests pasaron",
+    "visual_review": "Aprobado por los mantenedores",
+    "visual_label": "Ilustración de un pull request aceptado con un test que pasa y un diff"
+  },
+  "marquee": "Pull requests aceptados por los mantenedores de",
+  "projects": {
+    "eyebrow": "Proyectos propios",
+    "h2": "Frameworks, bibliotecas, herramientas y apps que creé",
+    "lead": "{projects} proyectos de código abierto, todos con licencia MIT y cada uno con su propio sitio. Filtra por tipo o busca por nombre, etiqueta o idea.",
+    "filter_label": "Filtrar proyectos por tipo",
+    "all": "Todos",
+    "frameworks": "Frameworks",
+    "libraries": "Bibliotecas",
+    "tools": "Herramientas",
+    "apps": "Apps",
+    "search": "Buscar proyectos",
+    "search_ph": "Busca por nombre, etiqueta o idea",
+    "count_one": "1 proyecto",
+    "count": "{n} proyectos",
+    "featured": "Destacado",
+    "website": "Sitio",
+    "app": "Abrir",
+    "npm": "npm",
+    "source": "Código",
+    "empty_title": "Nada coincide por ahora",
+    "empty_text": "Prueba otra palabra o muestra todos los proyectos.",
+    "clear": "Mostrar todos los proyectos",
+    "kbd": "Pulsa / para buscar"
+  },
+  "oss": {
+    "eyebrow": "Contribuciones de código abierto",
+    "h2": "Correcciones aceptadas upstream, un test que falla a la vez",
+    "lead": "{prs} pull requests aceptados en {orgs} organizaciones. Cada uno fue revisado y aceptado por los mantenedores del proyecto. Son contribuciones de código abierto, no empleo en esas empresas.",
+    "stat_prs": "pull requests aceptados",
+    "stat_orgs": "organizaciones",
+    "stat_repos": "repositorios",
+    "highlights": "Destacados en proyectos muy usados",
+    "stars": "estrellas",
+    "top": "Organizaciones con más pull requests aceptados",
+    "orgs": "Todas las organizaciones",
+    "orgs_lead": "Abre una organización para ver cada pull request aceptado.",
+    "show": "Ver pull requests",
+    "hide": "Ocultar pull requests",
+    "prs_one": "1 pull request",
+    "prs": "{n} pull requests",
+    "all": "Leer todos los pull requests aceptados",
+    "search": "Buscar una organización",
+    "search_ph": "Organización o repositorio",
+    "orgs_empty": "Ninguna organización coincide con la búsqueda."
+  },
+  "stack": {
+    "eyebrow": "Stack",
+    "h2": "Herramientas con las que entrego",
+    "lead": "Más de 10 años construyendo sistemas backend, APIs y microservicios, con front ends tipados encima.",
+    "languages": "Lenguajes",
+    "backend": "Back end",
+    "frontend": "Front end y móvil",
+    "data": "Datos y mensajería",
+    "cloud": "Nube e infraestructura"
+  },
+  "contact": {
+    "eyebrow": "Contacto",
+    "h2": "¿Tienes un proyecto, un puesto o un bug? Escríbeme.",
+    "text": "Vivo en Brusque, SC, Brasil (UTC-3) y estoy disponible para proyectos freelance, contratos y puestos remotos a tiempo completo. El email es la forma más rápida de contactarme.",
+    "copy": "Copiar email",
+    "copied": "Email copiado",
+    "mail": "Enviar un email",
+    "resume": "Currículum (PDF)",
+    "linkedin": "LinkedIn",
+    "whatsapp": "WhatsApp",
+    "github": "GitHub",
+    "npm": "npm",
+    "hire": "Cómo contratarme",
+    "founder": "Fundador de Zupte, una plataforma de entradas para eventos en Brasil."
+  },
+  "footer": {
+    "tagline": "Frameworks, bibliotecas y apps de código abierto, más correcciones aceptadas upstream.",
+    "projects": "Proyectos",
+    "oss": "Código abierto",
+    "elsewhere": "En otros sitios",
+    "site": "Este sitio",
+    "built": "Hecho con",
+    "and": "y",
+    "merged": "Todos los pull requests aceptados",
+    "profile": "Perfil de GitHub",
+    "top": "Volver arriba",
+    "license": "Los proyectos tienen licencia MIT."
+  },
+  "notfound": {
+    "title": "Página no encontrada | kwy404",
+    "description": "Esta página no existe. Vuelve al portafolio de Alexandre Kohler (kwy404).",
+    "h1": "Esta página tomó la rama equivocada.",
+    "text": "La dirección pudo cambiar cuando se rehízo el sitio. Ahora todo está en la página de inicio.",
+    "home": "Volver a la página de inicio"
+  },
+  "redirect": "Esta página se movió. Continúa a la nueva página.",
+  "hire": {
+    "path": "es/contratar/",
+    "title": "Contratar a Alexandre Kohler | Dev full stack senior",
+    "desc": "Contrata a Alexandre Kohler (kwy404), ingeniero full stack senior remoto en Brasil: freelance, contrato o tiempo completo. TypeScript, Node.js, React y Go.",
+    "eyebrow": "Contrátame",
+    "h1": "Contrata a un desarrollador full stack senior con código aceptado por grandes equipos.",
+    "lead": "Soy <b>Alexandre Kohler (kwy404)</b>, ingeniero de software full stack senior en Brusque, Brasil, con más de 10 años creando sistemas backend, APIs y microservicios. Mi código ya fue aceptado por equipos de ingeniería de {big}: <b>{prs} pull requests aceptados en {orgs} organizaciones</b>. Estoy abierto a proyectos freelance, contratos y puestos remotos a tiempo completo.",
+    "paths_title": "Dos formas de trabajar juntos",
+    "paths": [
+      {
+        "t": "Freelance y proyectos",
+        "d": "Para startups, agencias y empresas que necesitan un desarrollador senior para un alcance definido.",
+        "pts": [
+          "Backend, APIs e integraciones",
+          "Aplicaciones web full stack desde cero hasta producción",
+          "Correcciones, rendimiento y code review",
+          "Precio cerrado o por hora, en español, inglés o portugués"
+        ]
+      },
+      {
+        "t": "Tiempo completo y contratos",
+        "d": "Para equipos que contratan un ingeniero de software senior, ingeniero backend senior o full stack remoto.",
+        "pts": [
+          "Responsabilidad de nivel senior y staff sobre servicios backend",
+          "Tiempo completo remoto o contrato a largo plazo",
+          "Historial open source que puedes revisar hoy",
+          "Horario compatible con América y la tarde europea"
+        ]
+      }
+    ],
+    "svc_title": "Qué puedo hacer por ti",
+    "svc": [
+      {
+        "t": "Backend y APIs",
+        "d": "APIs REST y GraphQL en Node.js, NestJS, Fastify, Python, Go o PHP, con tests, documentación y manejo de errores claro."
+      },
+      {
+        "t": "Microservicios",
+        "d": "Servicios con PostgreSQL, Redis, Kafka o RabbitMQ, Docker y AWS, pensados para ser observables y fáciles de operar."
+      },
+      {
+        "t": "Aplicaciones full stack",
+        "d": "Productos de punta a punta con React o Vue en el front y un backend tipado, del primer commit al deploy."
+      },
+      {
+        "t": "Code review y auditorías",
+        "d": "Una mirada senior sobre tu código: bugs, seguridad, rendimiento y mantenibilidad, con un informe escrito."
+      },
+      {
+        "t": "Correcciones open source",
+        "d": "Bugs en las librerías de las que dependes corregidos en el origen, igual que lo hago en grandes proyectos open source."
+      },
+      {
+        "t": "Rescate y mantenimiento",
+        "d": "Código legado, actualizaciones y migraciones (por ejemplo de Vue 2 a Vue 3) y bugs que nadie tuvo tiempo de perseguir."
+      }
+    ],
+    "stack_title": "Stack",
+    "avail_title": "Disponibilidad",
+    "avail": [
+      "Remoto, para cualquier país",
+      "Brusque, SC, Brasil, UTC-3",
+      "Portugués (nativo), inglés y español",
+      "Freelance, contrato o tiempo completo"
+    ],
+    "proof_title": "Pruebas que puedes revisar",
+    "proof_text": "{prs} pull requests aceptados en {orgs} organizaciones. Cada uno fue revisado y aceptado por los mantenedores del proyecto. Son contribuciones open source, no empleo en esas empresas.",
+    "founder": "También soy fundador de <a href=\"https://zupte.com\" rel=\"noopener\">Zupte (zupte.com)</a>, una plataforma de venta de entradas para eventos en Brasil que construí de punta a punta, así que sé lo que significa mantener un producto en producción.",
+    "faq_title": "Preguntas",
+    "faq": [
+      {
+        "q": "¿Trabajas como freelance?",
+        "a": "Sí. Acepto trabajos freelance y por proyecto: backend, APIs, microservicios, aplicaciones full stack, code review y corrección de bugs. Envía una breve descripción del proyecto a thekaway404@gmail.com y respondo con preguntas y una estimación."
+      },
+      {
+        "q": "¿Estás abierto a puestos a tiempo completo o contratos?",
+        "a": "Sí. Estoy abierto a puestos remotos de ingeniero de software senior, ingeniero backend senior y full stack, a tiempo completo o como contrato a largo plazo, con empresas de cualquier país."
+      },
+      {
+        "q": "¿Trabajaste en Google, Microsoft o Meta?",
+        "a": "No. Mi código fue revisado y aceptado en proyectos open source mantenidos por esas empresas y muchas otras. Son contribuciones, listadas una por una con enlaces, para que puedas leer cada cambio."
+      },
+      {
+        "q": "¿En qué zona horaria trabajas?",
+        "a": "UTC-3 (Brasil). Coincide con la mayor parte de la jornada en América y con la tarde en Europa, y me adapto al equipo para las reuniones."
+      },
+      {
+        "q": "¿Con qué tecnologías trabajas?",
+        "a": "TypeScript, JavaScript, Node.js, NestJS, Fastify, Python, Go, Rust, PHP, Laravel, Java y Spring Boot en el back end, React y Vue en el front end, y PostgreSQL, MySQL, Redis, Kafka, RabbitMQ, Docker y AWS."
+      },
+      {
+        "q": "¿Cómo te contacto?",
+        "a": "Email thekaway404@gmail.com, WhatsApp +55 47 99950-0474 o LinkedIn. El email es lo más rápido."
+      }
+    ],
+    "contact_title": "Cuéntame sobre tu proyecto o puesto.",
+    "contact_sub": "Suelo responder en un día hábil.",
+    "svc_type": [
+      "Desarrollo backend",
+      "Desarrollo de APIs",
+      "Microservicios",
+      "Desarrollo web full stack",
+      "Code review",
+      "Mantenimiento open source"
+    ]
+  }
+}

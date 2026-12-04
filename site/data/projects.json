@@ -1,0 +1,878 @@
+{
+  "categories": [
+    "frameworks",
+    "libraries",
+    "tools",
+    "apps"
+  ],
+  "projects": [
+    {
+      "slug": "raiko",
+      "name": "Raiko.js",
+      "category": "frameworks",
+      "featured": true,
+      "logo": "https://cdn.jsdelivr.net/gh/kwy404/Raiko.js@main/assets/mascot.svg",
+      "repo": "kwy404/Raiko.js",
+      "site": "https://kwy404.github.io/Raiko.js/",
+      "npm": "raiko.js",
+      "tags": [
+        "TypeScript",
+        "Full stack",
+        "Bun",
+        "Node",
+        "Workers"
+      ],
+      "i18n": {
+        "en": {
+          "tagline": "Full stack TypeScript framework",
+          "description": "Backend and frontend in one file tree: an app router with server components, a typed API and client, encrypted WebSockets on Bun, Node, Deno and Workers, OAuth with 2FA, an admin panel and TSX email templates. One command sets up the whole app."
+        },
+        "pt": {
+          "tagline": "Framework full stack em TypeScript",
+          "description": "Backend e frontend na mesma árvore de arquivos: app router com server components, API e cliente tipados, WebSockets criptografados em Bun, Node, Deno e Workers, OAuth com 2FA, painel admin e emails em TSX. Um comando monta o app inteiro."
+        },
+        "es": {
+          "tagline": "Framework full stack en TypeScript",
+          "description": "Backend y frontend en el mismo árbol de archivos: app router con server components, API y cliente tipados, WebSockets cifrados en Bun, Node, Deno y Workers, OAuth con 2FA, panel de administración y correos en TSX. Un comando crea la app completa."
+        },
+        "ja": {
+          "tagline": "フルスタック TypeScript フレームワーク",
+          "description": "バックエンドとフロントエンドをひとつのファイルツリーに。サーバーコンポーネント付きのアプリルーター、型付き API とクライアント、Bun、Node、Deno、Workers で動く暗号化 WebSocket、2FA 付き OAuth、管理画面、TSX のメールテンプレート。コマンドひとつでアプリ全体を用意できます。"
+        }
+      }
+    },
+    {
+      "slug": "glyphfox",
+      "name": "glyphfox",
+      "category": "libraries",
+      "featured": true,
+      "logo": "https://raw.githubusercontent.com/kwy404/glyphfox/8cb57ae/docs/assets/favicon.svg",
+      "repo": "kwy404/glyphfox",
+      "site": "https://kwy404.github.io/glyphfox/",
+      "app": "https://kwy404.github.io/glyphfox/studio.html",
+      "npm": "glyphfox",
+      "tags": [
+        "Icons",
+        "React",
+        "Vue",
+        "Svelte",
+        "SVG"
+      ],
+      "i18n": {
+        "en": {
+          "tagline": "Icon library and studio",
+          "description": "Original icons that bend, morph and fuse: weight, corner and style axes, any icon into any other and living animations. One package for every major framework, native exports for Android, iOS and Flutter, and a studio with 400,000+ open license icons."
+        },
+        "pt": {
+          "tagline": "Biblioteca e estúdio de ícones",
+          "description": "Ícones originais que dobram, se transformam e se fundem: eixos de peso, canto e estilo, qualquer ícone virando outro e animações vivas. Um pacote para todos os grandes frameworks, exportação nativa para Android, iOS e Flutter e um estúdio com mais de 400.000 ícones de licença aberta."
+        },
+        "es": {
+          "tagline": "Biblioteca y estudio de iconos",
+          "description": "Iconos originales que se doblan, se transforman y se fusionan: ejes de grosor, esquina y estilo, cualquier icono convertido en otro y animaciones vivas. Un paquete para todos los grandes frameworks, exportación nativa para Android, iOS y Flutter y un estudio con más de 400.000 iconos de licencia abierta."
+        },
+        "ja": {
+          "tagline": "アイコンライブラリとスタジオ",
+          "description": "曲がり、変形し、融合するオリジナルアイコン。太さ、角、スタイルの軸、どのアイコンにも変形でき、動くアニメーション付き。主要フレームワークすべてにひとつのパッケージで対応し、Android、iOS、Flutter 向けのネイティブ書き出しと、40 万以上のオープンライセンスアイコンを扱えるスタジオもあります。"
+        }
+      }
+    },
+    {
+      "slug": "voodoo",
+      "name": "Voodoo.js",
+      "category": "frameworks",
+      "featured": true,
+      "logo": "https://cdn.jsdelivr.net/gh/kwy404/Voodoo.js@main/brand/mascot/vudu-wave.svg",
+      "repo": "kwy404/Voodoo.js",
+      "site": "https://kwy404.github.io/Voodoo.js/",
+      "npm": "voodoojs",
+      "tags": [
+        "JavaScript",
+        "JSX",
+        "No build",
+        "CSP safe"
+      ],
+      "i18n": {
+        "en": {
+          "tagline": "JavaScript framework with no build step",
+          "description": "JSX running from a plain .html file, with reactive directives. Its own lexer, Pratt parser and interpreter with no eval, so it works under a strict Content Security Policy."
+        },
+        "pt": {
+          "tagline": "Framework JavaScript sem etapa de build",
+          "description": "JSX rodando direto de um arquivo .html comum, com diretivas reativas. Lexer, parser Pratt e interpretador próprios, sem eval, então funciona sob uma Content Security Policy rígida."
+        },
+        "es": {
+          "tagline": "Framework JavaScript sin paso de build",
+          "description": "JSX que corre desde un archivo .html normal, con directivas reactivas. Lexer, parser Pratt e intérprete propios, sin eval, así que funciona bajo una Content Security Policy estricta."
+        },
+        "ja": {
+          "tagline": "ビルド不要の JavaScript フレームワーク",
+          "description": "普通の .html ファイルで JSX がそのまま動き、リアクティブなディレクティブも使えます。独自のレキサー、Pratt パーサー、インタープリターで eval を使わないため、厳しい Content Security Policy の下でも動作します。"
+        }
+      }
+    },
+    {
+      "slug": "monsoon",
+      "name": "Monsoon",
+      "category": "frameworks",
+      "featured": true,
+      "logo": "https://cdn.jsdelivr.net/gh/kwy404/monsoon@9c8adc732cb9f8053dc4ccf50a33b18be2b9b58d/assets/mascot.svg",
+      "repo": "kwy404/monsoon",
+      "site": "https://kwy404.github.io/monsoon/",
+      "npm": "monsooncss",
+      "tags": [
+        "CSS",
+        "Utility first",
+        "OKLCH",
+        "Dark mode"
+      ],
+      "i18n": {
+        "en": {
+          "tagline": "CSS framework",
+          "description": "Utility first CSS with no build step: 167 native components, arbitrary values like bg-[red] from a CDN, a whole accessible theme from one seed color and an optional interactive layer."
+        },
+        "pt": {
+          "tagline": "Framework CSS",
+          "description": "CSS utility first sem etapa de build: 167 componentes nativos, valores arbitrários como bg-[red] direto da CDN, um tema acessível inteiro a partir de uma cor semente e uma camada interativa opcional."
+        },
+        "es": {
+          "tagline": "Framework CSS",
+          "description": "CSS utility first sin paso de build: 167 componentes nativos, valores arbitrarios como bg-[red] desde una CDN, un tema accesible completo a partir de un solo color semilla y una capa interactiva opcional."
+        },
+        "ja": {
+          "tagline": "CSS フレームワーク",
+          "description": "ビルド不要のユーティリティファースト CSS。167 のネイティブコンポーネント、CDN のままで使える bg-[red] のような任意値、ひとつのシードカラーから作られるアクセシブルなテーマ一式、そして任意のインタラクティブレイヤー。"
+        }
+      }
+    },
+    {
+      "slug": "sigil",
+      "name": "SIGIL",
+      "category": "apps",
+      "featured": true,
+      "logo": "https://raw.githubusercontent.com/kwy404/sigil/f0f8d94/docs/assets/favicon.svg",
+      "repo": "kwy404/sigil",
+      "site": "https://kwy404.github.io/sigil/",
+      "app": "https://github.com/kwy404/sigil/releases/latest",
+      "tags": [
+        "Android",
+        "Gestures",
+        "Voice",
+        "Offline"
+      ],
+      "i18n": {
+        "en": {
+          "tagline": "Hands free phone control",
+          "description": "Control your phone with signs drawn in the air and with your voice, in 8 languages: apps, volume, brightness, media and per app gesture profiles. Everything runs on the phone with no account and no server."
+        },
+        "pt": {
+          "tagline": "Controle o celular sem as mãos",
+          "description": "Controle o celular com sinais desenhados no ar e com a voz, em 8 idiomas: apps, volume, brilho, mídia e perfis de gestos por app. Tudo roda no próprio celular, sem conta e sem servidor."
+        },
+        "es": {
+          "tagline": "Controla el móvil sin manos",
+          "description": "Controla el móvil con señas dibujadas en el aire y con la voz, en 8 idiomas: apps, volumen, brillo, multimedia y perfiles de gestos por app. Todo corre en el propio teléfono, sin cuenta y sin servidor."
+        },
+        "ja": {
+          "tagline": "ハンズフリーでスマホ操作",
+          "description": "空中に描いたサインと声で、8 か国語でスマホを操作できます。アプリ、音量、明るさ、メディア、アプリごとのジェスチャープロファイル。すべて端末内で動き、アカウントもサーバーも不要です。"
+        }
+      }
+    },
+    {
+      "slug": "hivedesk",
+      "name": "hivedesk",
+      "category": "apps",
+      "logo": "https://raw.githubusercontent.com/kwy404/hivedesk/5ddfcb4/assets/logo.svg",
+      "repo": "kwy404/hivedesk",
+      "site": "https://kwy404.github.io/hivedesk/",
+      "app": "https://github.com/kwy404/hivedesk/releases/latest",
+      "npm": "hivedesk",
+      "tags": [
+        "Desktop",
+        "Peer to peer",
+        "Windows",
+        "macOS",
+        "Linux"
+      ],
+      "i18n": {
+        "en": {
+          "tagline": "A build crew on your own PC",
+          "description": "A local crew builds websites, mobile and desktop apps and APIs on your machine, asks before it guesses and audits your code. Friends join with six words and share GPU and CPU peer to peer, with remote desktop, a phone remote and voice."
+        },
+        "pt": {
+          "tagline": "Uma equipe de build no seu PC",
+          "description": "Uma equipe local cria sites, apps mobile e desktop e APIs na sua máquina, pergunta antes de supor e revisa o seu código. Amigos entram com seis palavras e compartilham GPU e CPU peer to peer, com área de trabalho remota, controle pelo celular e voz."
+        },
+        "es": {
+          "tagline": "Un equipo de build en tu PC",
+          "description": "Un equipo local crea sitios, apps móviles y de escritorio y APIs en tu máquina, pregunta antes de suponer y revisa tu código. Tus amigos entran con seis palabras y comparten GPU y CPU peer to peer, con escritorio remoto, control desde el móvil y voz."
+        },
+        "ja": {
+          "tagline": "自分の PC で動く開発クルー",
+          "description": "ローカルのクルーがあなたのマシンで Web サイト、モバイルとデスクトップのアプリ、API を作り、推測する前に質問し、コードを監査します。友達は 6 つの単語で参加し、GPU と CPU をピアツーピアで共有。リモートデスクトップ、スマホのリモコン、音声にも対応。"
+        }
+      }
+    },
+    {
+      "slug": "howlden",
+      "name": "howlden",
+      "category": "apps",
+      "logo": "https://raw.githubusercontent.com/kwy404/howlden/c6a0ae7d638298ab06a62f09956ae11fa22cbc10/assets/mascot.svg",
+      "repo": "kwy404/howlden",
+      "site": "https://kwy404.github.io/howlden/",
+      "app": "https://kwy404.github.io/howlden/app/",
+      "tags": [
+        "WebRTC",
+        "Voice",
+        "Video",
+        "E2E"
+      ],
+      "i18n": {
+        "en": {
+          "tagline": "Private group calls in the browser",
+          "description": "Group chat, voice, video and screen share with no server: dens for up to 5 friends or 1 to 1 calls, invite only, local account, end to end encrypted."
+        },
+        "pt": {
+          "tagline": "Chamadas em grupo privadas no navegador",
+          "description": "Chat, voz, vídeo e compartilhamento de tela em grupo sem servidor: tocas para até 5 amigos ou chamadas 1 a 1, só por convite, conta local e criptografia de ponta a ponta."
+        },
+        "es": {
+          "tagline": "Llamadas grupales privadas en el navegador",
+          "description": "Chat, voz, video y pantalla compartida en grupo sin servidor: guaridas para hasta 5 amigos o llamadas 1 a 1, solo por invitación, cuenta local y cifrado de extremo a extremo."
+        },
+        "ja": {
+          "tagline": "ブラウザで使えるプライベートなグループ通話",
+          "description": "サーバーなしでグループチャット、音声、ビデオ、画面共有。最大 5 人の部屋または 1 対 1 の通話、招待制、ローカルアカウント、エンドツーエンド暗号化。"
+        }
+      }
+    },
+    {
+      "slug": "kastor",
+      "name": "kastor",
+      "category": "libraries",
+      "logo": "https://raw.githubusercontent.com/kwy404/kastor/c5371890c5f25f83f77134f967a179798c7d9f5b/assets/mascot.svg",
+      "repo": "kwy404/kastor",
+      "site": "https://kwy404.github.io/kastor/",
+      "npm": "kastor-orm",
+      "tags": [
+        "ORM",
+        "TypeScript",
+        "PostgreSQL",
+        "SQLite",
+        "MongoDB"
+      ],
+      "i18n": {
+        "en": {
+          "tagline": "TypeScript ORM",
+          "description": "One ORM for PostgreSQL, MySQL, MariaDB, SQLite, Turso, D1, SQL Server, Oracle, CockroachDB and MongoDB. No codegen, readable migrations and a studio."
+        },
+        "pt": {
+          "tagline": "ORM para TypeScript",
+          "description": "Um ORM para PostgreSQL, MySQL, MariaDB, SQLite, Turso, D1, SQL Server, Oracle, CockroachDB e MongoDB. Sem geração de código, migrations legíveis e um estúdio."
+        },
+        "es": {
+          "tagline": "ORM para TypeScript",
+          "description": "Un ORM para PostgreSQL, MySQL, MariaDB, SQLite, Turso, D1, SQL Server, Oracle, CockroachDB y MongoDB. Sin generación de código, migraciones legibles y un estudio."
+        },
+        "ja": {
+          "tagline": "TypeScript ORM",
+          "description": "PostgreSQL、MySQL、MariaDB、SQLite、Turso、D1、SQL Server、Oracle、CockroachDB、MongoDB をひとつの ORM で。コード生成なし、読みやすいマイグレーション、スタジオ付き。"
+        }
+      }
+    },
+    {
+      "slug": "filefinch",
+      "name": "filefinch",
+      "category": "apps",
+      "logo": "https://cdn.jsdelivr.net/gh/kwy404/filefinch@486f075231971444ee89a0afa96899e86238410c/assets/mascot.svg",
+      "repo": "kwy404/filefinch",
+      "site": "https://kwy404.github.io/filefinch/",
+      "app": "https://kwy404.github.io/filefinch/app/",
+      "tags": [
+        "Peer to peer",
+        "Files",
+        "E2E",
+        "WebRTC"
+      ],
+      "i18n": {
+        "en": {
+          "tagline": "Peer to peer file transfer",
+          "description": "Send files and whole folders straight between your devices in the browser: no server, no account, no size limit, resumable and end to end encrypted."
+        },
+        "pt": {
+          "tagline": "Transferência de arquivos peer to peer",
+          "description": "Envie arquivos e pastas inteiras direto entre seus aparelhos pelo navegador: sem servidor, sem conta, sem limite de tamanho, com retomada e criptografia de ponta a ponta."
+        },
+        "es": {
+          "tagline": "Transferencia de archivos peer to peer",
+          "description": "Envía archivos y carpetas enteras directo entre tus dispositivos en el navegador: sin servidor, sin cuenta, sin límite de tamaño, reanudable y con cifrado de extremo a extremo."
+        },
+        "ja": {
+          "tagline": "ピアツーピアのファイル転送",
+          "description": "ブラウザだけで、ファイルやフォルダをデバイス間で直接送れます。サーバーなし、アカウントなし、サイズ制限なし、再開可能でエンドツーエンド暗号化。"
+        }
+      }
+    },
+    {
+      "slug": "pixelotter",
+      "name": "pixelotter",
+      "category": "apps",
+      "logo": "https://raw.githubusercontent.com/kwy404/pixelotter/8460638eeaacf3dc4a24eed455d2c3749c1e6468/assets/brand/mascot.svg",
+      "repo": "kwy404/pixelotter",
+      "site": "https://kwy404.github.io/pixelotter/",
+      "app": "https://kwy404.github.io/pixelotter/app/",
+      "tags": [
+        "Images",
+        "Offline",
+        "PSD",
+        "Multiplayer"
+      ],
+      "i18n": {
+        "en": {
+          "tagline": "Photo editor in the browser",
+          "description": "A layered photo editor that works offline: selections, filters, background removal, PSD and TIFF, and live editing with friends, peer to peer."
+        },
+        "pt": {
+          "tagline": "Editor de fotos no navegador",
+          "description": "Um editor de fotos com camadas que funciona offline: seleções, filtros, remoção de fundo, PSD e TIFF, e edição ao vivo com amigos, peer to peer."
+        },
+        "es": {
+          "tagline": "Editor de fotos en el navegador",
+          "description": "Un editor de fotos con capas que funciona sin conexión: selecciones, filtros, quitar fondo, PSD y TIFF, y edición en vivo con amigos, peer to peer."
+        },
+        "ja": {
+          "tagline": "ブラウザで動く写真エディター",
+          "description": "オフラインでも使えるレイヤー対応の写真エディター。選択範囲、フィルター、背景の削除、PSD と TIFF、そして友達とピアツーピアで同時編集。"
+        }
+      }
+    },
+    {
+      "slug": "doodleduo",
+      "name": "doodleduo",
+      "category": "apps",
+      "logo": "https://raw.githubusercontent.com/kwy404/doodleduo/ee753fce6a4cc009a1ac15ce9019b7588dec3bcd/assets/mascot.svg",
+      "repo": "kwy404/doodleduo",
+      "site": "https://kwy404.github.io/doodleduo/",
+      "app": "https://kwy404.github.io/doodleduo/app/",
+      "tags": [
+        "Whiteboard",
+        "Multiplayer",
+        "Voice",
+        "WebRTC"
+      ],
+      "i18n": {
+        "en": {
+          "tagline": "Multiplayer whiteboard",
+          "description": "An endless whiteboard you draw on with up to four friends, with chat, voice, camera and screen share, peer to peer with no account."
+        },
+        "pt": {
+          "tagline": "Quadro branco multiplayer",
+          "description": "Um quadro branco infinito para desenhar com até quatro amigos, com chat, voz, câmera e compartilhamento de tela, peer to peer e sem conta."
+        },
+        "es": {
+          "tagline": "Pizarra multijugador",
+          "description": "Una pizarra infinita para dibujar con hasta cuatro amigos, con chat, voz, cámara y pantalla compartida, peer to peer y sin cuenta."
+        },
+        "ja": {
+          "tagline": "マルチプレイヤーのホワイトボード",
+          "description": "最大 4 人の友達と描ける無限のホワイトボード。チャット、音声、カメラ、画面共有付きで、アカウント不要のピアツーピア。"
+        }
+      }
+    },
+    {
+      "slug": "popcornpals",
+      "name": "popcornpals",
+      "category": "apps",
+      "logo": "https://raw.githubusercontent.com/kwy404/popcornpals/bc72e6ff7c5b6ec5530b916286c7cc54ae861eeb/assets/mascot.svg",
+      "repo": "kwy404/popcornpals",
+      "site": "https://kwy404.github.io/popcornpals/",
+      "app": "https://kwy404.github.io/popcornpals/app/",
+      "tags": [
+        "Video",
+        "Sync",
+        "Voice",
+        "WebRTC"
+      ],
+      "i18n": {
+        "en": {
+          "tagline": "Watch together",
+          "description": "Watch videos in sync with up to four friends: a local file streamed by the host, YouTube or screen share, with voice and chat, peer to peer with no server."
+        },
+        "pt": {
+          "tagline": "Assista junto",
+          "description": "Assista vídeos em sincronia com até quatro amigos: um arquivo local transmitido pelo anfitrião, YouTube ou tela compartilhada, com voz e chat, peer to peer e sem servidor."
+        },
+        "es": {
+          "tagline": "Mira videos juntos",
+          "description": "Mira videos sincronizados con hasta cuatro amigos: un archivo local que transmite el anfitrión, YouTube o pantalla compartida, con voz y chat, peer to peer y sin servidor."
+        },
+        "ja": {
+          "tagline": "一緒に観よう",
+          "description": "最大 4 人の友達と動画を同期して観られます。ホストが配信するローカルファイル、YouTube、画面共有に対応し、音声とチャット付き。サーバー不要のピアツーピア。"
+        }
+      }
+    },
+    {
+      "slug": "tabtango",
+      "name": "tabtango",
+      "category": "apps",
+      "logo": "https://raw.githubusercontent.com/kwy404/tabtango/a5bbddde1c09137ceb51f75bf65cd6779b0ed0bf/assets/brand/mascot.svg",
+      "repo": "kwy404/tabtango",
+      "site": "https://kwy404.github.io/tabtango/",
+      "app": "https://kwy404.github.io/tabtango/app/",
+      "tags": [
+        "Co browsing",
+        "Cursors",
+        "Voice",
+        "WebRTC"
+      ],
+      "i18n": {
+        "en": {
+          "tagline": "Shared browsing",
+          "description": "Browse one tab together with friends: they watch it live with its sound, point with their own cursors and talk, peer to peer with no account."
+        },
+        "pt": {
+          "tagline": "Navegação compartilhada",
+          "description": "Navegue em uma aba junto com amigos: eles assistem ao vivo com o som, apontam com os próprios cursores e conversam, peer to peer e sem conta."
+        },
+        "es": {
+          "tagline": "Navegación compartida",
+          "description": "Navega una pestaña junto con tus amigos: la ven en vivo con su sonido, señalan con sus propios cursores y hablan, peer to peer y sin cuenta."
+        },
+        "ja": {
+          "tagline": "みんなでブラウジング",
+          "description": "ひとつのタブを友達と一緒に閲覧。音声付きでライブで見られ、それぞれのカーソルで指し示しながら話せます。アカウント不要のピアツーピア。"
+        }
+      }
+    },
+    {
+      "slug": "fontsketch",
+      "name": "fontsketch",
+      "category": "apps",
+      "logo": "https://cdn.jsdelivr.net/gh/kwy404/fontsketch@35224847977468c3556a23826e2403f8e134798e/assets/mascot.svg",
+      "repo": "kwy404/fontsketch",
+      "site": "https://kwy404.github.io/fontsketch/",
+      "npm": "fontsketch",
+      "tags": [
+        "Fonts",
+        "TTF",
+        "WOFF2",
+        "Variable"
+      ],
+      "i18n": {
+        "en": {
+          "tagline": "Font editor",
+          "description": "Create your own font in the browser: draw, edit or scan your handwriting, then export TTF, OTF, WOFF and WOFF2 with kerning, accents, hinting and variable weight."
+        },
+        "pt": {
+          "tagline": "Editor de fontes",
+          "description": "Crie sua própria fonte no navegador: desenhe, edite ou escaneie sua letra e exporte TTF, OTF, WOFF e WOFF2 com kerning, acentos, hinting e peso variável."
+        },
+        "es": {
+          "tagline": "Editor de fuentes",
+          "description": "Crea tu propia fuente en el navegador: dibuja, edita o escanea tu letra y exporta TTF, OTF, WOFF y WOFF2 con kerning, acentos, hinting y peso variable."
+        },
+        "ja": {
+          "tagline": "フォントエディター",
+          "description": "ブラウザで自分だけのフォントを作成。描く、編集する、手書き文字をスキャンするなどして、カーニング、アクセント、ヒンティング、可変ウェイト付きの TTF、OTF、WOFF、WOFF2 を書き出せます。"
+        }
+      }
+    },
+    {
+      "slug": "installkite",
+      "name": "installkite",
+      "category": "tools",
+      "logo": "https://cdn.jsdelivr.net/gh/kwy404/installkite@7b1be7d98ce2b6800046b2efc5ecea582602a1b9/assets/mascot.svg",
+      "repo": "kwy404/installkite",
+      "site": "https://kwy404.github.io/installkite/",
+      "npm": "installkite",
+      "tags": [
+        "PWA",
+        "Service worker",
+        "CLI",
+        "Offline"
+      ],
+      "i18n": {
+        "en": {
+          "tagline": "Progressive web app toolkit",
+          "description": "Make any website installable and offline with one line: manifest, icons, service worker, offline page, install button and update toast. CLI plus a 4 kB runtime."
+        },
+        "pt": {
+          "tagline": "Kit para progressive web apps",
+          "description": "Torne qualquer site instalável e offline com uma linha: manifest, ícones, service worker, página offline, botão de instalar e aviso de atualização. CLI mais um runtime de 4 kB."
+        },
+        "es": {
+          "tagline": "Kit para progressive web apps",
+          "description": "Haz que cualquier sitio sea instalable y funcione sin conexión con una línea: manifest, iconos, service worker, página offline, botón de instalar y aviso de actualización. CLI más un runtime de 4 kB."
+        },
+        "ja": {
+          "tagline": "PWA ツールキット",
+          "description": "1 行でどんなサイトもインストール可能かつオフライン対応に。マニフェスト、アイコン、Service Worker、オフラインページ、インストールボタン、更新通知。CLI と 4 kB のランタイム。"
+        }
+      }
+    },
+    {
+      "slug": "a11ymedic",
+      "name": "a11ymedic",
+      "category": "tools",
+      "logo": "https://cdn.jsdelivr.net/gh/kwy404/a11ymedic@41b03dc199f412274c780628e7455b03b5f024f8/assets/mascot.svg",
+      "repo": "kwy404/a11ymedic",
+      "site": "https://kwy404.github.io/a11ymedic/",
+      "npm": "a11ymedic",
+      "tags": [
+        "Accessibility",
+        "WCAG 2.2",
+        "CI",
+        "Auto fix"
+      ],
+      "i18n": {
+        "en": {
+          "tagline": "Accessibility checker",
+          "description": "Explains every problem in plain language and gives the exact fix: 61 WCAG 2.2 rules, a contrast fixer, auto fix, a browser overlay and CI."
+        },
+        "pt": {
+          "tagline": "Verificador de acessibilidade",
+          "description": "Explica cada problema em linguagem simples e dá a correção exata: 61 regras WCAG 2.2, corretor de contraste, correção automática, overlay no navegador e CI."
+        },
+        "es": {
+          "tagline": "Verificador de accesibilidad",
+          "description": "Explica cada problema en lenguaje claro y da la corrección exacta: 61 reglas WCAG 2.2, corrector de contraste, corrección automática, overlay en el navegador y CI."
+        },
+        "ja": {
+          "tagline": "アクセシビリティチェッカー",
+          "description": "すべての問題をわかりやすい言葉で説明し、正確な修正方法を提示します。61 の WCAG 2.2 ルール、コントラスト修正、自動修正、ブラウザオーバーレイ、CI 対応。"
+        }
+      }
+    },
+    {
+      "slug": "cookieowl",
+      "name": "cookieowl",
+      "category": "libraries",
+      "logo": "https://cdn.jsdelivr.net/gh/kwy404/cookieowl@819a14e1d28f1a3616306872191df99550edf2bb/assets/mascot.svg",
+      "repo": "kwy404/cookieowl",
+      "site": "https://kwy404.github.io/cookieowl/",
+      "npm": "cookieowl",
+      "tags": [
+        "Privacy",
+        "LGPD",
+        "GDPR",
+        "Consent Mode"
+      ],
+      "i18n": {
+        "en": {
+          "tagline": "Cookie consent for LGPD and GDPR",
+          "description": "Really blocks trackers until consent, with Consent Mode v2, an accessible banner and 5 languages."
+        },
+        "pt": {
+          "tagline": "Consentimento de cookies para LGPD e GDPR",
+          "description": "Bloqueia de verdade os rastreadores até o consentimento, com Consent Mode v2, banner acessível e 5 idiomas."
+        },
+        "es": {
+          "tagline": "Consentimiento de cookies para LGPD y GDPR",
+          "description": "Bloquea de verdad los rastreadores hasta que hay consentimiento, con Consent Mode v2, un banner accesible y 5 idiomas."
+        },
+        "ja": {
+          "tagline": "LGPD と GDPR 対応の Cookie 同意",
+          "description": "同意があるまでトラッカーを確実にブロック。Consent Mode v2、アクセシブルなバナー、5 か国語に対応。"
+        }
+      }
+    },
+    {
+      "slug": "breakhound",
+      "name": "breakhound",
+      "category": "tools",
+      "logo": "https://cdn.jsdelivr.net/gh/kwy404/breakhound@e7ce1a25b7d2bc59a14e021a33015060976fc099/assets/mascot.svg",
+      "repo": "kwy404/breakhound",
+      "site": "https://kwy404.github.io/breakhound/",
+      "npm": "breakhound",
+      "tags": [
+        "Testing",
+        "Fuzzing",
+        "TypeScript",
+        "CLI"
+      ],
+      "i18n": {
+        "en": {
+          "tagline": "Bug finder for JavaScript libraries",
+          "description": "Finds bugs with no tests required: reads the TypeScript types, attacks every function with edge cases and reports minimal repros."
+        },
+        "pt": {
+          "tagline": "Caçador de bugs para bibliotecas JavaScript",
+          "description": "Encontra bugs sem precisar de testes: lê os tipos TypeScript, ataca cada função com casos extremos e mostra reproduções mínimas."
+        },
+        "es": {
+          "tagline": "Cazador de bugs para bibliotecas JavaScript",
+          "description": "Encuentra bugs sin necesidad de tests: lee los tipos de TypeScript, ataca cada función con casos límite y muestra reproducciones mínimas."
+        },
+        "ja": {
+          "tagline": "JavaScript ライブラリのバグ発見ツール",
+          "description": "テスト不要でバグを発見。TypeScript の型を読み取り、すべての関数をエッジケースで攻め、最小の再現コードを報告します。"
+        }
+      }
+    },
+    {
+      "slug": "vueleap",
+      "name": "vueleap",
+      "category": "tools",
+      "logo": "https://cdn.jsdelivr.net/gh/kwy404/vueleap@ed8aec1c4dc313d45ce8da3cb067db1388db9d89/assets/mascot.svg",
+      "repo": "kwy404/vueleap",
+      "site": "https://kwy404.github.io/vueleap/",
+      "npm": "vueleap",
+      "tags": [
+        "Vue",
+        "Migration",
+        "Codemod",
+        "CLI"
+      ],
+      "i18n": {
+        "en": {
+          "tagline": "Vue 2 to Vue 3 migration CLI",
+          "description": "Migrate with one command: finds every breaking change, fixes the safe ones and prints the @vue/compat flags."
+        },
+        "pt": {
+          "tagline": "CLI de migração do Vue 2 para o Vue 3",
+          "description": "Migre com um comando: encontra cada mudança incompatível, corrige as seguras e mostra as flags do @vue/compat."
+        },
+        "es": {
+          "tagline": "CLI de migración de Vue 2 a Vue 3",
+          "description": "Migra con un comando: encuentra cada cambio incompatible, corrige los seguros y muestra las flags de @vue/compat."
+        },
+        "ja": {
+          "tagline": "Vue 2 から Vue 3 への移行 CLI",
+          "description": "コマンドひとつで移行。破壊的変更をすべて見つけ、安全なものは自動修正し、@vue/compat のフラグを出力します。"
+        }
+      }
+    },
+    {
+      "slug": "graphemely",
+      "name": "graphemely",
+      "category": "libraries",
+      "logo": "https://cdn.jsdelivr.net/gh/kwy404/graphemely@7550748c6494f59f08234394b0f5e72508d9883e/assets/mascot.svg",
+      "repo": "kwy404/graphemely",
+      "site": "https://kwy404.github.io/graphemely/",
+      "npm": "@kwy404/graphemely",
+      "tags": [
+        "Unicode",
+        "Strings",
+        "ESLint"
+      ],
+      "i18n": {
+        "en": {
+          "tagline": "Emoji safe strings",
+          "description": "Truncate, slice and count strings with emoji safely in JavaScript, plus an ESLint plugin for unsafe string code."
+        },
+        "pt": {
+          "tagline": "Strings seguras com emoji",
+          "description": "Corte, fatie e conte strings com emoji com segurança em JavaScript, mais um plugin ESLint para código de string inseguro."
+        },
+        "es": {
+          "tagline": "Strings seguros con emoji",
+          "description": "Corta, divide y cuenta strings con emoji de forma segura en JavaScript, más un plugin de ESLint para código de strings inseguro."
+        },
+        "ja": {
+          "tagline": "絵文字に安全な文字列処理",
+          "description": "JavaScript で絵文字を含む文字列を安全に切り詰め、分割し、数えられます。危険な文字列コードを検出する ESLint プラグイン付き。"
+        }
+      }
+    },
+    {
+      "slug": "numberparrot",
+      "name": "numberparrot",
+      "category": "libraries",
+      "logo": "https://cdn.jsdelivr.net/gh/kwy404/numberparrot@7fcac1ce014fb303a926864cdb8d68be2c9856ee/assets/mascot.svg",
+      "repo": "kwy404/numberparrot",
+      "site": "https://kwy404.github.io/numberparrot/",
+      "npm": "numberparrot",
+      "tags": [
+        "i18n",
+        "Numbers",
+        "Currency",
+        "Locales"
+      ],
+      "i18n": {
+        "en": {
+          "tagline": "Localized number parsing",
+          "description": "Parse localized numbers and currency strings in any locale: parseFloat(\"1.234,56\") is 1.234, numberparrot gives 1234.56."
+        },
+        "pt": {
+          "tagline": "Leitura de números localizados",
+          "description": "Converta números e valores em moeda de qualquer locale: parseFloat(\"1.234,56\") dá 1.234, numberparrot dá 1234.56."
+        },
+        "es": {
+          "tagline": "Lectura de números localizados",
+          "description": "Convierte números y montos de moneda de cualquier locale: parseFloat(\"1.234,56\") da 1.234, numberparrot da 1234.56."
+        },
+        "ja": {
+          "tagline": "ローカライズされた数値の解析",
+          "description": "あらゆるロケールの数値や通貨文字列を解析します。parseFloat(\"1.234,56\") は 1.234 ですが、numberparrot なら 1234.56 になります。"
+        }
+      }
+    },
+    {
+      "slug": "edgegoat",
+      "name": "edgegoat",
+      "category": "libraries",
+      "logo": "https://cdn.jsdelivr.net/gh/kwy404/edgegoat@efd9753be1a629328f09d8ad33ed776dfe68d5ad/assets/mascot.svg",
+      "repo": "kwy404/edgegoat",
+      "site": "https://kwy404.github.io/edgegoat/",
+      "npm": "edgegoat",
+      "tags": [
+        "Testing",
+        "Test data",
+        "Unicode",
+        "Time zones"
+      ],
+      "i18n": {
+        "en": {
+          "tagline": "Edge case test data",
+          "description": "Edge case test inputs for JavaScript: time zones, DST, unicode, negative zero and NaN, URLs, paths and JSON, ready for test.each."
+        },
+        "pt": {
+          "tagline": "Dados de teste para casos extremos",
+          "description": "Entradas de teste para casos extremos em JavaScript: fusos horários, horário de verão, unicode, zero negativo e NaN, URLs, caminhos e JSON, prontas para test.each."
+        },
+        "es": {
+          "tagline": "Datos de prueba para casos límite",
+          "description": "Entradas de prueba para casos límite en JavaScript: zonas horarias, horario de verano, unicode, cero negativo y NaN, URLs, rutas y JSON, listas para test.each."
+        },
+        "ja": {
+          "tagline": "エッジケースのテストデータ",
+          "description": "JavaScript 向けのエッジケース入力集。タイムゾーン、夏時間、Unicode、負のゼロと NaN、URL、パス、JSON を test.each ですぐ使えます。"
+        }
+      }
+    },
+    {
+      "slug": "escapecat",
+      "name": "escapecat",
+      "category": "libraries",
+      "logo": "https://cdn.jsdelivr.net/gh/kwy404/escapecat@10d9dc7121566201d8959dfe4977a9f5f22c7a02/assets/logo.svg",
+      "repo": "kwy404/escapecat",
+      "site": "https://kwy404.github.io/escapecat/",
+      "npm": "escapecat",
+      "tags": [
+        "RegExp",
+        "ES2025",
+        "Ponyfill",
+        "Zero deps"
+      ],
+      "i18n": {
+        "en": {
+          "tagline": "Spec exact RegExp.escape",
+          "description": "A ponyfill of the ES2025 RegExp.escape with the same output as the built in on every engine, native only when it conforms, and safe inside character classes, the v flag and regex literals. About 1 KB gzipped."
+        },
+        "pt": {
+          "tagline": "RegExp.escape fiel à especificação",
+          "description": "Um ponyfill do RegExp.escape do ES2025 com a mesma saída da versão nativa em todo engine, usa o nativo só quando ele está correto e é seguro dentro de classes de caracteres, da flag v e de regex literais. Cerca de 1 KB com gzip."
+        },
+        "es": {
+          "tagline": "RegExp.escape fiel a la especificación",
+          "description": "Un ponyfill del RegExp.escape de ES2025 con la misma salida que el nativo en todos los motores, usa el nativo solo cuando es correcto y es seguro dentro de clases de caracteres, la flag v y regex literales. Cerca de 1 KB con gzip."
+        },
+        "ja": {
+          "tagline": "仕様どおりの RegExp.escape",
+          "description": "ES2025 の RegExp.escape のポニーフィル。どのエンジンでも組み込みと同じ出力で、正しく動くときだけネイティブを使い、文字クラス、v フラグ、正規表現リテラルの中でも安全です。gzip で約 1 KB。"
+        }
+      }
+    },
+    {
+      "slug": "hexowl",
+      "name": "hexowl",
+      "category": "libraries",
+      "logo": "https://cdn.jsdelivr.net/gh/kwy404/hexowl@21e407d8de98ccb19f1e1f330f94eabb52e72430/assets/logo.svg",
+      "repo": "kwy404/hexowl",
+      "site": "https://kwy404.github.io/hexowl/",
+      "npm": "hexowl",
+      "tags": [
+        "Base64",
+        "Hex",
+        "ES2026",
+        "Zero deps"
+      ],
+      "i18n": {
+        "en": {
+          "tagline": "Base64 and hex for Uint8Array",
+          "description": "The ES2026 toBase64, fromBase64, toHex and fromHex family with the exact spec behavior in every runtime: native when all six exist, a fast spec exact ponyfill everywhere else, base64url included."
+        },
+        "pt": {
+          "tagline": "Base64 e hex para Uint8Array",
+          "description": "A família toBase64, fromBase64, toHex e fromHex do ES2026 com o comportamento exato da especificação em todo runtime: nativo quando os seis existem, um ponyfill rápido e fiel nos demais, com base64url."
+        },
+        "es": {
+          "tagline": "Base64 y hex para Uint8Array",
+          "description": "La familia toBase64, fromBase64, toHex y fromHex de ES2026 con el comportamiento exacto de la especificación en todos los runtimes: nativo cuando existen los seis, un ponyfill rápido y fiel en el resto, con base64url."
+        },
+        "ja": {
+          "tagline": "Uint8Array の Base64 と16進数",
+          "description": "ES2026 の toBase64、fromBase64、toHex、fromHex を、どのランタイムでも仕様どおりの動作で。6 つすべてがあればネイティブ、それ以外では高速で仕様に忠実なポニーフィルを使い、base64url にも対応。"
+        }
+      }
+    },
+    {
+      "slug": "faultferry",
+      "name": "faultferry",
+      "category": "libraries",
+      "logo": "https://cdn.jsdelivr.net/gh/kwy404/faultferry@5f504804737cb5cbfde7d9cfa96df9b8497b69de/assets/logo.svg",
+      "repo": "kwy404/faultferry",
+      "site": "https://kwy404.github.io/faultferry/",
+      "npm": "faultferry",
+      "tags": [
+        "Errors",
+        "Serialization",
+        "Workers",
+        "Zero deps"
+      ],
+      "i18n": {
+        "en": {
+          "tagline": "Errors that arrive whole",
+          "description": "Serialize any thrown value to plain JSON and rebuild it on the other side with the same class, message, stack, cause chain and own properties. Works across workers, child processes, HTTP and queues and never throws on hostile input."
+        },
+        "pt": {
+          "tagline": "Erros que chegam inteiros",
+          "description": "Serializa qualquer valor lançado para JSON simples e o reconstrói do outro lado com a mesma classe, mensagem, stack, cadeia de causas e propriedades. Funciona entre workers, processos filhos, HTTP e filas e nunca lança erro com entrada hostil."
+        },
+        "es": {
+          "tagline": "Errores que llegan enteros",
+          "description": "Serializa cualquier valor lanzado a JSON simple y lo reconstruye del otro lado con la misma clase, mensaje, stack, cadena de causas y propiedades. Funciona entre workers, procesos hijos, HTTP y colas y nunca lanza con entradas hostiles."
+        },
+        "ja": {
+          "tagline": "エラーを丸ごと届ける",
+          "description": "throw されたあらゆる値をプレーンな JSON にシリアライズし、相手側で同じクラス、メッセージ、スタック、cause チェーン、プロパティのまま復元します。Worker、子プロセス、HTTP、キューをまたいで動き、悪意ある入力でも例外を投げません。"
+        }
+      }
+    },
+    {
+      "slug": "lockbadger",
+      "name": "lockbadger",
+      "category": "libraries",
+      "logo": "https://cdn.jsdelivr.net/gh/kwy404/lockbadger@88b95584a66bc01254994fa241bfcf97fbb802f4/assets/logo.svg",
+      "repo": "kwy404/lockbadger",
+      "site": "https://kwy404.github.io/lockbadger/",
+      "npm": "lockbadger",
+      "tags": [
+        "Node",
+        "File locks",
+        "AbortSignal",
+        "Zero deps"
+      ],
+      "i18n": {
+        "en": {
+          "tagline": "File locks that survive crashes",
+          "description": "Cross process file locks for Node that never deadlock: an atomic lock directory with owner data and a random token, a lock that refreshes itself, instant takeover when the holder is gone and an AbortSignal that fires if the lock is lost."
+        },
+        "pt": {
+          "tagline": "Locks de arquivo que sobrevivem a falhas",
+          "description": "Locks de arquivo entre processos para Node que nunca travam: um diretório de lock atômico com dados do dono e um token aleatório, um lock que se renova sozinho, retomada imediata quando o dono some e um AbortSignal que dispara se o lock for perdido."
+        },
+        "es": {
+          "tagline": "Bloqueos de archivo que sobreviven a fallos",
+          "description": "Bloqueos de archivo entre procesos para Node que nunca se traban: un directorio de bloqueo atómico con datos del dueño y un token aleatorio, un bloqueo que se renueva solo, toma inmediata cuando el dueño desaparece y un AbortSignal que se dispara si se pierde el bloqueo."
+        },
+        "ja": {
+          "tagline": "クラッシュしても壊れないファイルロック",
+          "description": "デッドロックしない Node 向けのプロセス間ファイルロック。所有者情報とランダムなトークンを持つアトミックなロックディレクトリ、自動で更新されるロック、保持プロセスが消えたら即座に引き継ぎ、ロックを失うと発火する AbortSignal。"
+        }
+      }
+    }
+  ]
+}
