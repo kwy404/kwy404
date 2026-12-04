@@ -180,6 +180,40 @@
       }
     },
     {
+      "slug": "valkyr",
+      "name": "Valkyr",
+      "category": "tools",
+      "featured": true,
+      "logo": "https://cdn.jsdelivr.net/gh/kwy404/valkyr@c641195c95c96d5736696618bbbe42d63c4a1db3/assets/logo.svg",
+      "repo": "kwy404/valkyr",
+      "site": "https://kwy404.github.io/valkyr/",
+      "app": "https://github.com/kwy404/valkyr/releases/latest",
+      "tags": [
+        "Rust",
+        "Anti-cheat",
+        "Game servers",
+        "Self hosted"
+      ],
+      "i18n": {
+        "en": {
+          "tagline": "Open source anti-cheat for any game",
+          "description": "A server authoritative anti-cheat written in Rust: your game server streams what already happens in a match and gets explainable verdicts from physics checks, aim forensics, a machine learning aim model and a Bayesian trust ledger. Signed webhooks, SQLite or Postgres storage, an admin panel, and bindings for C, C++, C#, Godot and Unity. The client and kernel tiers are optional."
+        },
+        "pt": {
+          "tagline": "Anti-cheat de código aberto para qualquer jogo",
+          "description": "Um anti-cheat com autoridade no servidor, escrito em Rust: o servidor do jogo transmite o que já acontece na partida e recebe veredictos explicáveis de checagens de física, análise forense de mira, um modelo de mira com aprendizado de máquina e um registro de confiança bayesiano. Webhooks assinados, armazenamento em SQLite ou Postgres, painel admin e bindings para C, C++, C#, Godot e Unity. As camadas de cliente e kernel são opcionais."
+        },
+        "es": {
+          "tagline": "Anti-cheat de código abierto para cualquier juego",
+          "description": "Un anti-cheat con autoridad en el servidor, escrito en Rust: el servidor del juego transmite lo que ya ocurre en la partida y recibe veredictos explicables a partir de comprobaciones físicas, análisis forense de la puntería, un modelo de puntería con aprendizaje automático y un registro de confianza bayesiano. Webhooks firmados, almacenamiento en SQLite o Postgres, panel de administración y bindings para C, C++, C#, Godot y Unity. Las capas de cliente y kernel son opcionales."
+        },
+        "ja": {
+          "tagline": "あらゆるゲームのためのオープンソースのアンチチート",
+          "description": "Rust で書かれた、サーバーが権限を持つアンチチートです。ゲームサーバーが試合で起きていることを送ると、物理チェック、エイムの鑑識、機械学習のエイムモデル、ベイズ的な信頼度台帳から、説明可能な判定が返ります。署名付き Webhook、SQLite または Postgres での保存、管理パネル、C、C++、C#、Godot、Unity 向けのバインディングを備えています。クライアント層とカーネル層は任意です。"
+        }
+      }
+    },
+    {
       "slug": "hivedesk",
       "name": "hivedesk",
       "category": "apps",
