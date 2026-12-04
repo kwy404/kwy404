@@ -1,6 +1,6 @@
 # All merged pull requests
 
-234 merged pull requests in 62 organizations and community projects, grouped by organization.
+236 merged pull requests in 62 organizations and community projects, grouped by organization.
 
 Back to the [profile](https://github.com/kwy404).
 
@@ -163,15 +163,17 @@ Back to the [profile](https://github.com/kwy404).
 | | [fix(polars): compare all-null columns in the string comparator](https://github.com/capitalone/datacompy/pull/600) |
 | | [fix: size the join-column mismatch sample by row count](https://github.com/capitalone/datacompy/pull/605) |
 
-### <a href="https://github.com/adobe"><img src="https://github.com/adobe.png?size=80" width="20" height="20" align="top" alt=""></a> Adobe <sub>3</sub>
+### <a href="https://github.com/adobe"><img src="https://github.com/adobe.png?size=80" width="20" height="20" align="top" alt=""></a> Adobe <sub>5</sub>
 
-The two Spectrum fixes were carried into maintainer pull requests so CI could run with repository secrets, and the merged commits credit me as co-author. The himl fix was merged directly.
+The two Spectrum fixes were carried into maintainer pull requests so CI could run with repository secrets, and the merged commits credit me as co-author. The himl and jsonschema2md fixes were merged directly.
 
 | Repository | Pull request |
 | --- | --- |
 | [adobe/spectrum-web-components](https://github.com/adobe/spectrum-web-components)<br><sub>Spectrum design system web components</sub> | [fix(overlay): remove nonexistent OverlayDialog export](https://github.com/adobe/spectrum-web-components/pull/6794)<br><sub>Commit merged via this maintainer PR, carried over from [#6790](https://github.com/adobe/spectrum-web-components/pull/6790)</sub> |
 | | [fix(menu): skip hidden menu items during keyboard navigation](https://github.com/adobe/spectrum-web-components/pull/6796)<br><sub>Commit merged via this maintainer PR, carried over from [#6789](https://github.com/adobe/spectrum-web-components/pull/6789)</sub> |
 | [adobe/himl](https://github.com/adobe/himl)<br><sub>Hierarchical YAML configuration for Python</sub> | [fix: do not configure root logger on import](https://github.com/adobe/himl/pull/227) |
+| [adobe/jsonschema2md](https://github.com/adobe/jsonschema2md)<br><sub>Convert complex JSON Schemas into Markdown documentation</sub> | [fix(markdownBuilder): remove trailing blank line from YAML examples](https://github.com/adobe/jsonschema2md/pull/762) |
+| | [fix(schemaProxy): handle properties named $id](https://github.com/adobe/jsonschema2md/pull/763) |
 
 ### <a href="https://github.com/salesforce"><img src="https://github.com/salesforce.png?size=80" width="20" height="20" align="top" alt=""></a> Salesforce <sub>2</sub>
 
