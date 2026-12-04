@@ -906,6 +906,72 @@
           "description": "TypeScript の型推論つきで環境変数を検証・変換します。数値、真偽値、URL、リスト、JSON、日付に対応し、不足や不正な変数はすべて一つのエラーで報告し、シークレットの値は決して表示しません。Node、Bun、Deno、エッジランタイムで動きます。"
         }
       }
+    },
+    {
+      "slug": "deadlynx",
+      "name": "deadlynx",
+      "category": "libraries",
+      "logo": "https://cdn.jsdelivr.net/gh/kwy404/deadlynx@2612141f0bde48eac8f711c228fad2ef5f087513/assets/logo.svg",
+      "repo": "kwy404/deadlynx",
+      "site": "https://kwy404.github.io/deadlynx/",
+      "npm": "deadlynx",
+      "tags": [
+        "Timeouts",
+        "AbortSignal",
+        "TypeScript",
+        "Zero deps"
+      ],
+      "i18n": {
+        "en": {
+          "tagline": "Timeouts and cancellation that never leak",
+          "description": "Add a timeout to any promise or fetch call with small helpers built on AbortSignal: hand the work a signal so it really stops, combine signals and wait with a deadline. Every timer and listener is released as soon as a result settles. Zero dependencies, 1.7 kB minified and gzipped."
+        },
+        "pt": {
+          "tagline": "Timeouts e cancelamento sem vazamentos",
+          "description": "Coloque timeout em qualquer promise ou chamada fetch com helpers pequenos sobre AbortSignal: entregue um signal ao trabalho para que ele realmente pare, combine signals e espere com prazo. Todo timer e listener é liberado assim que o resultado se define. Zero dependências, 1,7 kB minificado e com gzip."
+        },
+        "es": {
+          "tagline": "Timeouts y cancelación sin fugas",
+          "description": "Pon un timeout a cualquier promesa o llamada fetch con helpers pequeños sobre AbortSignal: entrega una señal al trabajo para que se detenga de verdad, combina señales y espera con un plazo. Cada timer y listener se libera en cuanto se resuelve el resultado. Cero dependencias, 1,7 kB minificado y con gzip."
+        },
+        "ja": {
+          "tagline": "漏れないタイムアウトとキャンセル",
+          "description": "AbortSignal の上に作った小さなヘルパーで、どんな Promise や fetch にもタイムアウトを付けられます。処理にシグナルを渡して本当に止め、シグナルを結合し、期限付きで待てます。結果が確定した瞬間にすべてのタイマーとリスナーを解放します。依存関係ゼロ、minify と gzip で 1.7 kB。"
+        }
+      }
+    },
+    {
+      "slug": "deepkoi",
+      "name": "deepkoi",
+      "category": "libraries",
+      "logo": "https://cdn.jsdelivr.net/gh/kwy404/deepkoi@7e618b0468af10492f91b2d491b1b3da481ed758/assets/logo.svg",
+      "repo": "kwy404/deepkoi",
+      "site": "https://kwy404.github.io/deepkoi/",
+      "npm": "deepkoi",
+      "tags": [
+        "Deep equal",
+        "structuredClone",
+        "TypeScript",
+        "Zero deps"
+      ],
+      "i18n": {
+        "en": {
+          "tagline": "Deep equality for everything structuredClone can copy",
+          "description": "Deep equality for JavaScript and TypeScript that follows the same rules as structuredClone: objects, arrays, Map, Set, typed arrays, Date, RegExp, errors, circular and shared references. Its diff function tells you the exact path where two values differ. Zero dependencies, for Node, Bun, Deno and browsers."
+        },
+        "pt": {
+          "tagline": "Igualdade profunda para tudo que o structuredClone copia",
+          "description": "Comparação profunda para JavaScript e TypeScript com as mesmas regras do structuredClone: objetos, arrays, Map, Set, typed arrays, Date, RegExp, erros, referências circulares e compartilhadas. A função diff mostra o caminho exato onde dois valores diferem. Sem dependências, para Node, Bun, Deno e navegadores."
+        },
+        "es": {
+          "tagline": "Igualdad profunda para todo lo que structuredClone puede copiar",
+          "description": "Comparación profunda para JavaScript y TypeScript con las mismas reglas que structuredClone: objetos, arrays, Map, Set, typed arrays, Date, RegExp, errores, referencias circulares y compartidas. La función diff indica la ruta exacta donde dos valores difieren. Sin dependencias, para Node, Bun, Deno y navegadores."
+        },
+        "ja": {
+          "tagline": "structuredClone がコピーできるものすべての深い比較",
+          "description": "structuredClone と同じルールで比較する、JavaScript と TypeScript 向けの深い比較ライブラリです。オブジェクト、配列、Map、Set、typed array、Date、RegExp、エラー、循環参照、共有参照に対応します。diff 関数で 2 つの値が食い違う正確なパスを取得できます。依存ゼロ、Node、Bun、Deno、ブラウザで動作します。"
+        }
+      }
     }
   ]
 }
