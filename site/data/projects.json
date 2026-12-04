@@ -972,6 +972,39 @@
           "description": "structuredClone と同じルールで比較する、JavaScript と TypeScript 向けの深い比較ライブラリです。オブジェクト、配列、Map、Set、typed array、Date、RegExp、エラー、循環参照、共有参照に対応します。diff 関数で 2 つの値が食い違う正確なパスを取得できます。依存ゼロ、Node、Bun、Deno、ブラウザで動作します。"
         }
       }
+    },
+    {
+      "slug": "ttyhawk",
+      "name": "ttyhawk",
+      "category": "libraries",
+      "logo": "https://cdn.jsdelivr.net/gh/kwy404/ttyhawk@60e54a6b1c0b80286624e41028c85a0a6f93544d/assets/logo.svg",
+      "repo": "kwy404/ttyhawk",
+      "site": "https://kwy404.github.io/ttyhawk/",
+      "npm": "ttyhawk",
+      "tags": [
+        "Terminal",
+        "Color",
+        "TypeScript",
+        "Zero deps"
+      ],
+      "i18n": {
+        "en": {
+          "tagline": "Know what the terminal can do, in one tiny call",
+          "description": "Detect what a terminal supports in one call: color level (16 colors, 256 colors or truecolor), unicode, clickable hyperlinks, CI environment and terminal size. Follows the NO_COLOR, FORCE_COLOR and CLICOLOR conventions. Works on Node.js, Bun and Deno with zero dependencies."
+        },
+        "pt": {
+          "tagline": "Saiba o que o terminal faz, em uma chamada minúscula",
+          "description": "Detecta o que o terminal suporta em uma chamada: nível de cor (16 cores, 256 cores ou truecolor), unicode, links clicáveis, ambiente de CI e tamanho do terminal. Segue as convenções NO_COLOR, FORCE_COLOR e CLICOLOR. Funciona em Node.js, Bun e Deno, sem nenhuma dependência."
+        },
+        "es": {
+          "tagline": "Sabe qué puede hacer la terminal, en una llamada diminuta",
+          "description": "Detecta lo que admite la terminal en una sola llamada: nivel de color (16 colores, 256 colores o truecolor), unicode, enlaces clicables, entorno de CI y tamaño de la terminal. Sigue las convenciones NO_COLOR, FORCE_COLOR y CLICOLOR. Funciona en Node.js, Bun y Deno, sin ninguna dependencia."
+        },
+        "ja": {
+          "tagline": "ターミナルの能力を、小さな一回の呼び出しで",
+          "description": "ターミナルが何に対応しているかを一度の呼び出しで判定します。色レベル (16 色、256 色、トゥルーカラー)、Unicode、クリックできるハイパーリンク、CI 環境、ターミナルのサイズに対応し、NO_COLOR、FORCE_COLOR、CLICOLOR の慣習に従います。Node.js、Bun、Deno で動き、依存パッケージはありません。"
+        }
+      }
     }
   ]
 }
