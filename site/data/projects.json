@@ -1072,6 +1072,39 @@
           "description": "error.stack の文字列を構造化されたフレームに変換します。V8、SpiderMonkey、JavaScriptCore の形式に対応し、非同期フレーム、eval のチェーン、WebAssembly も読み取れます。フレームを任意のエンジンの形式で出力し直し、ソースマップで元の位置に対応づけます。依存ゼロ、Node、Bun、Deno、ブラウザで動作します。"
         }
       }
+    },
+    {
+      "slug": "itermoth",
+      "name": "itermoth",
+      "category": "libraries",
+      "logo": "https://cdn.jsdelivr.net/gh/kwy404/itermoth@740336a5d7b3dedfa04caa1521f06d427734e1e3/assets/logo.svg",
+      "repo": "kwy404/itermoth",
+      "site": "https://kwy404.github.io/itermoth/",
+      "npm": "itermoth",
+      "tags": [
+        "Iterators",
+        "Polyfill",
+        "TypeScript",
+        "Zero deps"
+      ],
+      "i18n": {
+        "en": {
+          "tagline": "Iterator helpers today, exactly as the spec defines them",
+          "description": "Spec exact polyfill and ponyfill for the ES2025 iterator helpers: map, filter, take, drop, flatMap, reduce, toArray, forEach, some, every and find, plus Iterator.from and Iterator.concat, as tiny standalone functions. The native helpers are used when the engine ships conforming ones. Zero dependencies, 2.6 kB minified and gzipped."
+        },
+        "pt": {
+          "tagline": "Iterator helpers hoje, exatamente como a especificação define",
+          "description": "Polyfill e ponyfill fiéis à especificação para os iterator helpers do ES2025: map, filter, take, drop, flatMap, reduce, toArray, forEach, some, every e find, além de Iterator.from e Iterator.concat, como funções independentes pequenas. Usa os helpers nativos quando o engine já traz implementações conformes. Zero dependências, 2,6 kB minificado e com gzip."
+        },
+        "es": {
+          "tagline": "Iterator helpers hoy, exactamente como los define la especificación",
+          "description": "Polyfill y ponyfill fieles a la especificación para los iterator helpers de ES2025: map, filter, take, drop, flatMap, reduce, toArray, forEach, some, every y find, además de Iterator.from e Iterator.concat, como funciones independientes diminutas. Se usan los helpers nativos cuando el motor incluye implementaciones conformes. Cero dependencias, 2,6 kB minificado y con gzip."
+        },
+        "ja": {
+          "tagline": "仕様どおりのイテレーターヘルパーを、今すぐ",
+          "description": "ES2025 のイテレーターヘルパー (map、filter、take、drop、flatMap、reduce、toArray、forEach、some、every、find) と Iterator.from、Iterator.concat を、仕様どおりに実装したポリフィル兼ポニーフィルです。小さな独立した関数として使え、エンジンが準拠したネイティブ実装を持つ場合はそれを使います。依存ゼロ、minify と gzip で 2.6 kB。"
+        }
+      }
     }
   ]
 }
