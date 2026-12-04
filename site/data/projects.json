@@ -1005,6 +1005,39 @@
           "description": "ターミナルが何に対応しているかを一度の呼び出しで判定します。色レベル (16 色、256 色、トゥルーカラー)、Unicode、クリックできるハイパーリンク、CI 環境、ターミナルのサイズに対応し、NO_COLOR、FORCE_COLOR、CLICOLOR の慣習に従います。Node.js、Bun、Deno で動き、依存パッケージはありません。"
         }
       }
+    },
+    {
+      "slug": "stacktern",
+      "name": "stacktern",
+      "category": "libraries",
+      "logo": "https://cdn.jsdelivr.net/gh/kwy404/stacktern@52b4b23e46448d5a8c3720ad51f5ee8fa92dd21e/assets/logo.svg",
+      "repo": "kwy404/stacktern",
+      "site": "https://kwy404.github.io/stacktern/",
+      "npm": "stacktern",
+      "tags": [
+        "Stack traces",
+        "Source maps",
+        "TypeScript",
+        "Zero deps"
+      ],
+      "i18n": {
+        "en": {
+          "tagline": "Parse any JavaScript stack trace, from any runtime",
+          "description": "Turn error.stack strings into structured frames. Reads the V8, SpiderMonkey and JavaScriptCore formats, including async frames, eval chains and WebAssembly, prints frames back in any engine style and maps them through source maps. Zero dependencies, for Node, Bun, Deno and browsers."
+        },
+        "pt": {
+          "tagline": "Analise qualquer stack trace JavaScript, de qualquer runtime",
+          "description": "Transforma strings de error.stack em frames estruturados. Lê os formatos do V8, SpiderMonkey e JavaScriptCore, incluindo frames assíncronos, cadeias de eval e WebAssembly, imprime os frames no estilo de qualquer engine e os mapeia por source maps. Sem dependências, para Node, Bun, Deno e navegadores."
+        },
+        "es": {
+          "tagline": "Analiza cualquier stack trace de JavaScript, de cualquier runtime",
+          "description": "Convierte cadenas de error.stack en frames estructurados. Lee los formatos de V8, SpiderMonkey y JavaScriptCore, incluidos frames asíncronos, cadenas de eval y WebAssembly, vuelve a imprimir los frames con el estilo de cualquier motor y los mapea con source maps. Sin dependencias, para Node, Bun, Deno y navegadores."
+        },
+        "ja": {
+          "tagline": "あらゆるランタイムの JavaScript スタックトレースを解析",
+          "description": "error.stack の文字列を構造化されたフレームに変換します。V8、SpiderMonkey、JavaScriptCore の形式に対応し、非同期フレーム、eval のチェーン、WebAssembly も読み取れます。フレームを任意のエンジンの形式で出力し直し、ソースマップで元の位置に対応づけます。依存ゼロ、Node、Bun、Deno、ブラウザで動作します。"
+        }
+      }
     }
   ]
 }
