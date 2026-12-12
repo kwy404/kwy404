@@ -13,8 +13,8 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-MERGED_PRS = int(sys.argv[1]) if len(sys.argv) > 1 else 161
-ORGS = int(sys.argv[2]) if len(sys.argv) > 2 else 54
+MERGED_PRS = int(sys.argv[1]) if len(sys.argv) > 1 else 243
+ORGS = int(sys.argv[2]) if len(sys.argv) > 2 else 62
 
 TOP = ["Google", "Microsoft", "Meta", "Apple", "Amazon Web Services", "Mozilla", "NVIDIA", "Netflix"]
 BOTTOM = ["Cloudflare", "ByteDance", "Uber", "Valve", "Adobe", "Salesforce", "Shopify", "GitHub"]
