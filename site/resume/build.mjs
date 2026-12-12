@@ -15,8 +15,7 @@ const I18N = JSON.parse(fs.readFileSync(path.join(HERE, 'i18n.json'), 'utf8'));
 const MERGED = fs.readFileSync(path.join(ROOT, 'MERGED.md'), 'utf8');
 const README = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
 
-const PRS = 225;
-const ORGS = 61;
+const [, PRS, ORGS] = MERGED.match(/^(\d+) merged pull requests in (\d+) organizations/m).map(Number);
 
 // ---------- colors and sizes ----------
 const ACCENT = '#6d5dfc';

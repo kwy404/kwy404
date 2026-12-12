@@ -1,6 +1,6 @@
 # All merged pull requests
 
-236 merged pull requests in 62 organizations and community projects, grouped by organization.
+243 merged pull requests in 62 organizations and community projects, grouped by organization.
 
 Back to the [profile](https://github.com/kwy404).
 
@@ -78,12 +78,13 @@ Back to the [profile](https://github.com/kwy404).
 | [microsoft/vscode-eslint](https://github.com/microsoft/vscode-eslint)<br><sub>ESLint extension for VS Code</sub> | [Fix workingDirectories patterns dropping text before a wildcard](https://github.com/microsoft/vscode-eslint/pull/2236) |
 | [microsoft/rushstack](https://github.com/microsoft/rushstack)<br><sub>Monorepo tools from the Rush Stack community</sub> | [\[node-core-library\] Fix Text.truncateWithEllipsis() exceeding maximumLength](https://github.com/microsoft/rushstack/pull/6106) |
 
-### <a href="https://github.com/github"><img src="https://github.com/github.png?size=80" width="20" height="20" align="top" alt=""></a> GitHub <sub>5</sub>
+### <a href="https://github.com/github"><img src="https://github.com/github.png?size=80" width="20" height="20" align="top" alt=""></a> GitHub <sub>6</sub>
 
 | Repository | Pull request |
 | --- | --- |
 | [github/relative-time-element](https://github.com/github/relative-time-element)<br><sub>Web component that formats dates as relative time</sub> | [Fix year check to use the display time zone instead of UTC](https://github.com/github/relative-time-element/pull/384) |
 | | [Fix relative format showing now for any past time under a minute](https://github.com/github/relative-time-element/pull/390) |
+| | [Remove the generated title when no-title is added after render](https://github.com/github/relative-time-element/pull/402) |
 | [github/markdown-toolbar-element](https://github.com/github/markdown-toolbar-element)<br><sub>Markdown formatting buttons for text inputs</sub> | [fix: avoid applying data-md-button styles twice after the toolbar is moved](https://github.com/github/markdown-toolbar-element/pull/110) |
 | [github/gitignore](https://github.com/github/gitignore)<br><sub>Collection of .gitignore templates</sub> | [Perl: move !Build/ after Build so the directory is not ignored](https://github.com/github/gitignore/pull/4920) |
 | | [TeX: fix AUCTeX auto folder pattern](https://github.com/github/gitignore/pull/4919) |
@@ -153,7 +154,7 @@ Back to the [profile](https://github.com/kwy404).
 | --- | --- |
 | [auth0/nextjs-auth0](https://github.com/auth0/nextjs-auth0)<br><sub>Next.js SDK for signing in with Auth0</sub> | [fix: pass request cookies in startEnterpriseLogin to evict stale txn cookies](https://github.com/auth0/nextjs-auth0/pull/2868) |
 
-### <a href="https://github.com/capitalone"><img src="https://github.com/capitalone.png?size=80" width="20" height="20" align="top" alt=""></a> Capital One <sub>5</sub>
+### <a href="https://github.com/capitalone"><img src="https://github.com/capitalone.png?size=80" width="20" height="20" align="top" alt=""></a> Capital One <sub>6</sub>
 
 | Repository | Pull request |
 | --- | --- |
@@ -162,6 +163,7 @@ Back to the [profile](https://github.com/kwy404).
 | | [fix(polars): match duplicate rows when the first column has nulls](https://github.com/capitalone/datacompy/pull/575) |
 | | [fix(polars): compare all-null columns in the string comparator](https://github.com/capitalone/datacompy/pull/600) |
 | | [fix: size the join-column mismatch sample by row count](https://github.com/capitalone/datacompy/pull/605) |
+| | [fix: check for duplicate join keys after stripping spaces](https://github.com/capitalone/datacompy/pull/620) |
 
 ### <a href="https://github.com/adobe"><img src="https://github.com/adobe.png?size=80" width="20" height="20" align="top" alt=""></a> Adobe <sub>5</sub>
 
@@ -196,11 +198,12 @@ The two Spectrum fixes were carried into maintainer pull requests so CI could ru
 | [Tencent/tdesign-vue-next](https://github.com/Tencent/tdesign-vue-next)<br><sub>TDesign component library for Vue 3</sub> | [fix(Form): reset lastIndex before testing pattern rule](https://github.com/Tencent/tdesign-vue-next/pull/6982) |
 | [Tencent/tdesign-miniprogram](https://github.com/Tencent/tdesign-miniprogram)<br><sub>TDesign UI components for WeChat Mini Programs</sub> | [fix(Form): fix `date` rule rejecting `YYYY-MM-DD` values](https://github.com/Tencent/tdesign-miniprogram/pull/4667) |
 
-### <a href="https://github.com/NervJS"><img src="https://github.com/NervJS.png?size=80" width="20" height="20" align="top" alt=""></a> JD.com Taro <sub>1</sub>
+### <a href="https://github.com/NervJS"><img src="https://github.com/NervJS.png?size=80" width="20" height="20" align="top" alt=""></a> JD.com Taro <sub>2</sub>
 
 | Repository | Pull request |
 | --- | --- |
 | [NervJS/taro](https://github.com/NervJS/taro)<br><sub>Cross platform framework for mini programs, H5 and React Native</sub> | [fix(runtime): handle css variables in Style removeProperty and getPropertyValue](https://github.com/NervJS/taro/pull/19509) |
+| | [fix(runtime): avoid duplicate class in classList.replace](https://github.com/NervJS/taro/pull/19682) |
 
 ### <a href="https://github.com/didi"><img src="https://github.com/didi.png?size=80" width="20" height="20" align="top" alt=""></a> DiDi <sub>2</sub>
 
@@ -216,7 +219,7 @@ The two Spectrum fixes were carried into maintainer pull requests so CI could ru
 | [Automattic/mongoose](https://github.com/Automattic/mongoose)<br><sub>MongoDB object modeling for Node.js</sub> | [fix(query): cast case and then expressions in $expr $switch branches](https://github.com/Automattic/mongoose/pull/16534) |
 | | [fix(query): avoid casting $expr $in search value when it is an expression](https://github.com/Automattic/mongoose/pull/16709) |
 
-### <a href="https://github.com/meta"><img src="https://github.com/meta.png?size=80" width="20" height="20" align="top" alt=""></a> Meta <sub>5</sub>
+### <a href="https://github.com/meta"><img src="https://github.com/meta.png?size=80" width="20" height="20" align="top" alt=""></a> Meta <sub>6</sub>
 
 | Repository | Pull request |
 | --- | --- |
@@ -225,6 +228,7 @@ The two Spectrum fixes were carried into maintainer pull requests so CI could ru
 | | [fix: keep MAP parameter shapes when the history is constant](https://github.com/meta/prophet/pull/2749) |
 | | [fix: keep the scaling option when copying a model for cross-validation](https://github.com/meta/prophet/pull/2753) |
 | [meta/hyperion](https://github.com/meta/hyperion)<br><sub>Intercepting and virtualizing browser APIs</sub> | [Fix beforeunload listener in PersistentData scheduler](https://github.com/meta/hyperion/pull/305) |
+| [meta/zstd](https://github.com/meta/zstd)<br><sub>Zstandard, fast real time compression algorithm</sub> | [decompress: decode legacy frames whose header is split across calls](https://github.com/meta/zstd/pull/4812) |
 
 ### <a href="https://github.com/react"><img src="https://github.com/react.png?size=80" width="20" height="20" align="top" alt=""></a> React <sub>8</sub>
 
@@ -428,11 +432,12 @@ Community project, one of the most used JavaScript charting libraries.
 | --- | --- |
 | [disney/meteor-base](https://github.com/disney/meteor-base)<br><sub>Base Docker image for Meteor apps</sub> | [fix: report failing tests in test.sh instead of exiting early](https://github.com/disney/meteor-base/pull/211) |
 
-### <a href="https://github.com/bluesky-social"><img src="https://raw.githubusercontent.com/bluesky-social/social-app/f2983134cbcb61746116f5f066a110882e3e5f86/assets/logo.png" width="20" height="20" align="top" alt=""></a> Bluesky <sub>1</sub>
+### <a href="https://github.com/bluesky-social"><img src="https://raw.githubusercontent.com/bluesky-social/social-app/f2983134cbcb61746116f5f066a110882e3e5f86/assets/logo.png" width="20" height="20" align="top" alt=""></a> Bluesky <sub>2</sub>
 
 | Repository | Pull request |
 | --- | --- |
 | [bluesky-social/social-app](https://github.com/bluesky-social/social-app)<br><sub>The Bluesky app for web, iOS and Android</sub> | [Fix YouTube embed start time for h/m/s timestamps](https://github.com/bluesky-social/social-app/pull/11796) |
+| | [Show the misleading link warning for uppercase link text](https://github.com/bluesky-social/social-app/pull/12543) |
 
 ### <a href="https://github.com/bytedance"><img src="https://github.com/bytedance.png?size=80" width="20" height="20" align="top" alt=""></a> ByteDance <sub>26</sub>
 
@@ -465,7 +470,7 @@ Community project, one of the most used JavaScript charting libraries.
 | [web-infra-dev/modern.js](https://github.com/web-infra-dev/modern.js)<br><sub>Progressive web framework based on React</sub> | [fix(runtime-utils): keep "=" in cookie values in parseCookie](https://github.com/web-infra-dev/modern.js/pull/8936) |
 | [web-infra-dev/rsdoctor](https://github.com/web-infra-dev/rsdoctor)<br><sub>Build analyzer for Rspack and webpack</sub> | [fix(shared): escape resolver request when building file details](https://github.com/web-infra-dev/rsdoctor/pull/2046) |
 
-### <a href="https://github.com/cloudflare"><img src="https://github.com/cloudflare.png?size=80" width="20" height="20" align="top" alt=""></a> Cloudflare <sub>4</sub>
+### <a href="https://github.com/cloudflare"><img src="https://github.com/cloudflare.png?size=80" width="20" height="20" align="top" alt=""></a> Cloudflare <sub>5</sub>
 
 | Repository | Pull request |
 | --- | --- |
@@ -473,6 +478,7 @@ Community project, one of the most used JavaScript charting libraries.
 | | [fix: accept requests that omit optional headers](https://github.com/cloudflare/chanfana/pull/371) |
 | | [fix: document the root route as "/" in the OpenAPI schema](https://github.com/cloudflare/chanfana/pull/373) |
 | | [fix: coerce array parameter items with the element type](https://github.com/cloudflare/chanfana/pull/382) |
+| | [fix: drop hono regex constraints from OpenAPI path parameters](https://github.com/cloudflare/chanfana/pull/404) |
 
 ### <a href="https://github.com/reduxjs"><img src="https://github.com/reduxjs.png?size=80" width="20" height="20" align="top" alt=""></a> Redux <sub>2</sub>
 
@@ -540,13 +546,14 @@ Community project, the chess library for Python used by lichess-bot and many eng
 | --- | --- |
 | [niklasf/python-chess](https://github.com/niklasf/python-chess)<br><sub>Chess library for Python: move generation, PGN, opening books, tablebases and UCI engines</sub> | [Fix `GameNode.set_eval()` dropping mate 0 scores](https://github.com/niklasf/python-chess/pull/1213) |
 
-### <a href="https://github.com/h3js"><img src="https://github.com/h3js.png?size=80" width="20" height="20" align="top" alt=""></a> h3 <sub>1</sub>
+### <a href="https://github.com/h3js"><img src="https://github.com/h3js.png?size=80" width="20" height="20" align="top" alt=""></a> h3 <sub>2</sub>
 
 Community project from the UnJS ecosystem, the HTTP framework used by Nitro and Nuxt.
 
 | Repository | Pull request |
 | --- | --- |
 | [h3js/h3](https://github.com/h3js/h3)<br><sub>Minimal HTTP framework built for performance and portability</sub> | [fix(static): set vary header when a single encoding is accepted](https://github.com/h3js/h3/pull/1556) |
+| | [fix(response): percent-encode non-ASCII characters in `redirect` location](https://github.com/h3js/h3/pull/1681) |
 
 ### <a href="https://github.com/brazilian-utils"><img src="https://github.com/brazilian-utils.png?size=80" width="20" height="20" align="top" alt=""></a> Brazilian Utils <sub>1</sub>
 
