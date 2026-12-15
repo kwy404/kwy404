@@ -1,6 +1,6 @@
 # All merged pull requests
 
-243 merged pull requests in 62 organizations and community projects, grouped by organization.
+244 merged pull requests in 62 organizations and community projects, grouped by organization.
 
 Back to the [profile](https://github.com/kwy404).
 
@@ -368,11 +368,12 @@ Community project, one of the most used JavaScript charting libraries.
 | --- | --- |
 | [remix-run/react-router](https://github.com/remix-run/react-router)<br><sub>Declarative routing for React</sub> | [fix(express): keep the port for IPv6 hosts](https://github.com/remix-run/react-router/pull/15559) |
 
-### <a href="https://github.com/strapi"><img src="https://github.com/strapi.png?size=80" width="20" height="20" align="top" alt=""></a> Strapi <sub>1</sub>
+### <a href="https://github.com/strapi"><img src="https://github.com/strapi.png?size=80" width="20" height="20" align="top" alt=""></a> Strapi <sub>2</sub>
 
 | Repository | Pull request |
 | --- | --- |
 | [strapi/strapi](https://github.com/strapi/strapi)<br><sub>Open source headless CMS</sub> | [fix(email-nodemailer): decodeRfc2047 ignores the charset of encoded words](https://github.com/strapi/strapi/pull/27822) |
+| | [fix(utils): maybeWithMinMax drops a min or max set without the other](https://github.com/strapi/strapi/pull/28853) |
 
 ### <a href="https://github.com/trpc"><img src="https://github.com/trpc.png?size=80" width="20" height="20" align="top" alt=""></a> tRPC <sub>1</sub>
 
