@@ -32,7 +32,7 @@ unique ids and only allowed hosts (cdn.jsdelivr.net and Google Fonts).
 | site/data/profile.json | links, stack, featured order, library versions |
 | site/i18n/<lang>.json | interface text per language |
 | site/art/*.svg | illustrations (colors come from CSS variables) |
-| site/assets/ | site.css, app.js (Voodoo islands) and boot.js (theme before paint) |
+| site/assets/ | site.css, app.js (Voodoo islands and the orb light) and boot.js (dark only, language before paint) |
 | site/static/ | icons and avatar copied as they are |
 
 Nothing under docs/ is edited by hand; it is rebuilt every time (docs/resume and the

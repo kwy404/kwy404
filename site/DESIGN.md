@@ -1,41 +1,36 @@
-# Design note: the upstream network
+# Design: black, white and one living light
 
-The portfolio is drawn as a transit network map. Every merged pull request is a stop, and the
-organizations with the most merges are lines that spiral into one interchange holding the total.
+The site, the README banner and the og images share one direction: the calm of a black canvas with a single soft light, like the orb a phone shows while it listens. Most of the page is black and white. Color only lives inside the light.
 
-## Type
-- Overpass (400 to 900, italics for the river label): signage, headings, body
-- Overpass Mono (400 to 700): station names, counters, labels, code
+## Base
 
-## Palette
-- Light, the printed map: paper #f4f1e8, paper 2 #ebe6d8, card #fffdf7, signage ink #16181d
-- Dark, the night service: #0f1318, #141a21, card #171d25, ink #eef0f3
-- Lines: red #d93a2b, blue #2457d6, green #0a8a6a, amber #e09a00, purple #7d45e8, pink #d6457f,
-  teal #0b8fb0, brown #8a5a2b (brighter in dark mode); circle line #959ba4; river #cfe3ee
-- Board numbers in LED amber #ffcf3f on signage ink
+- Canvas `#000`. Panels `#09090a`. Hairline borders in white at 8, 14 and 22 percent.
+- Type: Geist (self hosted, `site/fonts/geist-latin.woff2`, variable weight) for everything, a mono (`mono-latin.woff2`) for numbers, counters and labels. Japanese falls back to Hiragino Sans or Noto Sans JP.
+- Text `#f5f5f7`, secondary `#a8a8b0`, tertiary `#83838c`. All pass WCAG AA on black.
+- Huge confident headlines (up to 6.4rem, tracking around minus 0.045em), lots of negative space, a 1200 px grid with two faint vertical hairlines in the hero.
+- Radii: 999 px for buttons, pills and segmented controls; 18 px for cards; 28 px for the contact panel.
+- Dark only. No light theme, no theme switch.
 
-## Grid
-1240 px wrap. The hero splits copy and map; the board of numbers spans the full width. Featured
-projects are stations on one vertical route (logo, name, details); the other projects are enamel
-station signs in three columns. Section headers carry a numbered line roundel.
+## The light
 
-## Hero concept
-`network_map()` in build.py computes the map from MERGED.md: the top eight organizations are lines,
-two of their repositories are stops with metro style labels, the other organizations sit on the
-circle line, and the river below is labeled upstream. The legend under it lists the lines.
+- `.k-orb`: four blurred radial shapes (ice blue `#bcd6ff`, violet `#b3a8ff`, teal `#9fe2d6`, white) that drift and morph on 12 to 27 second loops, a slow conic ring and a white core. Low saturation, never rainbow, never neon.
+- `.k-edge`: the same light as a thin glow that breathes around the edge of the screen.
+- One energy value (`--e`, 0 to 1) set by `app.js` brightens and scales every orb and the edge glow. It rises when the pointer comes near the hero orb, when a section heading enters (with a ripple ring), and it pulses like listening while a search field or the email field has focus.
+- Cost: only transform and opacity animate. Orbs pause when off screen or when the tab is hidden; weak devices drop one shape, use a smaller blur and run the energy loop at 30 fps. With `prefers-reduced-motion` everything stands still on a single frame.
 
 ## Motion
-Lines draw in when the map scrolls into view, small trains run toward the interchange, the ticker
-of organizations scrolls like a station display, bars on the ridership chart grow to their stations.
-Everything stops with reduced motion.
 
-## Signature interactions
-1. Hovering or focusing a legend entry or a line lights that route and dims the rest of the map.
-2. The category filter uses line roundels; picking one is like choosing a line.
-3. Opening an organization unfolds its strip map: repositories as stations on its line color, each
-   merged pull request listed under its station.
+- Spring easing `cubic-bezier(.16,1,.3,1)`, slow durations (0.6 to 1.6 s).
+- The hero headline fades up word by word with a short blur. Numbers count up once. Cards lift 2 px and a faint light follows the pointer. Nothing bounces.
+
+## Components
+
+- Hero: orb, pill, headline, lead, two buttons, four big numbers on a hairline board.
+- Organizations: a calm two column list with logos in grayscale (color on hover), counts in mono, open to show each pull request.
+- Filters are custom segmented controls (radio group with arrow key support), never a native select.
+- Project cards: hairline border, logo in grayscale until hover, mono install line.
+- Contact: one large panel with the small orb; email, WhatsApp, LinkedIn, resume and the Zupte line.
 
 ## Rules
-Only Overpass fonts, no gradient mesh, no glass, no tilted code windows. Shadows are hard offsets in a
-line color, corners are small, controls are custom. Forced dark browsers are kept out with
-`color-scheme: only light` and `only dark`.
+
+No glassmorphism overload, no tilted code windows, no clip art, no emoji, no dashes used as punctuation. `build.py` blocks dashes, emoji, unknown hosts and a short list of banned words.
