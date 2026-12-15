@@ -1,4 +1,4 @@
-/*! kwy404 portfolio. Interactive islands with Voodoo.js, styles with Monsoon, icons from glyphfox. */
+/*! kwy404 portfolio. Interactive islands with Voodoo.js, icons from glyphfox, one living light. */
 (function () {
   'use strict'
   var doc = document.documentElement
@@ -163,13 +163,6 @@
     V.start()
   }
 
-  // keep forced dark modes (Opera GX, Chromium auto dark) away from the chosen theme
-  var t = doc.getAttribute('data-theme')
-  if (t) {
-    doc.style.colorScheme = 'only ' + t
-    var cs = document.querySelector('meta[name=color-scheme]'); if (cs) cs.setAttribute('content', 'only ' + t)
-  }
-
   // links to an organization open its card (bars, old addresses, shared links)
   function openOrg(hash) {
     if (!hash || hash.indexOf('#org-') !== 0) return
@@ -194,43 +187,76 @@
   var onScroll = function () { head && head.classList.toggle('is-solid', scrollY > 12) }
   addEventListener('scroll', onScroll, { passive: true }); onScroll()
 
-  // reveal on scroll, counters, bars
+  // the light: one energy value drives every orb and the edge glow
+  var orbs = Array.prototype.slice.call(document.querySelectorAll('[data-orb]'))
+  var low = (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory || 4) <= 2
+  if (low) doc.classList.add('is-low')
+  var energy = 0, target = 0, listen = false, raf = 0, last = 0
+  function frame(t) {
+    raf = 0
+    if (low && t - last < 33) { raf = requestAnimationFrame(frame); return }
+    last = t
+    energy += (Math.max(target, listen ? 0.55 : 0) - energy) * 0.08
+    target *= 0.94
+    doc.style.setProperty('--e', energy.toFixed(3))
+    if (energy > 0.004 || target > 0.004 || listen) raf = requestAnimationFrame(frame)
+  }
+  function wake(v) { if (reduce) return; target = Math.max(target, v); if (!raf) raf = requestAnimationFrame(frame) }
+  function ripple(el) {
+    if (reduce || !el) return
+    el.classList.remove('is-ripple'); void el.offsetWidth; el.classList.add('is-ripple')
+  }
+  var hero = orbs[0]
+  if (hero && !reduce) {
+    addEventListener('pointermove', function (ev) {
+      var r = hero.getBoundingClientRect()
+      if (r.bottom < 0 || r.top > innerHeight) return
+      var dx = ev.clientX - (r.left + r.width / 2), dy = ev.clientY - (r.top + r.height / 2)
+      var d = Math.sqrt(dx * dx + dy * dy) / Math.max(r.width, 1)
+      if (d < 1.1) wake(0.5 * (1.1 - d))
+      hero.style.setProperty('--px', (dx / r.width).toFixed(3))
+      hero.style.setProperty('--py', (dy / r.height).toFixed(3))
+    }, { passive: true })
+  }
+  document.addEventListener('focusin', function (ev) {
+    var t = ev.target
+    if (t && (t.tagName === 'INPUT' || t.closest && t.closest('.k-mail'))) { listen = true; doc.classList.add('is-listening'); wake(0.6) }
+  })
+  document.addEventListener('focusout', function () { listen = false; doc.classList.remove('is-listening') })
+  // pause the drift when an orb is off screen or the tab is hidden
+  var vis = 'IntersectionObserver' in window ? new IntersectionObserver(function (list) {
+    list.forEach(function (en) { en.target.classList.toggle('is-off', !en.isIntersecting) })
+  }) : null
+  orbs.forEach(function (o) { vis && vis.observe(o) })
+  document.addEventListener('visibilitychange', function () { doc.classList.toggle('is-hidden-tab', document.hidden) })
+
+  // reveal on scroll, counters; a section entering stirs the light
   var io = 'IntersectionObserver' in window && !reduce ? new IntersectionObserver(function (list) {
     list.forEach(function (en) {
       if (!en.isIntersecting) return
       en.target.classList.add('is-in')
       io.unobserve(en.target)
       if (en.target.hasAttribute('data-count')) count(en.target)
+      if (en.target.classList.contains('k-sec-head')) { wake(0.35); ripple(hero) }
     })
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 }) : null
   function count(el) {
     var to = Number(el.getAttribute('data-count')), t0 = performance.now()
-    var step = function (t) { var k = Math.min(1, (t - t0) / 1300); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step) }
+    var step = function (t) { var k = Math.min(1, (t - t0) / 1600); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 4))); if (k < 1) requestAnimationFrame(step) }
     requestAnimationFrame(step)
   }
   Array.prototype.forEach.call(document.querySelectorAll('.rv, .k-bars-list, [data-count]'), function (el) {
     if (io) io.observe(el); else el.classList.add('is-in')
   })
   doc.classList.add('is-ready')
+  if (!reduce) setTimeout(function () { wake(0.7); ripple(hero) }, 500)
 
-  // network map: a legend entry or a line lights its route and dims the others
-  var map = document.querySelector('.k-map')
-  if (map) {
-    var fig = map.closest('[data-map]')
-    var light = function (k) {
-      map.classList.toggle('has-on', k != null)
-      Array.prototype.forEach.call(fig.querySelectorAll('[data-line]'), function (el) {
-        el.classList.toggle('is-on', k != null && el.getAttribute('data-line') === String(k))
-      })
-    }
-    var pick = function (ev) {
-      var el = ev.target.closest && ev.target.closest('[data-line]')
-      light(el ? el.getAttribute('data-line') : null)
-    }
-    fig.addEventListener('pointerover', pick)
-    fig.addEventListener('pointerleave', function () { light(null) })
-    fig.addEventListener('focusin', pick)
-    fig.addEventListener('focusout', function (ev) { if (!fig.contains(ev.relatedTarget)) light(null) })
-    if (reduce && map.pauseAnimations) map.pauseAnimations()
-  }
+  // cards: a soft light follows the pointer
+  document.addEventListener('pointermove', function (ev) {
+    var c = ev.target.closest && ev.target.closest('.k-pc, .k-org, .k-hl, .k-svc, .k-path')
+    if (!c) return
+    var r = c.getBoundingClientRect()
+    c.style.setProperty('--mx', (ev.clientX - r.left) + 'px')
+    c.style.setProperty('--my', (ev.clientY - r.top) + 'px')
+  }, { passive: true })
 })()

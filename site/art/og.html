@@ -1,35 +1,26 @@
 <!doctype html><html lang="{lang}"><head><meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@500..900&family=Overpass+Mono:wght@500..700&display=block">
 <style>
-*{box-sizing:border-box;margin:0}html,body{width:1200px;height:630px;overflow:hidden}
-body{--paper:#f4f1e8;--card:#fffdf7;--ink:#16181d;--ring:#9aa0a8;--river:#cfe3ee;--l1:#d93a2b;--l2:#2457d6;--l3:#0a8a6a;--l4:#eea20b;--l5:#7d45e8;--l6:#d6457f;--l7:#0b8fb0;--l8:#8a5a2b;
- font-family:Overpass,system-ui,sans-serif;color:var(--ink);background:var(--paper);position:relative}
-.top{position:absolute;left:0;right:0;top:0;height:14px;display:flex}.top i{flex:1}
-.in{position:absolute;left:64px;top:64px;width:600px;bottom:56px;display:flex;flex-direction:column}
-.b{display:flex;align-items:center;gap:14px;font:800 26px Overpass,sans-serif}
-.k-mark{display:grid;place-items:center;width:52px;height:52px;border-radius:12px;background:var(--ink)}
-.k-mark svg{width:36px;height:36px}
-.u{font:600 18px 'Overpass Mono',monospace;color:#5a5f6a;margin-top:6px}
-h1{margin-top:34px;font:900 54px/1.02 Overpass,sans-serif;letter-spacing:-.03em}
-h1 span{text-decoration:underline;text-decoration-color:var(--l1);text-decoration-thickness:.14em;text-underline-offset:.12em}
-.s{margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);background:var(--ink);color:#fff;border-radius:10px;overflow:hidden}
-.c{padding:16px 16px 14px;border-left:1px solid #ffffff26}.c:first-child{border:0}
-.c b{display:block;font:900 40px/1 Overpass,sans-serif;color:#ffcf3f}.c span{display:block;margin-top:6px;font:600 13px/1.2 'Overpass Mono',monospace;color:#c9ccd3;text-transform:uppercase}
-.m{position:absolute;right:-30px;top:20px;width:620px}.m svg{width:100%;height:auto}
-.k-river{stroke:var(--river);stroke-width:40;fill:none;stroke-linecap:round}
-.k-ring{fill:none;stroke:var(--ring);stroke-width:7}.k-ring-stop{fill:var(--card)}
-.k-ln{fill:none;stroke:var(--c);stroke-width:11;stroke-linecap:round;stroke-linejoin:round}
-.k-tick{stroke:var(--c);stroke-width:6;stroke-linecap:round}
-.k-term{fill:var(--card);stroke:var(--ink);stroke-width:4.5}
-.k-hub circle{fill:var(--card);stroke:var(--ink);stroke-width:7}
-.k-hub-n{font:900 32px Overpass,sans-serif;fill:var(--ink)}.k-hub-l{font:700 12px 'Overpass Mono',monospace;fill:var(--ink);text-transform:uppercase}
-.k-st-l{font:600 12px 'Overpass Mono',monospace;fill:#4a4f59}
-.k-term-l{font:800 16px Overpass,sans-serif;fill:var(--ink)}.k-term-n{font:700 13px 'Overpass Mono',monospace;fill:#5a5f6a}
+@font-face{font-family:G;src:url({base}geist-latin.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:M;src:url({base}mono-latin.woff2) format("woff2")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1200px;height:630px;background:#000;color:#f5f5f7;overflow:hidden;font-family:G,system-ui,"Hiragino Sans","Noto Sans JP",sans-serif}
+.orb{position:absolute;right:-60px;top:40px;width:560px;height:560px;filter:blur(38px)}
+.orb i{position:absolute;border-radius:50%;mix-blend-mode:screen}
+.a{inset:10% 14% 16% 8%;background:radial-gradient(circle at 40% 40%,rgba(188,214,255,.95),rgba(120,160,255,.3) 45%,transparent 70%)}
+.b{inset:16% 6% 10% 22%;background:radial-gradient(circle at 60% 45%,rgba(179,168,255,.8),transparent 70%)}
+.c{inset:30% 18% 4% 16%;background:radial-gradient(circle at 50% 60%,rgba(159,226,214,.5),transparent 70%)}
+.d{inset:30%;background:radial-gradient(circle,#fff,rgba(230,240,255,.4) 40%,transparent 70%)}
+.halo{position:absolute;right:-300px;top:-200px;width:1100px;height:1100px;border-radius:50%;background:radial-gradient(closest-side,rgba(150,180,255,.14),transparent)}
+.w{position:absolute;inset:0;padding:64px 72px;display:flex;flex-direction:column}
+.k{font:500 15px M,monospace;letter-spacing:.12em;text-transform:uppercase;color:#8a8a93}
+h1{margin-top:40px;font-weight:600;font-size:66px;line-height:1;letter-spacing:-.045em;max-width:760px}
+h1 span{color:#8c8c96}
+.s{margin-top:auto;display:flex;gap:0;border-top:1px solid rgba(255,255,255,.12)}
+.s div{padding:22px 40px 0 0;margin-right:40px}
+.s b{display:block;font:400 46px/1 M,monospace;letter-spacing:-.05em}
+.s span{display:block;margin-top:8px;font-size:15px;color:#8a8a93}
 </style></head><body>
-<div class="top"><i style="background:var(--l1)"></i><i style="background:var(--l2)"></i><i style="background:var(--l3)"></i><i style="background:var(--l4)"></i><i style="background:var(--l5)"></i><i style="background:var(--l6)"></i><i style="background:var(--l7)"></i><i style="background:var(--l8)"></i></div>
-<div class="m">{map}</div>
-<div class="in">
-<div class="b">{mark}<div><span>Alexandre Kohler</span><p class="u">kwy404.github.io/kwy404</p></div></div>
-<h1>{h1a} <span>{h1b}</span></h1>
-<div class="s"><div class="c"><b>{prs}</b><span>{l_prs}</span></div><div class="c"><b>{orgs}</b><span>{l_orgs}</span></div><div class="c"><b>{projects}</b><span>{l_projects}</span></div><div class="c"><b>{npm}</b><span>{l_npm}</span></div></div>
-</div></body></html>
+<div class="halo"></div><div class="orb"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div>
+<div class="w"><p class="k">kwy404 &middot; Alexandre Kohler</p><h1>{h1a} <span>{h1b}</span></h1>
+<div class="s"><div><b>{prs}</b><span>{l_prs}</span></div><div><b>{orgs}</b><span>{l_orgs}</span></div><div><b>{projects}</b><span>{l_projects}</span></div></div></div>
+</body></html>

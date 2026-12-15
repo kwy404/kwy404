@@ -1,0 +1,38 @@
+name: screenshots
+on:
+  push:
+    branches: [main]
+    paths: ['docs/**', 'dark.svg', 'light.svg', 'site/**', '.github/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: screenshots
+  cancel-in-progress: true
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build (renders og images with the runner Chrome)
+        run: python site/build.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Screenshots
+        run: |
+          mkdir -p /tmp/srv && ln -s "$PWD/docs" /tmp/srv/kwy404
+          (cd /tmp/srv && python -m http.server 8080 >/dev/null 2>&1 &)
+          cd .github/shots && npm i --no-save --no-audit --no-fund puppeteer-core@23 >/dev/null
+          CHROME=$(which google-chrome || which chromium) node shots.mjs "$GITHUB_WORKSPACE"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: |
+            .github/shots/out/*.png
+            docs/assets/og-*.png
+          retention-days: 7
