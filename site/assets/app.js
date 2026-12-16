@@ -187,76 +187,169 @@
   var onScroll = function () { head && head.classList.toggle('is-solid', scrollY > 12) }
   addEventListener('scroll', onScroll, { passive: true }); onScroll()
 
-  // the light: one energy value drives every orb and the edge glow
+  // ---------------------------------------------------------------- the light
+  // one energy value drives the edge glow and the orb; weak devices get the light mode (CSS only, 24 fps)
+  var lite = doc.classList.contains('lite')
+  var edge = document.querySelector('.k-edge')
   var orbs = Array.prototype.slice.call(document.querySelectorAll('[data-orb]'))
-  var low = (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory || 4) <= 2
-  if (low) doc.classList.add('is-low')
-  var energy = 0, target = 0, listen = false, raf = 0, last = 0
-  function frame(t) {
+  var hero = document.querySelector('[data-hero]')
+  var hidden = false
+  var energy = 0, target = 0, listen = 0, raf = 0
+  function frame() {
     raf = 0
-    if (low && t - last < 33) { raf = requestAnimationFrame(frame); return }
-    last = t
-    energy += (Math.max(target, listen ? 0.55 : 0) - energy) * 0.08
-    target *= 0.94
-    doc.style.setProperty('--e', energy.toFixed(3))
-    if (energy > 0.004 || target > 0.004 || listen) raf = requestAnimationFrame(frame)
+    energy += (Math.max(target, listen) - energy) * 0.07
+    target *= 0.95
+    var v = energy.toFixed(3)
+    if (edge) edge.style.setProperty('--e', v)
+    for (var i = 0; i < orbs.length; i++) orbs[i].style.setProperty('--e', v)
+    if (energy > 0.003 || target > 0.003 || listen) raf = requestAnimationFrame(frame)
   }
-  function wake(v) { if (reduce) return; target = Math.max(target, v); if (!raf) raf = requestAnimationFrame(frame) }
-  function ripple(el) {
-    if (reduce || !el) return
-    el.classList.remove('is-ripple'); void el.offsetWidth; el.classList.add('is-ripple')
+  function wake(v) { if (reduce || hidden) return; target = Math.min(1, Math.max(target, v)); if (!raf) raf = requestAnimationFrame(frame) }
+  setTimeout(function () { edge && edge.classList.add('is-breathe') }, 2600)
+
+  // low fps in the first second turns on the light mode
+  if (!lite && !reduce) {
+    var n = 0, t0 = performance.now()
+    var probe = function (t) { n++; if (t - t0 < 1000) requestAnimationFrame(probe); else if (n < 40) { lite = true; doc.classList.add('lite') } }
+    requestAnimationFrame(probe)
   }
-  var hero = orbs[0]
+
+  // the hero light follows the pointer
   if (hero && !reduce) {
-    addEventListener('pointermove', function (ev) {
-      var r = hero.getBoundingClientRect()
-      if (r.bottom < 0 || r.top > innerHeight) return
-      var dx = ev.clientX - (r.left + r.width / 2), dy = ev.clientY - (r.top + r.height / 2)
-      var d = Math.sqrt(dx * dx + dy * dy) / Math.max(r.width, 1)
-      if (d < 1.1) wake(0.5 * (1.1 - d))
-      hero.style.setProperty('--px', (dx / r.width).toFixed(3))
-      hero.style.setProperty('--py', (dy / r.height).toFixed(3))
+    var mx = 0, my = 0, mq = 0
+    hero.addEventListener('pointermove', function (ev) {
+      mx = ev.clientX; my = ev.clientY
+      if (mq) return
+      mq = requestAnimationFrame(function () {
+        mq = 0
+        var r = hero.getBoundingClientRect()
+        hero.style.setProperty('--mx', (mx - r.left) + 'px')
+        hero.style.setProperty('--my', (my - r.top) + 'px')
+        var o = orbs[0]
+        if (o) { var q = o.getBoundingClientRect(), dx = mx - q.left - q.width / 2, dy = my - q.top - q.height / 2; var d = Math.sqrt(dx * dx + dy * dy) / (q.width * 2.2); if (d < 1) wake(0.55 * (1 - d)) }
+      })
     }, { passive: true })
   }
+  // call to action hover, typing and fast scroll charge the light
+  document.addEventListener('pointerover', function (ev) { if (ev.target.closest && ev.target.closest('[data-charge],.k-btn-primary')) wake(0.85) })
+  document.addEventListener('keydown', function () { wake(0.5) })
+  document.addEventListener('input', function () { wake(0.7) })
   document.addEventListener('focusin', function (ev) {
     var t = ev.target
-    if (t && (t.tagName === 'INPUT' || t.closest && t.closest('.k-mail'))) { listen = true; doc.classList.add('is-listening'); wake(0.6) }
+    if (t && (t.tagName === 'INPUT' || (t.closest && t.closest('.k-mail')))) { listen = 0.5; doc.classList.add('is-listening'); wake(0.6) }
   })
-  document.addEventListener('focusout', function () { listen = false; doc.classList.remove('is-listening') })
-  // pause the drift when an orb is off screen or the tab is hidden
+  document.addEventListener('focusout', function () { listen = 0; doc.classList.remove('is-listening') })
+  var ly = scrollY, lt = performance.now()
+  addEventListener('scroll', function () {
+    var t = performance.now(), v = Math.abs(scrollY - ly) / Math.max(16, t - lt)
+    ly = scrollY; lt = t
+    if (v > 2.2) wake(Math.min(0.9, v / 8))
+  }, { passive: true })
+
+  // pause everything off screen and in background tabs
   var vis = 'IntersectionObserver' in window ? new IntersectionObserver(function (list) {
     list.forEach(function (en) { en.target.classList.toggle('is-off', !en.isIntersecting) })
   }) : null
   orbs.forEach(function (o) { vis && vis.observe(o) })
-  document.addEventListener('visibilitychange', function () { doc.classList.toggle('is-hidden-tab', document.hidden) })
+  document.addEventListener('visibilitychange', function () { hidden = document.hidden; doc.classList.toggle('is-hidden-tab', hidden) })
 
-  // reveal on scroll, counters; a section entering stirs the light
+  // reveals, counters; a section entering stirs the light
   var io = 'IntersectionObserver' in window && !reduce ? new IntersectionObserver(function (list) {
     list.forEach(function (en) {
       if (!en.isIntersecting) return
       en.target.classList.add('is-in')
       io.unobserve(en.target)
       if (en.target.hasAttribute('data-count')) count(en.target)
-      if (en.target.classList.contains('k-sec-head')) { wake(0.35); ripple(hero) }
+      if (en.target.classList.contains('k-sec-head')) wake(0.4)
     })
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 }) : null
   function count(el) {
-    var to = Number(el.getAttribute('data-count')), t0 = performance.now()
-    var step = function (t) { var k = Math.min(1, (t - t0) / 1600); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 4))); if (k < 1) requestAnimationFrame(step) }
+    var to = Number(el.getAttribute('data-count')), s = performance.now()
+    var step = function (t) { var k = Math.min(1, (t - s) / 1600); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 4))); if (k < 1) requestAnimationFrame(step) }
     requestAnimationFrame(step)
   }
-  Array.prototype.forEach.call(document.querySelectorAll('.rv, .k-bars-list, [data-count]'), function (el) {
+  Array.prototype.forEach.call(document.querySelectorAll('.rv, [data-count]'), function (el) {
     if (io) io.observe(el); else el.classList.add('is-in')
   })
-  doc.classList.add('is-ready')
-  if (!reduce) setTimeout(function () { wake(0.7); ripple(hero) }, 500)
+  if (!reduce) setTimeout(function () { wake(0.75) }, 400)
+
+  // the terminal types its lines once, the caret keeps blinking
+  var term = document.querySelector('[data-term]')
+  if (term && !reduce) {
+    var lines = Array.prototype.slice.call(term.querySelectorAll('.k-tl'))
+    var full = lines.map(function (l) { return l.innerHTML })
+    term.classList.add('is-typing')
+    lines.forEach(function (l) { if (l.classList.contains('k-tc')) l.innerHTML = '<b>$</b> ' })
+    var li = 0
+    var next = function () {
+      if (li >= lines.length) { term.classList.remove('is-typing'); return }
+      var l = lines[li]; l.classList.add('is-on'); l.appendChild(caret)
+      if (!l.classList.contains('k-tc')) { li++; setTimeout(next, 260); return }
+      var txt = full[li].replace(/^<b>\$<\/b> /, ''), k = 0, tmp = document.createElement('textarea')
+      tmp.innerHTML = txt; txt = tmp.value
+      var tick = function () {
+        if (hidden) return setTimeout(tick, 400)
+        k++
+        l.textContent = ''; l.insertAdjacentHTML('beforeend', '<b>$</b> '); l.appendChild(document.createTextNode(txt.slice(0, k))); l.appendChild(caret)
+        wake(0.18)
+        if (k < txt.length) setTimeout(tick, 28 + Math.random() * 40); else { li++; setTimeout(next, 420) }
+      }
+      setTimeout(tick, 300)
+    }
+    var caret = term.querySelector('.k-caret')
+    setTimeout(next, 1100)
+  }
 
   // cards: a soft light follows the pointer
   document.addEventListener('pointermove', function (ev) {
-    var c = ev.target.closest && ev.target.closest('.k-pc, .k-org, .k-hl, .k-svc, .k-path')
+    var c = ev.target.closest && ev.target.closest('.k-pc')
     if (!c) return
     var r = c.getBoundingClientRect()
-    c.style.setProperty('--mx', (ev.clientX - r.left) + 'px')
-    c.style.setProperty('--my', (ev.clientY - r.top) + 'px')
+    c.style.setProperty('--px', (ev.clientX - r.left) + 'px')
+    c.style.setProperty('--py', (ev.clientY - r.top) + 'px')
   }, { passive: true })
+
+  // ---------------------------------------------------------------- the orb: translucent ribbons in canvas, after first paint
+  function startOrb(host) {
+    var cv = document.createElement('canvas'), g = cv.getContext && cv.getContext('2d')
+    if (!g) return
+    host.appendChild(cv)
+    var dpr = Math.min(2, devicePixelRatio || 1), S = 0, on = true, last = 0
+    var fit = function () { S = Math.round(host.clientWidth * dpr); cv.width = cv.height = S }
+    fit(); addEventListener('resize', fit, { passive: true })
+    var C = [[255, 255, 255], [207, 227, 255], [216, 205, 255], [255, 216, 198]]
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (l) { on = l[0].isIntersecting; if (on) requestAnimationFrame(draw) }).observe(host)
+    var draw = function (t) {
+      if (!on || hidden) return
+      requestAnimationFrame(draw)
+      if (t - last < 30) return // about 30 fps is plenty for a slow light
+      last = t
+      var s = t / 1000, R = S / 2, e = energy
+      g.setTransform(1, 0, 0, 1, 0, 0)
+      g.globalCompositeOperation = 'source-over'
+      g.clearRect(0, 0, S, S)
+      g.save(); g.beginPath(); g.arc(R, R, R * 0.98, 0, 6.283); g.clip()
+      var bg = g.createRadialGradient(R, R * 1.1, 0, R, R, R)
+      bg.addColorStop(0, 'rgba(20,22,32,1)'); bg.addColorStop(1, 'rgba(0,0,0,1)')
+      g.fillStyle = bg; g.fillRect(0, 0, S, S)
+      g.globalCompositeOperation = 'lighter'
+      for (var i = 0; i < 4; i++) {
+        var sp = (0.35 + i * 0.13) * (1 + e * 1.6), a = s * sp + i * 1.7
+        var tilt = Math.sin(s * (0.4 + i * 0.11) + i) * 0.5 + 0.5
+        g.setTransform(1, 0, 0, 1, R, R); g.rotate(a)
+        g.scale(1, 0.18 + tilt * 0.7 + Math.sin(s * 1.3 + i) * 0.04 * (1 + e * 3))
+        var w = R * (0.2 + 0.08 * Math.sin(s * 0.9 + i * 2)) * (1 + e * 0.5)
+        var c = C[i], lg = g.createLinearGradient(-R, 0, R, 0)
+        lg.addColorStop(0, 'rgba(' + c + ',0)'); lg.addColorStop(0.5, 'rgba(' + c + ',' + (0.55 + e * 0.35) + ')'); lg.addColorStop(1, 'rgba(' + c + ',0.05)')
+        g.strokeStyle = lg; g.lineWidth = w
+        g.beginPath(); g.arc(0, 0, R * (0.56 - i * 0.05), 0, 6.283); g.stroke()
+        g.lineWidth = w * 0.25; g.strokeStyle = 'rgba(255,255,255,' + (0.18 + e * 0.3) + ')'; g.stroke()
+      }
+      g.restore()
+    }
+    host.classList.add('has-gl')
+    requestAnimationFrame(draw)
+  }
+  var boot = function () { if (!lite && !reduce) orbs.forEach(function (o) { if (o.classList.contains('k-orb-hero') || o.offsetWidth > 120) startOrb(o) }) }
+  if (document.readyState === 'complete') setTimeout(boot, 1200); else addEventListener('load', function () { setTimeout(boot, 1200) })
 })()

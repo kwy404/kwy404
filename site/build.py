@@ -259,7 +259,7 @@ def head(ctx, lang, title, desc, rel, alternates, extra_ld, og_img):
             '<link rel="manifest" href="%ssite.webmanifest">' % P['base_path'],
             '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>',
             '<link rel="preload" href="%sassets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>' % P['base_path'],
-            '<link rel="stylesheet" href="%s">' % P['libs'][0]['css'],
+            '<link rel="preload" href="%sassets/fonts/mono-latin.woff2" as="font" type="font/woff2" crossorigin>' % P['base_path'],
             '<style>%s</style>' % ctx['css'],
             '<script src="%s" defer data-manual data-no-styles></script>' % P['libs'][1]['js'],
             '<script src="%s" defer></script>' % (P['base_path'] + ctx['app_js'])]
@@ -284,7 +284,7 @@ def header(ctx, lang, page, alternates):
                     for l2, r2 in alternates)
     hire_href = P['base_path'] + ctx['t'][lang]['hire']['path']
     return '''<a class="k-skip" href="#main">{skip}</a>
-<div class="k-edge" aria-hidden="true"></div>
+<div class="k-edge" aria-hidden="true"><div class="k-edge-bloom"><i></i><i class="f"></i></div><div class="k-edge-core"><i></i><i class="f"></i></div></div>
 <header class="k-head" data-head>
  <div class="k-wrap k-head-in">
   <a class="k-brand" href="{home}" aria-label="kwy404, {homel}">{mark}<span>kwy404</span></a>
@@ -356,8 +356,8 @@ def stat(n, label, ic=None, suffix=''):
     return ('<div class="k-stat rv"><strong class="k-num" data-count="%d">%d%s</strong><span>%s</span></div>') % (n, n, suffix, e(label))
 
 
-ORB = ('<div class="k-orb{cls}" data-orb aria-hidden="true"><div class="k-orb-in"><i class="o1"></i><i class="o2"></i><i class="o3"></i>'
-       '<i class="o4"></i><b class="k-orb-core"></b></div><span class="k-orb-ring"></span></div>')
+ORB = ('<div class="k-orb{cls}" data-orb aria-hidden="true"><span class="k-orb-halo"></span><span class="k-orb-in"><i class="r1"></i><i class="r2"></i>'
+       '<i class="r3"></i><i class="r4"></i></span><span class="k-orb-glass"></span></div>')
 
 
 def orb(cls=''):
@@ -391,20 +391,32 @@ def hero(ctx, lang):
     else:
         n = len(H['h1a'].split(' '))
         h1 = words(H['h1a']) + ' <span class="k-dim">%s</span>' % words(H['h1b'], n)
+    hl = ctx['highlights'][0] if ctx['highlights'] else None
+    term = [('$', 'gh search prs --author kwy404 --merged'), ('', '%d merged pull requests in %d organizations' % (S['prs'], S['orgs']))]
+    if hl:
+        term += [('$', 'git log %s --oneline -1' % hl['repo']), ('', re.sub(r'<[^>]+>', '', html.unescape(hl['title'])))]
+    term += [('$', 'npm i voodoojs monsooncss glyphfox'), ('', 'ready')]
+    tlines = ''.join('<span class="k-tl%s">%s%s</span>' % (' k-tc' if p else ' k-to', '<b>$</b> ' if p else '', e(x)) for p, x in term)
     return '''<section class="k-hero" aria-labelledby="hero-title" data-hero>
- {orb}
+ <div class="k-hero-light" aria-hidden="true"></div>
  <div class="k-wrap k-hero-in">
   <p class="k-pill rv"><span class="k-live" aria-hidden="true"></span><span>{eyebrow}</span></p>
-  <h1 id="hero-title" class="k-h1">{h1}</h1>
-  <p class="k-hero-lead rv" style="--d:.5s">{lead}</p>
-  <div class="k-cta rv" style="--d:.65s">
-   <a class="k-btn k-btn-primary k-btn-lg" href="#projects">{cta}{arrow}</a>
-   <a class="k-btn k-btn-ghost k-btn-lg" href="{hire}">{cta2}</a>
+  <div class="k-hero-row">
+   <h1 id="hero-title" class="k-h1">{h1}</h1>
+   {orb}
+  </div>
+  <p class="k-hero-lead rv" style="--d:.45s">{lead}</p>
+  <div class="k-cta rv" style="--d:.6s">
+   <a class="k-btn k-btn-primary k-btn-lg" href="#projects" data-charge>{cta}{arrow}</a>
+   <a class="k-btn k-btn-ghost k-btn-lg" href="{hire}" data-charge>{cta2}</a>
+  </div>
+  <div class="k-hero-base">
+   <div class="k-board k-board-4">{stats}</div>
+   <div class="k-term rv" style="--d:.75s" role="group" aria-label="terminal"><div class="k-term-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/kwy404</span></div><pre class="k-term-body" data-term translate="no">{tlines}<span class="k-caret" aria-hidden="true"></span></pre></div>
   </div>
  </div>
- <div class="k-wrap"><div class="k-board k-board-4">{stats}</div></div>
 </section>'''.format(orb=orb('k-orb-hero'), eyebrow=e(H['eyebrow']), h1=h1, lead=e(H['lead']), cta=e(H['cta']), arrow=icon('arrow-right'),
-                     hire=hire, cta2=e(H['cta2']), stats=stats)
+                     hire=hire, cta2=e(H['cta2']), stats=stats, tlines=tlines)
 
 
 def marquee(ctx, lang):
@@ -578,7 +590,7 @@ def contact_band(ctx, lang, heading_id='contact-title'):
     <p class="k-lead">{text}</p>
     <div class="k-mail" v-data="mail()">
      <a class="k-mail-addr" href="mailto:{mail}">{mail_i}<span>{mail}</span></a>
-     <button class="k-btn k-btn-primary" type="button" @click="copy()">{copy_i}<span v-text="done ? '{copied}' : '{copy}'">{copy}</span></button>
+     <button class="k-btn k-btn-primary" type="button" data-charge @click="copy()">{copy_i}<span v-text="done ? '{copied}' : '{copy}'">{copy}</span></button>
      <span class="sr-only" aria-live="polite" v-text="done ? '{copied}' : ''"></span>
     </div>
     <ul class="k-band-links">

@@ -2,7 +2,7 @@ name: screenshots
 on:
   push:
     branches: [main]
-    paths: ['docs/**', 'dark.svg', 'light.svg', 'site/**', '.github/**']
+    paths: ['docs/**', 'dark.svg', 'light.svg', 'assets/**', 'site/**', '.github/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,27 +12,39 @@ concurrency:
 jobs:
   shots:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Build (renders og images with the runner Chrome)
+      - name: Build
         run: python site/build.py
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Screenshots
+      - name: Serve
         run: |
           mkdir -p /tmp/srv && ln -s "$PWD/docs" /tmp/srv/kwy404
           (cd /tmp/srv && python -m http.server 8080 >/dev/null 2>&1 &)
-          cd .github/shots && npm i --no-save --no-audit --no-fund puppeteer-core@23 >/dev/null
-          CHROME=$(which google-chrome || which chromium) node shots.mjs "$GITHUB_WORKSPACE"
+      - name: Install browsers
+        run: cd .github/shots && npm i --no-save --no-audit --no-fund playwright@1.49 >/dev/null && npx playwright install --with-deps chromium webkit >/dev/null
+      - name: Screenshots, overflow check and README SVGs
+        run: cd .github/shots && node shots.mjs "$GITHUB_WORKSPACE"
+      - name: Lighthouse mobile (4x CPU slowdown, slow 4G)
+        if: always()
+        run: |
+          cd .github/shots && mkdir -p out
+          export CHROME_PATH=$(which google-chrome)
+          for u in "" "pt/"; do
+            npx -y lighthouse@12 "http://localhost:8080/kwy404/$u" --quiet --form-factor=mobile --throttling-method=simulate \
+              --throttling.cpuSlowdownMultiplier=4 --only-categories=performance,accessibility,best-practices,seo \
+              --chrome-flags="--headless=new --no-sandbox" --output=json --output-path=out/lh.json || true
+            node -e "const r=require('./out/lh.json');const c=r.categories,a=r.audits;console.log('$u'||'en',Object.values(c).map(x=>x.id+' '+Math.round(x.score*100)).join(', '),'| FCP',a['first-contentful-paint'].displayValue,'LCP',a['largest-contentful-paint'].displayValue,'CLS',a['cumulative-layout-shift'].displayValue,'TBT',a['total-blocking-time'].displayValue)" | tee -a out/lighthouse.txt
+          done
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: shots
-          path: |
-            .github/shots/out/*.png
-            docs/assets/og-*.png
+          path: .github/shots/out/
           retention-days: 7

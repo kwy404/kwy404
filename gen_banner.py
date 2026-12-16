@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Builds dark.svg and light.svg, the profile banner of kwy404.
 
-A black canvas (off white in the light version) with one living light on the
-right: a few blurred shapes that slowly drift, like a voice assistant orb. The
-name, one line of role text and the merged pull request totals sit on the left.
-Totals are read from MERGED.md. Text uses a system font stack, no web fonts.
+A black canvas (off white in the light version). A luminous edge light flows
+around the rounded border after sweeping in once; on the right sits a small
+orb of translucent ribbons that rotate and morph. The name kwy404 is drawn
+from monoline paths that write themselves in once, then breathe. Totals are
+read from MERGED.md. Text uses a system font stack, no web fonts.
 
 Usage: python gen_banner.py
 """
@@ -15,98 +16,104 @@ HERE = Path(__file__).resolve().parent
 m = re.search(r'^(\d+) merged pull requests in (\d+) organizations', (HERE / 'MERGED.md').read_text(encoding='utf-8'), re.M)
 PRS, ORGS = int(m.group(1)), int(m.group(2))
 
-W, H = 1280, 480
-SANS = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif"
-MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
+W, H = 1200, 420
+SANS = "-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif"
+MONO = "ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace"
+GLOW = ['#FFFFFF', '#CFE3FF', '#D8CDFF', '#FFD8C6', '#C6EFE9']
 
 THEMES = {
-    'dark': dict(bg='#000000', border='#FFFFFF', border_op=.09, text='#F5F5F7', role='#A8A8B0', muted='#83838C', line_op=.12,
-                 ice='#BCD6FF', vio='#B3A8FF', teal='#9FE2D6', core='#FFFFFF', halo='#96B4FF', halo_op=.16, blend='screen', o=1),
-    'light': dict(bg='#FAFAF9', border='#000000', border_op=.08, text='#0A0A0B', role='#4A4A52', muted='#6A6A72', line_op=.12,
-                  ice='#7FA8F5', vio='#9A8CF2', teal='#6CCBBB', core='#FFFFFF', halo='#8FA8F0', halo_op=.22, blend='multiply', o=.85),
+    'dark': dict(bg='#000000', fg='#F5F5F7', mut='#A1A1A6', dim='#86868B', hair='rgba(255,255,255,.09)', edge=1, name='#FFFFFF'),
+    'light': dict(bg='#F7F7F5', fg='#0A0A0B', mut='#4A4A52', dim='#6A6A72', hair='rgba(0,0,0,.08)', edge=1, name='#0A0A0B', glow=['#8FB0F0', '#B7A6F2', '#F2B9A0', '#8FD4C9', '#A9B4CC']),
 }
 
-TITLE = 'kwy404, Alexandre Kohler, Senior Full Stack Software Engineer'
-DESC = (f'Alexandre Kohler (kwy404), Senior Full Stack Software Engineer in Brusque, Brazil. '
-        f'{PRS} merged pull requests in {ORGS} organizations, including Google, Microsoft, Meta, Apple, '
-        'Amazon Web Services, Mozilla, NVIDIA, Netflix and Cloudflare.')
+# kwy404 as monoline strokes, baseline y=100, x height 40, cap 12
+GLYPHS = [
+    (46, ['M4 8V100', 'M44 42L6 76', 'M20 64L46 100']),
+    (62, ['M2 42L16 100L31 54L46 100L60 42']),
+    (50, ['M2 42L25 98', 'M48 42L22 110Q16 124 2 122']),
+    (54, ['M40 100V12L2 72H54']),
+    (50, ['M25 12C7 12 2 38 2 56C2 74 7 100 25 100C43 100 48 74 48 56C48 38 43 12 25 12Z']),
+    (54, ['M40 100V12L2 72H54']),
+]
 
 
-def build(theme):
+def name_paths(x0, y0, s, color, gid):
+    out, x, k = [], x0, 0
+    for w, ps in GLYPHS:
+        for d in ps:
+            out.append('<path d="%s" transform="translate(%.1f %.1f) scale(%.3f)" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1">'
+                       '<animate attributeName="stroke-dashoffset" from="1" to="0" begin="%.2fs" dur=".7s" fill="freeze" calcMode="spline" keySplines=".2 .8 .2 1"/></path>'
+                       % (d, x, y0, s, .5 + k * .16))
+            k += 1
+        x += (w + 20) * s
+    return ('<g id="%s" fill="none" stroke="%s" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">%s</g>'
+            % (gid, color, ''.join(out)))
+
+
+def orb(cx, cy, r, uid):
+    rings = []
+    cols = ['#FFFFFF', '#CFE3FF', '#D8CDFF', '#FFD8C6']
+    for i, c in enumerate(cols):
+        dur = 9 + i * 3
+        rx = r * (.62 - i * .06)
+        sw = r * (.22 - i * .02)
+        rings.append(
+            '<g><animateTransform attributeName="transform" type="rotate" values="{a} {cx} {cy};{b} {cx} {cy}" dur="{d}s" repeatCount="indefinite"/>'
+            '<ellipse cx="{cx}" cy="{cy}" rx="{rx:.1f}" ry="{ry:.1f}" fill="none" stroke="url(#rg{i}{u})" stroke-width="{sw:.1f}">'
+            '<animate attributeName="ry" values="{ry:.1f};{ry2:.1f};{ry:.1f}" dur="{d2}s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/></ellipse></g>'
+            .format(a=i * 50 * (1 if i % 2 else -1), b=i * 50 * (1 if i % 2 else -1) + (360 if i % 2 else -360), cx=cx, cy=cy, d=dur,
+                    rx=rx, ry=rx * (.25 + i * .1), ry2=rx * (.85 - i * .08), sw=sw, i=i, u=uid, d2=6 + i * 1.7))
+    grads = ''.join('<linearGradient id="rg%d%s"><stop offset="0" stop-color="%s" stop-opacity="0"/><stop offset=".5" stop-color="%s" stop-opacity=".9"/>'
+                    '<stop offset="1" stop-color="%s" stop-opacity=".1"/></linearGradient>' % (i, uid, c, c, c) for i, c in enumerate(cols))
+    return grads, '''<circle cx="{cx}" cy="{cy}" r="{h:.0f}" fill="url(#halo{u})"><animate attributeName="opacity" values=".7;1;.7" dur="6s" repeatCount="indefinite"/></circle>
+<g clip-path="url(#oc{u})"><circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#ob{u})"/><g filter="url(#ob2{u})" style="mix-blend-mode:screen">{rings}</g></g>
+<circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#og{u})"/><circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#ogl{u})"/><circle cx="{cx}" cy="{cy}" r="{r1}" fill="none" stroke="#FFFFFF" stroke-opacity=".14"/>'''.format(
+        cx=cx, cy=cy, r=r, r1=r - .5, h=r * 1.75, u=uid, rings=''.join(rings))
+
+
+def svg(theme):
     t = THEMES[theme]
-    cx, cy = 1010, 240
-    css = (
-        '.o{transform-box:fill-box;transform-origin:center}'
-        '.a{animation:a 18s ease-in-out infinite}.b{animation:b 23s ease-in-out infinite}'
-        '.c{animation:c 27s ease-in-out infinite}.d{animation:d 12s ease-in-out infinite}'
-        '.r{transform-box:fill-box;transform-origin:center;animation:r 30s linear infinite}'
-        '.h{animation:h 9s ease-in-out infinite}'
-        '@keyframes a{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(22px,-16px) scale(1.08,.94)}66%{transform:translate(-16px,14px) scale(.94,1.06)}}'
-        '@keyframes b{0%,100%{transform:translate(0,0) scale(1)}40%{transform:translate(-24px,16px) scale(.92,1.1)}75%{transform:translate(16px,-18px) scale(1.07,.95)}}'
-        '@keyframes c{0%,100%{transform:translate(0,0) scale(1)}30%{transform:translate(18px,10px) scale(1.1)}70%{transform:translate(-20px,-14px) scale(.9,1.05)}}'
-        '@keyframes d{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.12,.92);opacity:1}}'
-        '@keyframes r{to{transform:rotate(360deg)}}'
-        '@keyframes h{0%,100%{opacity:.75}50%{opacity:1}}'
-        '@media (prefers-reduced-motion:reduce){.a,.b,.c,.d,.r,.h{animation:none}}'
-    )
-
-    def rg(i, color, op):
-        return (f'<radialGradient id="{i}"><stop offset="0" stop-color="{color}" stop-opacity="{op}"/>'
-                f'<stop offset=".55" stop-color="{color}" stop-opacity="{op * .35:.2f}"/>'
-                f'<stop offset="1" stop-color="{color}" stop-opacity="0"/></radialGradient>')
-
-    defs = ''.join([
-        rg('gi', t['ice'], .95 * t['o']), rg('gv', t['vio'], .85 * t['o']), rg('gt', t['teal'], .6 * t['o']),
-        rg('gc', t['core'] if theme == 'dark' else t['ice'], .95 if theme == 'dark' else .55),
-        f'<radialGradient id="gh"><stop offset="0" stop-color="{t["halo"]}" stop-opacity="{t["halo_op"]}"/>'
-        f'<stop offset="1" stop-color="{t["halo"]}" stop-opacity="0"/></radialGradient>',
-        f'<linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{t["ice"]}" stop-opacity="0"/>'
-        f'<stop offset=".35" stop-color="{t["ice"]}" stop-opacity=".9"/><stop offset=".6" stop-color="{t["vio"]}" stop-opacity=".8"/>'
-        f'<stop offset=".85" stop-color="{t["teal"]}" stop-opacity=".6"/><stop offset="1" stop-color="{t["teal"]}" stop-opacity="0"/></linearGradient>',
-        '<filter id="bl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="26"/></filter>',
-        '<filter id="bs" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>',
-        f'<clipPath id="cp"><rect width="{W}" height="{H}" rx="18"/></clipPath>',
-        f'<linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{t["bg"]}" stop-opacity="1"/>'
-        f'<stop offset="1" stop-color="{t["bg"]}" stop-opacity="0"/></linearGradient>',
-    ])
-
-    orb = (
-        f'<ellipse class="h" cx="{cx}" cy="{cy}" rx="420" ry="330" fill="url(#gh)"/>'
-        f'<g filter="url(#bl)" style="mix-blend-mode:{t["blend"]}">'
-        f'<circle class="o a" cx="{cx - 30}" cy="{cy - 20}" r="135" fill="url(#gi)"/>'
-        f'<circle class="o b" cx="{cx + 40}" cy="{cy}" r="128" fill="url(#gv)"/>'
-        f'<circle class="o c" cx="{cx}" cy="{cy + 40}" r="118" fill="url(#gt)"/>'
-        f'<circle class="o d" cx="{cx}" cy="{cy}" r="78" fill="url(#gc)"/>'
-        '</g>'
-        f'<g filter="url(#bs)" opacity=".75"><circle class="r" cx="{cx}" cy="{cy}" r="150" fill="none" stroke="url(#gr)" stroke-width="5"/></g>'
-        f'<circle cx="{cx}" cy="{cy}" r="196" fill="none" stroke="{t["border"]}" stroke-opacity="{t["line_op"] * .6:.3f}"/>'
-    )
-
-    x = 72
-    text = (
-        f'<text x="{x}" y="112" font-family="{MONO}" font-size="14" letter-spacing="2.2" fill="{t["muted"]}">ALEXANDRE KOHLER  /  BRUSQUE, BRAZIL</text>'
-        f'<text x="{x - 6}" y="236" font-family="{SANS}" font-size="128" font-weight="600" letter-spacing="-6" fill="{t["text"]}">kwy404</text>'
-        f'<text x="{x}" y="286" font-family="{SANS}" font-size="24" letter-spacing="-.3" fill="{t["role"]}">Senior full stack engineer. Open source tools and fixes upstream.</text>'
-        f'<line x1="{x}" y1="334" x2="{x + 520}" y2="334" stroke="{t["border"]}" stroke-opacity="{t["line_op"]}"/>'
-        f'<line x1="{x + 236}" y1="334" x2="{x + 236}" y2="414" stroke="{t["border"]}" stroke-opacity="{t["line_op"]}"/>'
-        f'<text x="{x}" y="386" font-family="{MONO}" font-size="44" letter-spacing="-2" fill="{t["text"]}">{PRS}</text>'
-        f'<text x="{x}" y="412" font-family="{SANS}" font-size="15" fill="{t["muted"]}">merged pull requests</text>'
-        f'<text x="{x + 262}" y="386" font-family="{MONO}" font-size="44" letter-spacing="-2" fill="{t["text"]}">{ORGS}</text>'
-        f'<text x="{x + 262}" y="412" font-family="{SANS}" font-size="15" fill="{t["muted"]}">organizations</text>'
-    )
-
-    return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="t d">'
-        f'<title id="t">{TITLE}</title><desc id="d">{DESC}</desc><style>{css}</style><defs>{defs}</defs>'
-        f'<g clip-path="url(#cp)"><rect width="{W}" height="{H}" fill="{t["bg"]}"/>{orb}'
-        '</g>'
-        f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="17.5" fill="none" stroke="{t["border"]}" stroke-opacity="{t["border_op"]}"/>'
-        f'{text}</svg>\n'
-    )
+    u = theme[0]
+    R = 26
+    stops = ''.join('<stop offset="%.2f" stop-color="%s"/>' % (i / (len(t.get('glow', GLOW))), c) for i, c in enumerate(t.get('glow', GLOW) + [t.get('glow', GLOW)[0]]))
+    og, orb_svg = orb(985, 200, 118, u)
+    edge_rect = '<rect x="4" y="4" width="%d" height="%d" rx="%d" fill="none" stroke="url(#eg%s)"' % (W - 8, H - 8, R, u)
+    title = 'kwy404, Alexandre Kohler, Senior Full Stack Software Engineer'
+    desc = ('Alexandre Kohler (kwy404), Senior Full Stack Software Engineer in Brusque, Brazil, maker of Voodoo.js, Monsoon and glyphfox, '
+            'with %d merged pull requests in %d organizations.' % (PRS, ORGS))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="t d">
+<title id="t">{title}</title><desc id="d">{desc}</desc>
+<defs>
+<linearGradient id="eg{u}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="{W}" y2="{H}">{stops}<animateTransform attributeName="gradientTransform" type="rotate" values="0 600 210;360 600 210" dur="14s" repeatCount="indefinite"/></linearGradient>
+<radialGradient id="halo{u}"><stop offset="0" stop-color="#CFE3FF" stop-opacity=".32"/><stop offset=".5" stop-color="#D8CDFF" stop-opacity=".1"/><stop offset="1" stop-color="#CFE3FF" stop-opacity="0"/></radialGradient>
+<radialGradient id="ob{u}" cx=".5" cy=".58" r=".6"><stop offset="0" stop-color="#151722"/><stop offset="1" stop-color="#000"/></radialGradient>
+<radialGradient id="og{u}" cx=".34" cy=".26" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<radialGradient id="ogl{u}"><stop offset=".6" stop-color="#CFE3FF" stop-opacity="0"/><stop offset=".85" stop-color="#CFE3FF" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity=".42"/></radialGradient>
+{og}
+<clipPath id="oc{u}"><circle cx="985" cy="200" r="118"/></clipPath>
+<clipPath id="card{u}"><rect width="{W}" height="{H}" rx="{R + 4}"/></clipPath>
+<filter id="ob2{u}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
+<filter id="bl{u}" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="14"/></filter>
+<filter id="ng{u}" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<rect width="{W}" height="{H}" rx="{R + 4}" fill="{t['bg']}"/>
+<g clip-path="url(#card{u})" opacity="{t['edge']}">
+ {edge_rect} stroke-width="26" filter="url(#bl{u})" opacity=".55"><animate attributeName="opacity" values=".4;.7;.4" dur="7s" repeatCount="indefinite"/></rect>
+ {edge_rect} stroke-width="2.5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" from="1" to="0" dur="1.8s" fill="freeze" calcMode="spline" keySplines=".2 .8 .2 1"/></rect>
+</g>
+{orb_svg}
+<text x="72" y="74" fill="{t['mut']}" font-family="{MONO}" font-size="16" letter-spacing=".5">ALEXANDRE KOHLER</text>
+<use href="#nm{u}" filter="url(#ng{u})" opacity=".0"><animate attributeName="opacity" values="0;.55;.25;.55" keyTimes="0;.3;.65;1" dur="8s" begin="2.4s" repeatCount="indefinite"/></use>
+{name_paths(72, 96, 1.42, t['name'], 'nm' + u)}
+<text x="72" y="318" fill="{t['fg']}" font-family="{SANS}" font-size="27" font-weight="600" letter-spacing="-.5">Senior full stack engineer in Brazil.</text>
+<text x="72" y="350" fill="{t['mut']}" font-family="{SANS}" font-size="19">Maker of Voodoo.js, Monsoon and glyphfox.</text>
+<text x="72" y="388" fill="{t['dim']}" font-family="{MONO}" font-size="17"><tspan fill="{t['fg']}">{PRS}</tspan> merged pull requests   <tspan fill="{t['fg']}">{ORGS}</tspan> organizations</text>
+</svg>
+'''
 
 
 if __name__ == '__main__':
-    for theme in THEMES:
-        svg = build(theme)
-        (HERE / f'{theme}.svg').write_text(svg, encoding='utf-8', newline='\n')
-        print(f'{theme}.svg {len(svg.encode("utf-8"))} bytes, {PRS} merged pull requests in {ORGS} organizations')
+    for th in THEMES:
+        s = svg(th)
+        (HERE / (th + '.svg')).write_text(s, encoding='utf-8')
+        print(th + '.svg', len(s.encode()), 'bytes', PRS, ORGS)
