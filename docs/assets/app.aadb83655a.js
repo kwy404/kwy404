@@ -164,7 +164,14 @@
   }
 
   // links to an organization open its card (bars, old addresses, shared links)
+  // organization pull request lists stay in a template until opened, which keeps the page light
+  function hydrate(org) {
+    var b = org && org.querySelector('.k-org-body'), t = b && b.querySelector('template')
+    if (t) { b.appendChild(t.content.cloneNode(true)); t.remove() }
+  }
+  document.addEventListener('click', function (ev) { var h = ev.target.closest && ev.target.closest('.k-org-head'); if (h) hydrate(h.parentNode) }, true)
   function openOrg(hash) {
+    if (/^#org-/.test(hash || '')) hydrate(document.getElementById(hash.slice(1)))
     if (!hash || hash.indexOf('#org-') !== 0) return
     var el = document.getElementById(hash.slice(1))
     var btn = el && el.querySelector('.k-org-head')

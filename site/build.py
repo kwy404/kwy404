@@ -204,8 +204,13 @@ def icon(name, cls='i'):
     if body is None:
         WARN.append('icon missing ' + name)
         body = '<circle cx="12" cy="12" r="9"/>'
-    return ('<svg class="%s" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" '
-            'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">%s</svg>') % (cls, body)
+    return '<svg class="%s" width="24" height="24" aria-hidden="true" focusable="false"><use href="#g-%s"/></svg>' % (cls, name if name in ICONS else 'missing')
+
+
+def sprite():
+    syms = ''.join('<symbol id="g-%s" viewBox="0 0 24 24">%s</symbol>' % (k, v) for k, v in sorted(ICONS.items()))
+    return ('<svg class="k-sprite" width="0" height="0" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" '
+            'stroke-linecap="round" stroke-linejoin="round"><symbol id="g-missing" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></symbol>%s</svg>' % syms)
 
 
 def art(name):
@@ -259,7 +264,6 @@ def head(ctx, lang, title, desc, rel, alternates, extra_ld, og_img):
             '<link rel="manifest" href="%ssite.webmanifest">' % P['base_path'],
             '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>',
             '<link rel="preload" href="%sassets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>' % P['base_path'],
-            '<link rel="preload" href="%sassets/fonts/mono-latin.woff2" as="font" type="font/woff2" crossorigin>' % P['base_path'],
             '<style>%s</style>' % ctx['css'],
             '<script src="%s" defer data-manual data-no-styles></script>' % P['libs'][1]['js'],
             '<script src="%s" defer></script>' % (P['base_path'] + ctx['app_js'])]
@@ -340,7 +344,7 @@ def footer(ctx, lang):
 def page(ctx, lang, title, desc, rel, alternates, body, ld, page_kind):
     og = 'assets/og-%s.png' % lang
     return '\n'.join([head(ctx, lang, title, desc, rel, alternates, ld, og),
-                      '<body id="top" class="k-body k-page-%s">' % page_kind,
+                      '<body id="top" class="k-body k-page-%s">' % page_kind, sprite(),
                       header(ctx, lang, page_kind, alternates),
                       '<main id="main">', body, '</main>', footer(ctx, lang),
                       '<script type="application/json" id="k-i18n">%s</script>' % json.dumps(ctx['js_i18n'][lang], ensure_ascii=False),
@@ -400,19 +404,19 @@ def hero(ctx, lang):
     return '''<section class="k-hero" aria-labelledby="hero-title" data-hero>
  <div class="k-hero-light" aria-hidden="true"></div>
  <div class="k-wrap k-hero-in">
-  <p class="k-pill rv"><span class="k-live" aria-hidden="true"></span><span>{eyebrow}</span></p>
+  <p class="k-pill k-rise"><span class="k-live" aria-hidden="true"></span><span>{eyebrow}</span></p>
   <div class="k-hero-row">
    <h1 id="hero-title" class="k-h1">{h1}</h1>
    {orb}
   </div>
-  <p class="k-hero-lead rv" style="--d:.45s">{lead}</p>
-  <div class="k-cta rv" style="--d:.6s">
+  <p class="k-hero-lead k-rise" style="--d:.35s">{lead}</p>
+  <div class="k-cta k-rise" style="--d:.5s">
    <a class="k-btn k-btn-primary k-btn-lg" href="#projects" data-charge>{cta}{arrow}</a>
    <a class="k-btn k-btn-ghost k-btn-lg" href="{hire}" data-charge>{cta2}</a>
   </div>
   <div class="k-hero-base">
    <div class="k-board k-board-4">{stats}</div>
-   <div class="k-term rv" style="--d:.75s" role="group" aria-label="terminal"><div class="k-term-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/kwy404</span></div><pre class="k-term-body" data-term translate="no">{tlines}<span class="k-caret" aria-hidden="true"></span></pre></div>
+   <div class="k-term k-rise" style="--d:.65s" role="group" aria-label="terminal"><div class="k-term-bar" aria-hidden="true"><i></i><i></i><i></i><span>~/kwy404</span></div><pre class="k-term-body" data-term translate="no">{tlines}<span class="k-caret" aria-hidden="true"></span></pre></div>
   </div>
  </div>
 </section>'''.format(orb=orb('k-orb-hero'), eyebrow=e(H['eyebrow']), h1=h1, lead=e(H['lead']), cta=e(H['cta']), arrow=icon('arrow-right'),
@@ -531,7 +535,7 @@ def oss_section(ctx, lang):
         prs_label = T['prs_one'] if o['count'] == 1 else fmt(T['prs'], n=o['count'])
         repos = ''.join('<li class="k-repo"><p class="k-repo-name"><a href="{u}">{n}</a>{d}</p><ul class="k-prs">{prs}</ul></li>'.format(
             u=e(r['url']), n=e(r['name']), d=('<span>%s</span>' % e(r['desc'])) if r['desc'] else '',
-            prs=''.join('<li><a href="{u}">{ic}<span>{t}{nt}</span><span class="k-pr-n">#{num}</span></a></li>'.format(
+            prs=''.join('<li><a href="{u}"><span>{t}{nt}</span><span class="k-pr-n">#{num}</span></a></li>'.format(
                 u=e(p['url']), ic=icon('git-pull-request', 'i i-xs'), t=p['title'], num=p['num'], nt=('<small class="k-pr-note">%s</small>' % p['note']) if p['note'] else '') for p in r['prs'])) for r in o['repos'])
         search = ' '.join([o['name'], o['login']] + [r['name'] for r in o['repos']]).lower()
         cards.append('''<article class="k-org" id="org-{slug}" style="--c:{c}" :class="{{'is-open': isOpen('{slug}'), 'is-hidden': !match('{slug}')}}" data-q="{q}">
@@ -540,7 +544,7 @@ def oss_section(ctx, lang):
   <span class="k-org-txt"><span class="k-org-name">{name}</span><span class="k-org-meta">{label}</span></span>
   <span class="k-org-count" aria-hidden="true">{n}</span>{chev}
  </button>
- <div class="k-org-body" id="org-{slug}-prs" v-pre>{note}<ul class="k-repos">{repos}</ul></div>
+ <div class="k-org-body" id="org-{slug}-prs" v-pre><template>{note}<ul class="k-repos">{repos}</ul></template></div>
 </article>'''.format(slug=o['slug'], c=org_line(ctx, o), q=e(search), logo=o.get('logo', ''), name=e(o['name']), label=e(prs_label), n=o['count'],
                      chev=icon('chevron-down', 'i i-chev'), note=('<p class="k-org-note">%s</p>' % e(o['note'])) if o['note'] else '', repos=repos))
     P = ctx['profile']
