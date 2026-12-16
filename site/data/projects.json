@@ -255,7 +255,7 @@
       "logo": "assets/logos/hivedesk.svg",
       "repo": "kwy404/hivedesk",
       "site": "https://kwy404.github.io/hivedesk/",
-      "app": "https://github.com/kwy404/hivedesk/releases/tag/v1.5.1",
+      "app": "https://github.com/kwy404/hivedesk/releases/tag/v1.5.2",
       "npm": "hivedesk",
       "tags": [
         "Desktop",
@@ -268,19 +268,19 @@
       "i18n": {
         "en": {
           "tagline": "Your private helper on PC and phone",
-          "description": "Version 1.5.1. A private helper that runs on your PC and phone, free and offline first: chat, documents, studios for image, video, music, SVG and GIF, routines and a tray helper, markets, look at my screen, remote desktop and the phone as a trackpad, a dev mode with hivedesk code, and Chirp, a living simulated social world with its own bank (Favo), Pix, ride and food apps."
+          "description": "Version 1.5.2. A private helper that runs on your PC and phone, free and offline first: chat, documents, studios for image, video, music, SVG and GIF, routines and a tray helper, markets, look at my screen, remote desktop and the phone as a trackpad, a dev mode with hivedesk code, and Chirp, a living simulated social world with its own bank (Favo), Pix, ride and food apps."
         },
         "pt": {
           "tagline": "Seu ajudante privado no PC e no celular",
-          "description": "Versão 1.5.1. Um ajudante privado que roda no seu PC e no celular, grátis e offline primeiro: chat, documentos, estúdios de imagem, vídeo, música, SVG e GIF, rotinas e ajudante na bandeja, mercados, olhe minha tela, área de trabalho remota e o celular como trackpad, um modo dev com hivedesk code, e o Chirp, um mundo social simulado e vivo com banco próprio (Favo), Pix e apps de corrida e de comida."
+          "description": "Versão 1.5.2. Um ajudante privado que roda no seu PC e no celular, grátis e offline primeiro: chat, documentos, estúdios de imagem, vídeo, música, SVG e GIF, rotinas e ajudante na bandeja, mercados, olhe minha tela, área de trabalho remota e o celular como trackpad, um modo dev com hivedesk code, e o Chirp, um mundo social simulado e vivo com banco próprio (Favo), Pix e apps de corrida e de comida."
         },
         "es": {
           "tagline": "Tu ayudante privado en PC y móvil",
-          "description": "Versión 1.5.1. Un ayudante privado que funciona en tu PC y tu móvil, gratis y offline primero: chat, documentos, estudios de imagen, video, música, SVG y GIF, rutinas y ayudante en la bandeja, mercados, mira mi pantalla, escritorio remoto y el móvil como trackpad, un modo dev con hivedesk code, y Chirp, un mundo social simulado y vivo con su propio banco (Favo), Pix y apps de viajes y de comida."
+          "description": "Versión 1.5.2. Un ayudante privado que funciona en tu PC y tu móvil, gratis y offline primero: chat, documentos, estudios de imagen, video, música, SVG y GIF, rutinas y ayudante en la bandeja, mercados, mira mi pantalla, escritorio remoto y el móvil como trackpad, un modo dev con hivedesk code, y Chirp, un mundo social simulado y vivo con su propio banco (Favo), Pix y apps de viajes y de comida."
         },
         "ja": {
           "tagline": "PC とスマホで動くプライベートなヘルパー",
-          "description": "バージョン 1.5.1。PC とスマホで動くプライベートなヘルパーで、無料かつオフラインファースト。チャット、ドキュメント、画像・動画・音楽・SVG・GIF のスタジオ、ルーティンとトレイのヘルパー、マーケット、画面を見る機能、リモートデスクトップとスマホのトラックパッド化、hivedesk code による開発モード、そして独自の銀行 (Favo)、Pix、配車アプリ、フードアプリを備えた、生きているシミュレーションのソーシャルワールド Chirp。"
+          "description": "バージョン 1.5.2。PC とスマホで動くプライベートなヘルパーで、無料かつオフラインファースト。チャット、ドキュメント、画像・動画・音楽・SVG・GIF のスタジオ、ルーティンとトレイのヘルパー、マーケット、画面を見る機能、リモートデスクトップとスマホのトラックパッド化、hivedesk code による開発モード、そして独自の銀行 (Favo)、Pix、配車アプリ、フードアプリを備えた、生きているシミュレーションのソーシャルワールド Chirp。"
         }
       }
     },
