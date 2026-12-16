@@ -37,11 +37,14 @@ for (const [name, type] of [['chromium', chromium], ['webkit', webkit]]) {
   }
   // README SVGs
   const svgs = fs.readdirSync(root + '/assets/readme').filter(f => f.endsWith('.svg')).map(f => 'assets/readme/' + f).concat(['dark.svg', 'light.svg'])
-  const p = await b.newPage({ viewport: { width: 900, height: 400 } })
+  const p = await b.newPage({ viewport: { width: 940, height: 480 } })
   for (const f of svgs) {
-    await p.goto('file://' + root + '/' + f)
-    await p.waitForTimeout(2500)
-    await p.screenshot({ path: `out/${name}-svg-${f.replace(/\W+/g, '_')}.png`, fullPage: true })
+    try {
+      const bg = f.includes('light') ? '#f7f7f5' : '#0d1117'
+      await p.setContent(`<body style="margin:20px;background:${bg}"><img src="http://localhost:8080/repo/${f}" style="max-width:900px"></body>`)
+      await p.waitForTimeout(3000)
+      await p.screenshot({ path: `out/${name}-svg-${f.replace(/\W+/g, '_')}.png`, timeout: 15000 })
+    } catch (err) { bad.push('svg ' + f + ' ' + err.message.split('\n')[0]) }
   }
   await b.close()
 }

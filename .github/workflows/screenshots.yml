@@ -25,7 +25,7 @@ jobs:
           node-version: '20'
       - name: Serve
         run: |
-          mkdir -p /tmp/srv && ln -s "$PWD/docs" /tmp/srv/kwy404
+          mkdir -p /tmp/srv && ln -s "$PWD/docs" /tmp/srv/kwy404 && ln -s "$PWD" /tmp/srv/repo
           (npx -y serve@14 -l 8080 --no-clipboard /tmp/srv >/dev/null 2>&1 &) ; sleep 8
       - name: Install browsers
         run: cd .github/shots && npm i --no-save --no-audit --no-fund playwright@1.52 >/dev/null && npx playwright install --with-deps chromium webkit >/dev/null
