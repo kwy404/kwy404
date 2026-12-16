@@ -155,7 +155,13 @@ def fetch(url, name):
 def asset_logo(url, key):
     ext = '.svg' if url.split('?')[0].endswith('.svg') else '.png'
     name = 'logo-%s%s' % (key, ext)
-    src = fetch(url, name)
+    if not url.startswith('http'):
+        src = os.path.join(ROOT, url)
+        if not os.path.isfile(src) or os.path.getsize(src) == 0:
+            print('Data check failed:\n  broken local logo path %s' % url)
+            sys.exit(1)
+    else:
+        src = fetch(url, name)
     if not src:
         return None
     dst = os.path.join(DOCS, 'assets', 'logos', name)
@@ -938,7 +944,8 @@ def main():
     ICONS = load_icons(profile)
 
     order = {s: i for i, s in enumerate(profile['featured_order'])}
-    projects = sorted(pdata['projects'], key=lambda p: (0 if p.get('featured') else 1, order.get(p['slug'], 99)))
+    last = profile.get('last_order', [])
+    projects = sorted(pdata['projects'], key=lambda p: (2 if p['slug'] in last else 0 if p.get('featured') else 1, order.get(p['slug'], 99)))
     for p in projects:
         p['logo_local'] = asset_logo(p['logo'], 'p-' + p['slug']) if p.get('logo') else None
         if p['logo_local']:

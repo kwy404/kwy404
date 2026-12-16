@@ -1,0 +1,28 @@
+<svg viewBox="40 -8 280 300" width="64" height="64" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="logo-t"><title id="logo-t">deadlynx logo: a lynx in a yellow racing helmet</title><defs><clipPath id="logo-visor"><path d="M96 186 Q96 166 121 166 L239 166 Q264 166 264 186 L264 226 Q264 246 239 246 L121 246 Q96 246 96 226 Z"/></clipPath></defs>
+<ellipse class="m-shadow" cx="180" cy="372" rx="150" ry="9" fill="#0b0b0c" opacity=".25"/>
+<g class="speed" stroke="#8a8a90" stroke-width="7" stroke-linecap="round"><path d="M6 150 H40 M0 182 H30 M12 214 H44"/></g>
+<path d="M36 382 Q46 302 126 292 L234 292 Q314 302 324 382 Z" fill="#26262b" stroke="#0b0b0c" stroke-width="6"/>
+<path d="M150 292 L134 380 M210 292 L226 380" stroke="#ffd400" stroke-width="12"/>
+<path d="M140 284 H220 L214 300 H146 Z" fill="#ffd400" stroke="#0b0b0c" stroke-width="6" stroke-linejoin="round"/>
+<path d="M92 118 L66 14 L150 74 Z" fill="#ffd400" stroke="#0b0b0c" stroke-width="7" stroke-linejoin="round"/><path d="M268 118 L294 14 L210 74 Z" fill="#ffd400" stroke="#0b0b0c" stroke-width="7" stroke-linejoin="round"/>
+<path d="M95 98 L80 42 L128 76 Z M265 98 L280 42 L232 76 Z" fill="#f39a1e"/>
+<path d="M66 14 L58 -6 M66 14 L74 -4 M294 14 L302 -6 M294 14 L286 -4" stroke="#0b0b0c" stroke-width="7" stroke-linecap="round"/>
+<path d="M58 196 C58 104 112 50 180 50 C248 50 302 104 302 196 L298 252 Q294 284 262 288 L98 288 Q66 284 62 252 Z" fill="#ffd400" stroke="#0b0b0c" stroke-width="8" stroke-linejoin="round"/>
+<path d="M62 150 C118 118 242 118 298 150 L301 174 C242 146 118 146 59 174 Z" fill="#0b0b0c"/>
+<path d="M80 122 Q100 76 160 62" stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none" opacity=".8"/>
+<path d="M96 186 Q96 166 121 166 L239 166 Q264 166 264 186 L264 226 Q264 246 239 246 L121 246 Q96 246 96 226 Z" fill="#1d1d20" stroke="#0b0b0c" stroke-width="7"/>
+<g clip-path="url(#logo-visor)">
+<rect x="90" y="160" width="180" height="92" fill="#f39a1e"/>
+<path d="M90 236 Q180 206 270 236 L270 252 L90 252 Z" fill="#fff1d6"/>
+<path d="M126 178 L138 190 M234 178 L222 190 M180 168 L180 184" stroke="#9c4a0c" stroke-width="5" stroke-linecap="round"/>
+<path d="M118 203 Q141 186 166 199 Q143 216 118 203 Z" fill="#c8f53a" stroke="#0b0b0c" stroke-width="4.5" stroke-linejoin="round"/><path d="M242 203 Q219 186 194 199 Q217 216 242 203 Z" fill="#c8f53a" stroke="#0b0b0c" stroke-width="4.5" stroke-linejoin="round"/>
+<g class="blink"><ellipse cx="143" cy="200" rx="4" ry="9" fill="#0b0b0c"/><ellipse cx="217" cy="200" rx="4" ry="9" fill="#0b0b0c"/><circle cx="147" cy="195" r="2.6" fill="#fff"/><circle cx="221" cy="195" r="2.6" fill="#fff"/></g>
+<path d="M114 186 L164 194 M246 186 L196 194" stroke="#0b0b0c" stroke-width="7" stroke-linecap="round"/>
+<path d="M170 222 H190 L180 234 Z" fill="#0b0b0c"/>
+</g>
+<path d="M92 170 Q90 136 122 132 L238 132 Q270 136 268 170 L258 160 L102 160 Z" fill="#2b2b30" stroke="#0b0b0c" stroke-width="6" stroke-linejoin="round"/>
+<path d="M118 142 L176 140" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+<circle cx="80" cy="222" r="24" fill="#fff" stroke="#0b0b0c" stroke-width="6"/>
+<text x="80" y="231" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-style="italic" font-size="25" fill="#0b0b0c">23</text>
+<path d="M156 268 H204 M162 278 H198" stroke="#0b0b0c" stroke-width="5" stroke-linecap="round"/>
+<path d="M286 210 L300 206 M287 228 L301 228" stroke="#0b0b0c" stroke-width="5" stroke-linecap="round"/></svg>
