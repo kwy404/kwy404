@@ -1,4 +1,4 @@
-<a href="https://kwy404.github.io/kwy404/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kwy404/kwy404/main/dark.svg"><img alt="kwy404, Alexandre Kohler, Senior Full Stack Software Engineer in Brusque, Brazil, maker of Voodoo.js, Monsoon and glyphfox, with 244 merged pull requests in 62 organizations" src="https://raw.githubusercontent.com/kwy404/kwy404/main/light.svg" width="100%"></picture></a>
+<a href="https://kwy404.github.io/kwy404/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kwy404/kwy404/main/dark.svg"><img alt="kwy404, Alexandre Kohler, Senior Full Stack Software Engineer in Brusque, Brazil, maker of Voodoo.js, Monsoon and glyphfox, with 247 merged pull requests in 62 organizations" src="https://raw.githubusercontent.com/kwy404/kwy404/main/light.svg" width="100%"></picture></a>
 
 <p align="center">
 <a href="https://kwy404.github.io/kwy404/"><b>Portfolio</b></a> &nbsp;·&nbsp;
@@ -15,7 +15,7 @@
 
 Senior full stack engineer in Brusque, Brazil, more than 10 years in TypeScript, Node.js, Python, Go and Rust. I make Voodoo.js, Monsoon and glyphfox, and I send fixes upstream to Google, Microsoft, Meta, Apple, Amazon, Mozilla, NVIDIA, Netflix and Cloudflare. Every pull request starts from a failing test and explains the root cause. Founder of Zupte, an event ticketing platform in Brazil. [zupte.com](https://zupte.com)
 
-<a href="https://github.com/kwy404/kwy404/blob/main/MERGED.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kwy404/kwy404/main/assets/readme/stats-dark.svg"><img src="https://raw.githubusercontent.com/kwy404/kwy404/main/assets/readme/stats-light.svg" alt="244 merged pull requests in 62 organizations, merges per month and the top organizations" width="100%"></picture></a>
+<a href="https://github.com/kwy404/kwy404/blob/main/MERGED.md"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kwy404/kwy404/main/assets/readme/stats-dark.svg"><img src="https://raw.githubusercontent.com/kwy404/kwy404/main/assets/readme/stats-light.svg" alt="247 merged pull requests in 62 organizations, merges per month and the top organizations" width="100%"></picture></a>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kwy404/kwy404/main/assets/readme/terminal-dark.svg"><img src="https://raw.githubusercontent.com/kwy404/kwy404/main/assets/readme/terminal-light.svg" alt="A terminal showing the merged pull request totals, a merged pull request and the main projects" width="100%"></picture>
 
@@ -68,12 +68,12 @@ Libraries, tools and apps I created and maintain, all MIT licensed (valkyr is MI
 ## Open source contributions
 
 
-**244 merged pull requests in 62 organizations.** Every pull request, grouped by organization, is listed in [MERGED.md](https://github.com/kwy404/kwy404/blob/main/MERGED.md).
+**247 merged pull requests in 62 organizations.** Every pull request, grouped by organization, is listed in [MERGED.md](https://github.com/kwy404/kwy404/blob/main/MERGED.md).
 
 <div align="center">
 
 <a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Akwy404+org%3Agoogle&type=pullrequests"><img src="https://github.com/google.png?size=80" width="40" height="40" alt="Google: 40 merged pull requests" title="Google: 40 merged pull requests"></a>&nbsp;
-<a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Akwy404+org%3Amicrosoft&type=pullrequests"><img src="https://github.com/microsoft.png?size=80" width="40" height="40" alt="Microsoft: 16 merged pull requests" title="Microsoft: 16 merged pull requests"></a>&nbsp;
+<a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Akwy404+org%3Amicrosoft&type=pullrequests"><img src="https://github.com/microsoft.png?size=80" width="40" height="40" alt="Microsoft: 18 merged pull requests" title="Microsoft: 18 merged pull requests"></a>&nbsp;
 <a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Akwy404+org%3Ameta&type=pullrequests"><img src="https://github.com/meta.png?size=80" width="40" height="40" alt="Meta: 6 merged pull requests" title="Meta: 6 merged pull requests"></a>&nbsp;
 <a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Akwy404+org%3Aapple&type=pullrequests"><img src="https://github.com/apple.png?size=80" width="40" height="40" alt="Apple: 11 merged pull requests" title="Apple: 11 merged pull requests"></a>&nbsp;
 <a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Akwy404+org%3Aaws+org%3Aaws-powertools&type=pullrequests"><img src="https://github.com/aws.png?size=80" width="40" height="40" alt="Amazon: 5 merged pull requests" title="Amazon: 5 merged pull requests"></a>&nbsp;
@@ -132,7 +132,7 @@ Libraries, tools and apps I created and maintain, all MIT licensed (valkyr is MI
 
 </div>
 
-**Merged pull requests by organization:** Google (40), ByteDance (26), Microsoft (16), Mozilla (11), Apple (11), React (8), Uber (8), Portugol Webstudio (6), Meta (6), GitHub (6), Capital One (6), Amazon Web Services (5), Adobe (5), Cloudflare (5), Netflix (4), Vue (4), three.js (3), NVIDIA (3), Red Hat (3), Tailwind Labs (3), Patroni (3), Salesforce (2), LinkedIn (2), Valve (2), MUI (2), Samsung (2), JetBrains (2), Tencent (2), OpenSSF (2), Automattic (2), Puppeteer (2), FINOS (2), Siemens (2), Slack (2), IBM (2), DiDi (2), Redux (2), lichess-bot (2), JD.com Taro (2), Bluesky (2), h3 (2), Strapi (2), Esri, Auth0, Preact, Discord, Epic Games, Excalidraw, Bootstrap, Shopify, Remix, tRPC, Intel, Disney, Python Poetry, python-chess, delta, Chart.js, Brazilian Utils, Sony, GitHub Linguist and Hugging Face (1 each).
+**Merged pull requests by organization:** Google (40), ByteDance (26), Microsoft (18), Mozilla (11), Apple (11), React (8), Uber (8), Portugol Webstudio (6), Meta (6), GitHub (6), Capital One (6), Amazon Web Services (6), Adobe (5), Cloudflare (5), Netflix (4), Vue (4), three.js (3), NVIDIA (3), Red Hat (3), Tailwind Labs (3), Patroni (3), Salesforce (2), LinkedIn (2), Valve (2), MUI (2), Samsung (2), JetBrains (2), Tencent (2), OpenSSF (2), Automattic (2), Puppeteer (2), FINOS (2), Siemens (2), Slack (2), IBM (2), DiDi (2), Redux (2), lichess-bot (2), JD.com Taro (2), Bluesky (2), h3 (2), Strapi (2), Esri, Auth0, Preact, Discord, Epic Games, Excalidraw, Bootstrap, Shopify, Remix, tRPC, Intel, Disney, Python Poetry, python-chess, delta, Chart.js, Brazilian Utils, Sony, GitHub Linguist and Hugging Face (1 each).
 
 ### Highlights
 

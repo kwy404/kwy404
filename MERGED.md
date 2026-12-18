@@ -1,6 +1,6 @@
 # All merged pull requests
 
-244 merged pull requests in 62 organizations and community projects, grouped by organization.
+247 merged pull requests in 62 organizations and community projects, grouped by organization.
 
 Back to the [profile](https://github.com/kwy404).
 
@@ -57,7 +57,7 @@ Back to the [profile](https://github.com/kwy404).
 | [puppeteer/puppeteer](https://github.com/puppeteer/puppeteer)<br><sub>JavaScript API for Chrome and Firefox</sub> | [fix: remove injected scripts when clearing custom query handlers](https://github.com/puppeteer/puppeteer/pull/15507) |
 | | [fix: let off() remove listeners added with once()](https://github.com/puppeteer/puppeteer/pull/15806) |
 
-### <a href="https://github.com/microsoft"><img src="https://github.com/microsoft.png?size=80" width="20" height="20" align="top" alt=""></a> Microsoft <sub>16</sub>
+### <a href="https://github.com/microsoft"><img src="https://github.com/microsoft.png?size=80" width="20" height="20" align="top" alt=""></a> Microsoft <sub>18</sub>
 
 | Repository | Pull request |
 | --- | --- |
@@ -65,6 +65,8 @@ Back to the [profile](https://github.com/kwy404).
 | | [fix(openapi3): escape the service title when converting from OpenAPI](https://github.com/microsoft/typespec/pull/12092) |
 | [microsoft/vscode-languageserver-node](https://github.com/microsoft/vscode-languageserver-node)<br><sub>Language Server Protocol client and server for VS Code</sub> | [Fix ColorPresentation.is rejecting presentations with a textEdit](https://github.com/microsoft/vscode-languageserver-node/pull/1865) |
 | | [Fix FoldingRange.is checking startLine twice instead of endLine](https://github.com/microsoft/vscode-languageserver-node/pull/1866) |
+| | [Add outgoing and incoming message hooks to MessageStrategy](https://github.com/microsoft/vscode-languageserver-node/pull/1925) |
+| | [Allow initializationOptions and fillInitializeParams to be async](https://github.com/microsoft/vscode-languageserver-node/pull/1958) |
 | [microsoft/vscode-json-languageservice](https://github.com/microsoft/vscode-json-languageservice)<br><sub>JSON language service used by VS Code and Monaco</sub> | [Fix keybinding symbol name for non-string keys](https://github.com/microsoft/vscode-json-languageservice/pull/376) |
 | [microsoft/debugpy](https://github.com/microsoft/debugpy)<br><sub>Debug Adapter Protocol implementation for Python</sub> | [Skip the value of an overridden DEBUGPY_EXTRA_ARGV switch](https://github.com/microsoft/debugpy/pull/2077) |
 | [microsoft/vscode-python-environments](https://github.com/microsoft/vscode-python-environments)<br><sub>Python environments and packages in VS Code</sub> | [fix: expand ~ in python.venvFolders entries](https://github.com/microsoft/vscode-python-environments/pull/1828) |
@@ -96,7 +98,7 @@ Back to the [profile](https://github.com/kwy404).
 | [JetBrains/Exposed](https://github.com/JetBrains/Exposed)<br><sub>Kotlin SQL framework</sub> | [fix: EXPOSED-909 Escape single quotes in locate() substring](https://github.com/JetBrains/Exposed/pull/2946) |
 | | [fix: LocalDateTimeColumnType misreads datetime values before Unix epoch](https://github.com/JetBrains/Exposed/pull/2969) |
 
-### <a href="https://github.com/aws"><img src="https://github.com/aws.png?size=80" width="20" height="20" align="top" alt=""></a> Amazon Web Services <sub>5</sub>
+### <a href="https://github.com/aws"><img src="https://github.com/aws.png?size=80" width="20" height="20" align="top" alt=""></a> Amazon Web Services <sub>6</sub>
 
 | Repository | Pull request |
 | --- | --- |
@@ -104,6 +106,7 @@ Back to the [profile](https://github.com/kwy404).
 | | [fix: keep full precision when formatting float SQL parameters](https://github.com/aws/aws-sdk-pandas/pull/3493) |
 | | [fix: hash non-ASCII strings as signed bytes when bucketing](https://github.com/aws/aws-sdk-pandas/pull/3505) |
 | | [fix: map large_binary columns to the Athena binary type](https://github.com/aws/aws-sdk-pandas/pull/3526) |
+| | [fix: keep integer and datetime values intact in to_sql parameters](https://github.com/aws/aws-sdk-pandas/pull/3547) |
 | [aws-powertools/powertools-lambda-python](https://github.com/aws-powertools/powertools-lambda-python)<br><sub>Powertools for AWS Lambda (Python)</sub> | [fix(event_handler): emit Max-Age=0 for cookies with max_age=0](https://github.com/aws-powertools/powertools-lambda-python/pull/8488) |
 
 ### <a href="https://github.com/siemens"><img src="https://github.com/siemens.png?size=80" width="20" height="20" align="top" alt=""></a> Siemens <sub>2</sub>
