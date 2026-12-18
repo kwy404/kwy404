@@ -136,10 +136,16 @@ Libraries, tools and apps I created and maintain, all MIT licensed (valkyr is MI
 
 ### Highlights
 
-Selected merged pull requests in widely used projects.
+Features first, then selected fixes in widely used projects.
 
 | Repository | Stars | Merged pull request |
 | --- | --- | --- |
+| [microsoft/vscode-languageserver-node](https://github.com/microsoft/vscode-languageserver-node) | 2k | [Allow initializationOptions and fillInitializeParams to be async](https://github.com/microsoft/vscode-languageserver-node/pull/1958) |
+| [microsoft/vscode-languageserver-node](https://github.com/microsoft/vscode-languageserver-node) | 2k | [Add outgoing and incoming message hooks to MessageStrategy](https://github.com/microsoft/vscode-languageserver-node/pull/1925) |
+| [microsoft/vscode-js-debug](https://github.com/microsoft/vscode-js-debug) | 2k | [feat: support `autoAttachSmartPattern` in Node.js launch configurations](https://github.com/microsoft/vscode-js-debug/pull/2443) |
+| [vuejs/eslint-plugin-vue](https://github.com/vuejs/eslint-plugin-vue) | 5k | [feat(require-name-property): add `checkScriptSetup` option](https://github.com/vuejs/eslint-plugin-vue/pull/3149) |
+| [google/budoux](https://github.com/google/budoux) | 2k | [feat(py): don't insert separators where the source already has one](https://github.com/google/budoux/pull/1457) |
+| [google/mobly](https://github.com/google/mobly) | 1k | [Support regex selectors in TestRunner.get_full_test_names](https://github.com/google/mobly/pull/1076) |
 | [twbs/bootstrap](https://github.com/twbs/bootstrap) | 175k | [Fix Chips Shift+Click range selection losing its anchor](https://github.com/twbs/bootstrap/pull/42956) |
 | [excalidraw/excalidraw](https://github.com/excalidraw/excalidraw) | 133k | [fix(editor): embed YouTube live links](https://github.com/excalidraw/excalidraw/pull/12178) |
 | [mrdoob/three.js](https://github.com/mrdoob/three.js) | 116k | [Line3: Fix closest point for degenerate segments in `distanceSqToLine3()`](https://github.com/mrdoob/three.js/pull/34673) |
@@ -158,7 +164,6 @@ Selected merged pull requests in widely used projects.
 | [uber/h3](https://github.com/uber/h3) | 7k | [Fix stringToInt CLI truncating 16 digit indexes](https://github.com/uber/h3/pull/1243) |
 | [discord/discord-api-docs](https://github.com/discord/discord-api-docs) | 7k | [Document team member user as a full user object](https://github.com/discord/discord-api-docs/pull/8626) |
 | [NVIDIA/stdexec](https://github.com/NVIDIA/stdexec) | 2k | [add missing deduction guide for `inplace_stop_callback`](https://github.com/NVIDIA/stdexec/pull/2289) |
-| [microsoft/vscode-languageserver-node](https://github.com/microsoft/vscode-languageserver-node) | 2k | [Fix ColorPresentation.is rejecting presentations with a textEdit](https://github.com/microsoft/vscode-languageserver-node/pull/1865) |
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/kwy404/kwy404/main/assets/readme/divider-dark.svg"><img src="https://raw.githubusercontent.com/kwy404/kwy404/main/assets/readme/divider-light.svg" alt="" width="100%"></picture>
 
