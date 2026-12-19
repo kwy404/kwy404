@@ -15,8 +15,9 @@ Black canvas, one living light. The page reads black and white; the only color i
 
 ## Performance and weak devices
 - No external stylesheet; CSS is inlined. JS: Voodoo.js core plus one small app file, both deferred. The canvas orb starts after first paint.
-- Light mode (`html.lite`) for deviceMemory <= 4, hardwareConcurrency <= 4, Save Data, 2g or 3g, reduced motion, or under 40 frames in the first second: no canvas, no grain, no backdrop blur, CSS animations stepped to 24 fps or less, no blur over 20 px.
-- Everything pauses off screen and in background tabs. Reduced motion shows one still frame.
+- Motion is always on, also when the system setting asks for reduced motion. Only weak devices get less.
+- Light mode (`html.lite`) for deviceMemory <= 2, hardwareConcurrency <= 2, both <= 4, or under 25 frames per second in two windows measured after load: no canvas, no grain, no backdrop blur, CSS animations stepped to 24 fps or less, no blur over 20 px.
+- Everything pauses off screen and in background tabs. A device in light mode that also asks for reduced motion shows one still frame.
 - No horizontal scroll from 320 to 2560 px: overflow-x clip on html and body, minmax(0, 1fr) columns, long words wrap. CI checks every main page at 320, 375, 390, 768 and 1280 in Chromium and WebKit.
 
 ## README

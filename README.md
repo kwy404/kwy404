@@ -1,4 +1,4 @@
-<a href="https://kwy404.github.io/kwy404/"><picture><source media="(prefers-color-scheme: dark)" srcset="dark.svg"><img alt="kwy404, Alexandre Kohler, Senior Full Stack Software Engineer in Brusque, Brazil, maker of Voodoo.js, Monsoon and glyphfox, with 247 merged pull requests in 62 organizations" src="light.svg" width="100%"></picture></a>
+<a href="https://kwy404.github.io/kwy404/"><picture><source media="(prefers-color-scheme: dark)" srcset="dark.svg"><img alt="kwy404, Alexandre Kohler, Senior Full Stack Software Engineer in Brusque, Brazil, maker of Voodoo.js, Monsoon and glyphfox, with 253 merged pull requests in 64 organizations" src="light.svg" width="100%"></picture></a>
 
 <p align="center">
 <a href="https://kwy404.github.io/kwy404/"><b>Portfolio</b></a> &nbsp;·&nbsp;
@@ -15,7 +15,7 @@
 
 Senior full stack engineer in Brusque, Brazil, more than 10 years in TypeScript, Node.js, Python, Go and Rust. I make Voodoo.js, Monsoon and glyphfox, and I send fixes upstream to Google, Microsoft, Meta, Apple, Amazon, Mozilla, NVIDIA, Netflix and Cloudflare. Every pull request starts from a failing test and explains the root cause. Founder of Zupte, an event ticketing platform in Brazil. [zupte.com](https://zupte.com)
 
-<a href="https://github.com/kwy404/kwy404/blob/main/MERGED.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/stats-dark.svg"><img src="assets/readme/stats-light.svg" alt="247 merged pull requests in 62 organizations, merges per month and the top organizations" width="100%"></picture></a>
+<a href="https://github.com/kwy404/kwy404/blob/main/MERGED.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/stats-dark.svg"><img src="assets/readme/stats-light.svg" alt="253 merged pull requests in 64 organizations, merges per month and the top organizations" width="100%"></picture></a>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/terminal-dark.svg"><img src="assets/readme/terminal-light.svg" alt="A terminal showing the merged pull request totals, a merged pull request and the main projects" width="100%"></picture>
 
@@ -68,7 +68,7 @@ Libraries, tools and apps I created and maintain, all MIT licensed (valkyr is MI
 ## Open source contributions
 
 
-**247 merged pull requests in 62 organizations.** Every pull request, grouped by organization, is listed in [MERGED.md](https://github.com/kwy404/kwy404/blob/main/MERGED.md).
+**253 merged pull requests in 64 organizations.** Every pull request, grouped by organization, is listed in [MERGED.md](https://github.com/kwy404/kwy404/blob/main/MERGED.md).
 
 <div align="center">
 
@@ -116,7 +116,9 @@ Libraries, tools and apps I created and maintain, all MIT licensed (valkyr is MI
 <a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Akwy404+org%3Aexcalidraw&type=pullrequests"><img src="https://github.com/excalidraw.png?size=80" width="40" height="40" alt="Excalidraw: 1 merged pull request" title="Excalidraw: 1 merged pull request"></a>&nbsp;
 <a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Akwy404+repo%3Amrdoob%2Fthree.js&type=pullrequests"><img src="https://github.com/threejs.png?size=80" width="40" height="40" alt="three.js: 3 merged pull requests" title="three.js: 3 merged pull requests"></a>&nbsp;
 <a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Akwy404+repo%3Achartjs%2FChart.js&type=pullrequests"><img src="https://github.com/chartjs.png?size=80" width="40" height="40" alt="Chart.js: 1 merged pull request" title="Chart.js: 1 merged pull request"></a>&nbsp;
-<a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Akwy404+repo%3Adandavison%2Fdelta&type=pullrequests"><img src="https://github.com/dandavison.png?size=80" width="40" height="40" alt="delta: 1 merged pull request" title="delta: 1 merged pull request"></a>&nbsp;
+<a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Akwy404+repo%3Adandavison%2Fdelta&type=pullrequests"><img src="https://github.com/dandavison.png?size=80" width="40" height="40" alt="delta: 2 merged pull requests" title="delta: 2 merged pull requests"></a>&nbsp;
+<a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Akwy404+repo%3Athedotmack%2Fclaude-mem&type=pullrequests"><img src="https://github.com/thedotmack.png?size=80" width="40" height="40" alt="claude-mem: 3 merged pull requests" title="claude-mem: 3 merged pull requests"></a>&nbsp;
+<a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Akwy404+org%3Anextlevelbuilder&type=pullrequests"><img src="https://github.com/nextlevelbuilder.png?size=80" width="40" height="40" alt="UI UX Pro Max: 2 merged pull requests" title="UI UX Pro Max: 2 merged pull requests"></a>&nbsp;
 <a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Akwy404+repo%3Aniklasf%2Fpython-chess&type=pullrequests"><img src="https://github.com/niklasf.png?size=80" width="40" height="40" alt="python-chess: 1 merged pull request" title="python-chess: 1 merged pull request"></a>&nbsp;
 <a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Akwy404+org%3Amui&type=pullrequests"><img src="https://github.com/mui.png?size=80" width="40" height="40" alt="MUI: 2 merged pull requests" title="MUI: 2 merged pull requests"></a>&nbsp;
 <a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Akwy404+org%3Atwbs&type=pullrequests"><img src="https://github.com/twbs.png?size=80" width="40" height="40" alt="Bootstrap: 1 merged pull request" title="Bootstrap: 1 merged pull request"></a>&nbsp;
@@ -132,7 +134,7 @@ Libraries, tools and apps I created and maintain, all MIT licensed (valkyr is MI
 
 </div>
 
-**Merged pull requests by organization:** Google (40), ByteDance (26), Microsoft (18), Mozilla (11), Apple (11), React (8), Uber (8), Portugol Webstudio (6), Meta (6), GitHub (6), Capital One (6), Amazon Web Services (6), Adobe (5), Cloudflare (5), Netflix (4), Vue (4), three.js (3), NVIDIA (3), Red Hat (3), Tailwind Labs (3), Patroni (3), Salesforce (2), LinkedIn (2), Valve (2), MUI (2), Samsung (2), JetBrains (2), Tencent (2), OpenSSF (2), Automattic (2), Puppeteer (2), FINOS (2), Siemens (2), Slack (2), IBM (2), DiDi (2), Redux (2), lichess-bot (2), JD.com Taro (2), Bluesky (2), h3 (2), Strapi (2), Esri, Auth0, Preact, Discord, Epic Games, Excalidraw, Bootstrap, Shopify, Remix, tRPC, Intel, Disney, Python Poetry, python-chess, delta, Chart.js, Brazilian Utils, Sony, GitHub Linguist and Hugging Face (1 each).
+**Merged pull requests by organization:** Google (40), ByteDance (26), Microsoft (18), Mozilla (11), Apple (11), React (8), Uber (8), Portugol Webstudio (6), Meta (6), GitHub (6), Capital One (6), Amazon Web Services (6), Adobe (5), Cloudflare (5), Netflix (4), Vue (4), three.js (3), NVIDIA (3), Red Hat (3), Tailwind Labs (3), Patroni (3), claude-mem (3), Salesforce (2), LinkedIn (2), Valve (2), MUI (2), Samsung (2), JetBrains (2), Tencent (2), OpenSSF (2), Automattic (2), Puppeteer (2), FINOS (2), Siemens (2), Slack (2), IBM (2), DiDi (2), Redux (2), lichess-bot (2), JD.com Taro (2), Bluesky (2), h3 (2), Strapi (2), delta (2), UI UX Pro Max (2), Esri, Auth0, Preact, Discord, Epic Games, Excalidraw, Bootstrap, Shopify, Remix, tRPC, Intel, Disney, Python Poetry, python-chess, Chart.js, Brazilian Utils, Sony, GitHub Linguist and Hugging Face (1 each).
 
 ### Highlights
 
@@ -147,7 +149,9 @@ Features first, then selected fixes in widely used projects.
 | [google/budoux](https://github.com/google/budoux) | 2k | [feat(py): don't insert separators where the source already has one](https://github.com/google/budoux/pull/1457) |
 | [google/mobly](https://github.com/google/mobly) | 1k | [Support regex selectors in TestRunner.get_full_test_names](https://github.com/google/mobly/pull/1076) |
 | [twbs/bootstrap](https://github.com/twbs/bootstrap) | 175k | [Fix Chips Shift+Click range selection losing its anchor](https://github.com/twbs/bootstrap/pull/42956) |
+| [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | 166k | [fix(design-system): link design-tokens.css relative to the saved deck](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/pull/700) |
 | [excalidraw/excalidraw](https://github.com/excalidraw/excalidraw) | 133k | [fix(editor): embed YouTube live links](https://github.com/excalidraw/excalidraw/pull/12178) |
+| [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | 123k | [fix(opencode): keep whole characters when capping tool output](https://github.com/thedotmack/claude-mem/pull/7523) |
 | [mrdoob/three.js](https://github.com/mrdoob/three.js) | 116k | [Line3: Fix closest point for degenerate segments in `distanceSqToLine3()`](https://github.com/mrdoob/three.js/pull/34673) |
 | [mui/material-ui](https://github.com/mui/material-ui) | 99k | [\[slider\] Fix `disableSwap` when a neighbour thumb is at 0](https://github.com/mui/material-ui/pull/49234) |
 | [tailwindlabs/tailwindcss](https://github.com/tailwindlabs/tailwindcss) | 98k | [Sort breakpoint variants with decimal values numerically](https://github.com/tailwindlabs/tailwindcss/pull/20512) |

@@ -1,6 +1,6 @@
 # All merged pull requests
 
-247 merged pull requests in 62 organizations and community projects, grouped by organization.
+253 merged pull requests in 64 organizations and community projects, grouped by organization.
 
 Back to the [profile](https://github.com/kwy404).
 
@@ -534,13 +534,33 @@ Community project, the official bridge for running chess engines as Lichess bots
 | [lichess-bot-devs/lichess-bot](https://github.com/lichess-bot-devs/lichess-bot)<br><sub>Bridge between Lichess bots and chess engines</sub> | [Fix crash on empty matchmaking opponent_rating_difference](https://github.com/lichess-bot-devs/lichess-bot/pull/1253) |
 | | [Treat a stalemate as a draw in the game result](https://github.com/lichess-bot-devs/lichess-bot/pull/1271) |
 
-### <a href="https://github.com/dandavison/delta"><img src="https://github.com/dandavison.png?size=80" width="20" height="20" align="top" alt=""></a> delta <sub>1</sub>
+### <a href="https://github.com/dandavison/delta"><img src="https://github.com/dandavison.png?size=80" width="20" height="20" align="top" alt=""></a> delta <sub>2</sub>
 
 Community project, the syntax-highlighting pager for git used by many developers.
 
 | Repository | Pull request |
 | --- | --- |
 | [dandavison/delta](https://github.com/dandavison/delta)<br><sub>Syntax-highlighting pager for git, diff, blame and grep output</sub> | [Don't hyperlink the old path of a renamed file](https://github.com/dandavison/delta/pull/2248) |
+| | [Parse blame lines with a blanked boundary commit](https://github.com/dandavison/delta/pull/2247) |
+
+### <a href="https://github.com/thedotmack/claude-mem"><img src="https://github.com/thedotmack.png?size=80" width="20" height="20" align="top" alt=""></a> claude-mem <sub>3</sub>
+
+Community project, persistent memory across coding sessions.
+
+| Repository | Pull request |
+| --- | --- |
+| [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem)<br><sub>Keeps and recalls context between coding sessions</sub> | [fix(opencode): keep whole characters when capping tool output](https://github.com/thedotmack/claude-mem/pull/7523) |
+| | [feat: add QwenCloud preset for the openai-compatible provider](https://github.com/thedotmack/claude-mem/pull/7526) |
+| | [fix(exclusions): match Windows project paths regardless of case](https://github.com/thedotmack/claude-mem/pull/7527) |
+
+### <a href="https://github.com/nextlevelbuilder"><img src="https://github.com/nextlevelbuilder.png?size=80" width="20" height="20" align="top" alt=""></a> UI UX Pro Max <sub>2</sub>
+
+Community project with design guidance for building interfaces.
+
+| Repository | Pull request |
+| --- | --- |
+| [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)<br><sub>Design systems, styles and checks for web and mobile interfaces</sub> | [fix(design-system): skip multi-line block comments in validate-tokens](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/pull/693) |
+| | [fix(design-system): link design-tokens.css relative to the saved deck](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/pull/700) |
 
 ### <a href="https://github.com/niklasf/python-chess"><img src="https://github.com/niklasf.png?size=80" width="20" height="20" align="top" alt=""></a> python-chess <sub>1</sub>
 

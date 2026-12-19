@@ -4,7 +4,6 @@
   var doc = document.documentElement
   var I = {}
   try { I = JSON.parse(document.getElementById('k-i18n').textContent) } catch (e) {}
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
 
   function remember(lang) { try { localStorage.setItem('kwy:lang', lang) } catch (e) {} }
   document.addEventListener('click', function (ev) {
@@ -186,7 +185,7 @@
     var t = ev.target
     if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return
     var q = document.querySelector('[data-slash]')
-    if (q) { ev.preventDefault(); q.focus(); q.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }) }
+    if (q) { ev.preventDefault(); q.focus(); q.scrollIntoView({ block: 'center', behavior: 'smooth' }) }
   })
 
   // header condenses on scroll
@@ -211,18 +210,28 @@
     for (var i = 0; i < orbs.length; i++) orbs[i].style.setProperty('--e', v)
     if (energy > 0.003 || target > 0.003 || listen) raf = requestAnimationFrame(frame)
   }
-  function wake(v) { if (reduce || hidden) return; target = Math.min(1, Math.max(target, v)); if (!raf) raf = requestAnimationFrame(frame) }
+  function wake(v) { if (hidden) return; target = Math.min(1, Math.max(target, v)); if (!raf) raf = requestAnimationFrame(frame) }
   setTimeout(function () { edge && edge.classList.add('is-breathe') }, 2600)
 
-  // low fps in the first second turns on the light mode
-  if (!lite && !reduce) {
-    var n = 0, t0 = performance.now()
-    var probe = function (t) { n++; if (t - t0 < 1000) requestAnimationFrame(probe); else if (n < 40) { lite = true; doc.classList.add('lite') } }
+  // motion is always on; only a weak device (boot.js) or a low frame rate turns on the light mode.
+  // measured after load, over two windows, so a busy start or a background tab is not taken for a weak device
+  function measure(left) {
+    var n = 0, t0 = 0, off = false
+    var probe = function (t) {
+      if (!t0) t0 = t
+      if (hidden) off = true
+      n++
+      if (t - t0 < 1000) return requestAnimationFrame(probe)
+      if (off) return measure(left)
+      if (n >= 25) return
+      if (left) return measure(left - 1)
+      lite = true; doc.classList.add('lite')
+    }
     requestAnimationFrame(probe)
   }
 
   // the hero light follows the pointer
-  if (hero && !reduce) {
+  if (hero) {
     var mx = 0, my = 0, mq = 0
     hero.addEventListener('pointermove', function (ev) {
       mx = ev.clientX; my = ev.clientY
@@ -261,7 +270,7 @@
   document.addEventListener('visibilitychange', function () { hidden = document.hidden; doc.classList.toggle('is-hidden-tab', hidden) })
 
   // reveals, counters; a section entering stirs the light
-  var io = 'IntersectionObserver' in window && !reduce ? new IntersectionObserver(function (list) {
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (list) {
     list.forEach(function (en) {
       if (!en.isIntersecting) return
       en.target.classList.add('is-in')
@@ -278,11 +287,11 @@
   Array.prototype.forEach.call(document.querySelectorAll('.rv, [data-count]'), function (el) {
     if (io) io.observe(el); else el.classList.add('is-in')
   })
-  if (!reduce) setTimeout(function () { wake(0.75) }, 400)
+  setTimeout(function () { wake(0.75) }, 400)
 
   // the terminal types its lines once, the caret keeps blinking
   var term = document.querySelector('[data-term]')
-  if (term && !reduce) {
+  if (term) {
     var lines = Array.prototype.slice.call(term.querySelectorAll('.k-tl'))
     var full = lines.map(function (l) { return l.innerHTML })
     term.classList.add('is-typing')
@@ -327,7 +336,7 @@
     var C = [[255, 255, 255], [207, 227, 255], [216, 205, 255], [255, 216, 198]]
     if ('IntersectionObserver' in window) new IntersectionObserver(function (l) { on = l[0].isIntersecting; if (on) requestAnimationFrame(draw) }).observe(host)
     var draw = function (t) {
-      if (!on || hidden) return
+      if (!on || hidden || lite) return
       requestAnimationFrame(draw)
       if (t - last < 30) return // about 30 fps is plenty for a slow light
       last = t
@@ -357,6 +366,6 @@
     host.classList.add('has-gl')
     requestAnimationFrame(draw)
   }
-  var boot = function () { if (!lite && !reduce) orbs.forEach(function (o) { if (o.classList.contains('k-orb-hero') || o.offsetWidth > 120) startOrb(o) }) }
+  var boot = function () { if (lite) return; measure(1); orbs.forEach(function (o) { if (o.classList.contains('k-orb-hero') || o.offsetWidth > 120) startOrb(o) }) }
   if (document.readyState === 'complete') setTimeout(boot, 1200); else addEventListener('load', function () { setTimeout(boot, 1200) })
 })()
