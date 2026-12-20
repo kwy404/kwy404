@@ -4,10 +4,13 @@
 <a href="https://kwy404.github.io/kwy404/"><b>Portfolio</b></a> &nbsp;·&nbsp;
 <a href="https://kwy404.github.io/kwy404/hire/">Hire me</a> &nbsp;·&nbsp;
 <a href="https://github.com/kwy404/kwy404/blob/main/MERGED.md">Every merged pull request</a> &nbsp;·&nbsp;
+<a href="https://github.com/sponsors/kwy404"><b>Sponsor my work</b></a> &nbsp;·&nbsp;
 <a href="https://zupte.com">Zupte</a> &nbsp;·&nbsp;
 <a href="https://wa.me/5547999500474">WhatsApp</a> &nbsp;·&nbsp;
 <a href="mailto:thekaway404@gmail.com">Email</a>
 </p>
+
+<p align="center"><a href="https://github.com/sponsors/kwy404"><img src="https://img.shields.io/badge/Sponsor-kwy404-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Sponsor kwy404 on GitHub"></a></p>
 
 # Alexandre Kohler
 

@@ -301,6 +301,7 @@ def header(ctx, lang, page, alternates):
     <button class="k-chip-btn" type="button" aria-haspopup="menu" aria-controls="k-lang-menu" :aria-expanded="String(open)" @click="toggle()">{globe}<span>{short}</span><span class="sr-only">, {langl}</span>{chev}</button>
     <ul id="k-lang-menu" class="k-pop" role="menu" aria-label="{langl}" :class="{{'is-open': open}}">{langs}</ul>
    </div>
+   <a class="k-icon-btn" style="display:inline-grid;place-items:center" href="https://github.com/sponsors/kwy404" rel="noopener" aria-label="Sponsor" title="Sponsor"><svg viewBox="0 0 24 24" width="20" height="20" style="fill:#ea4aaa;stroke:none" aria-hidden="true" focusable="false"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.2 0 4 1.2 5.4 3.1 1.4-1.9 3.2-3.1 5.4-3.1 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg></a>
    <a class="k-btn k-btn-sm k-btn-primary k-hide-sm" href="{hire}">{hirel}</a>
   </div>
  </div>
@@ -329,7 +330,7 @@ def footer(ctx, lang):
    </div>
    <div><h2 class="k-foot-h">{fp}</h2><ul>{feats}</ul></div>
    <div><h2 class="k-foot-h">{fo}</h2><ul><li><a href="{merged}">{fm}</a></li><li><a href="{home}#open-source">{oss}</a></li><li><a href="{gh}">{fpro}</a></li></ul></div>
-   <div><h2 class="k-foot-h">{fe}</h2><ul><li><a href="{gh}">GitHub</a></li><li><a href="{npm}">npm</a></li><li><a href="{li}">LinkedIn</a></li><li><a href="mailto:{mail}">{mail}</a></li></ul></div>
+   <div><h2 class="k-foot-h">{fe}</h2><ul><li><a href="{gh}">GitHub</a></li><li><a href="{npm}">npm</a></li><li><a href="https://github.com/sponsors/kwy404" rel="noopener">Sponsor</a></li><li><a href="{li}">LinkedIn</a></li><li><a href="mailto:{mail}">{mail}</a></li></ul></div>
    <div><h2 class="k-foot-h">{fs}</h2><ul>{langs}</ul></div>
   </div>
   <div class="k-foot-bar"><p>&copy; {year} {name}. {lic}</p><a class="k-top" href="#top">{arrow}<span>{top}</span></a></div>
