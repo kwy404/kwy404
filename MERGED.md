@@ -1,6 +1,6 @@
 # All merged pull requests
 
-254 merged pull requests in 65 organizations and community projects, grouped by organization.
+255 merged pull requests in 66 organizations and community projects, grouped by organization.
 
 Back to the [profile](https://github.com/kwy404).
 
@@ -569,6 +569,14 @@ Community project, a terminal coding tool written in Rust.
 | Repository | Pull request |
 | --- | --- |
 | [ultraworkers/claw-code](https://github.com/ultraworkers/claw-code)<br><sub>Terminal coding tool with file, search and shell commands</sub> | [fix(runtime): expand braces in grep_search glob filters](https://github.com/ultraworkers/claw-code/pull/3806) |
+
+### <a href="https://github.com/harry0703/MoneyPrinterTurbo"><img src="https://github.com/harry0703.png?size=80" width="20" height="20" align="top" alt=""></a> MoneyPrinterTurbo <sub>1</sub>
+
+Community project, makes short videos from a topic.
+
+| Repository | Pull request |
+| --- | --- |
+| [harry0703/MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo)<br><sub>Makes short videos from a topic or keyword</sub> | [fix(subtitle): keep vs., e.g. and i.e. in one line with the words after them](https://github.com/harry0703/MoneyPrinterTurbo/pull/1931) |
 
 ### <a href="https://github.com/niklasf/python-chess"><img src="https://github.com/niklasf.png?size=80" width="20" height="20" align="top" alt=""></a> python-chess <sub>1</sub>
 
