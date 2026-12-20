@@ -1,6 +1,6 @@
 # All merged pull requests
 
-258 merged pull requests in 69 organizations and community projects, grouped by organization.
+259 merged pull requests in 69 organizations and community projects, grouped by organization.
 
 Back to the [profile](https://github.com/kwy404).
 
@@ -553,7 +553,7 @@ Community project, persistent memory across coding sessions.
 | | [feat: add QwenCloud preset for the openai-compatible provider](https://github.com/thedotmack/claude-mem/pull/7526) |
 | | [fix(exclusions): match Windows project paths regardless of case](https://github.com/thedotmack/claude-mem/pull/7527) |
 
-### <a href="https://github.com/nextlevelbuilder"><img src="https://github.com/nextlevelbuilder.png?size=80" width="20" height="20" align="top" alt=""></a> UI UX Pro Max <sub>2</sub>
+### <a href="https://github.com/nextlevelbuilder"><img src="https://github.com/nextlevelbuilder.png?size=80" width="20" height="20" align="top" alt=""></a> UI UX Pro Max <sub>3</sub>
 
 Community project with design guidance for building interfaces.
 
@@ -561,6 +561,7 @@ Community project with design guidance for building interfaces.
 | --- | --- |
 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)<br><sub>Design systems, styles and checks for web and mobile interfaces</sub> | [fix(design-system): skip multi-line block comments in validate-tokens](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/pull/693) |
 | | [fix(design-system): link design-tokens.css relative to the saved deck](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/pull/700) |
+| | [fix(design): stop short cip and logo domain keywords matching inside longer words](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/pull/696) |
 
 ### <a href="https://github.com/ultraworkers/claw-code"><img src="https://github.com/ultraworkers.png?size=80" width="20" height="20" align="top" alt=""></a> claw-code <sub>1</sub>
 

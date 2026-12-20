@@ -1,4 +1,4 @@
-<a href="https://kwy404.github.io/kwy404/"><picture><source media="(prefers-color-scheme: dark)" srcset="dark.svg"><img alt="kwy404, Alexandre Kohler, Senior Full Stack Software Engineer in Brusque, Brazil, maker of Voodoo.js, Monsoon and glyphfox, with 258 merged pull requests in 69 organizations" src="light.svg" width="100%"></picture></a>
+<a href="https://kwy404.github.io/kwy404/"><picture><source media="(prefers-color-scheme: dark)" srcset="dark.svg"><img alt="kwy404, Alexandre Kohler, Senior Full Stack Software Engineer in Brusque, Brazil, maker of Voodoo.js, Monsoon and glyphfox, with 259 merged pull requests in 69 organizations" src="light.svg" width="100%"></picture></a>
 
 <p align="center">
 <a href="https://kwy404.github.io/kwy404/"><b>Portfolio</b></a> &nbsp;·&nbsp;
@@ -18,7 +18,7 @@
 
 Senior full stack engineer in Brusque, Brazil, more than 10 years in TypeScript, Node.js, Python, Go and Rust. I make Voodoo.js, Monsoon and glyphfox, and I send fixes upstream to Google, Microsoft, Meta, Apple, Amazon, Mozilla, NVIDIA, Netflix and Cloudflare. Every pull request starts from a failing test and explains the root cause. Founder of Zupte, an event ticketing platform in Brazil. [zupte.com](https://zupte.com)
 
-<a href="https://github.com/kwy404/kwy404/blob/main/MERGED.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/stats-dark.svg"><img src="assets/readme/stats-light.svg" alt="258 merged pull requests in 69 organizations, merges per month and the top organizations" width="100%"></picture></a>
+<a href="https://github.com/kwy404/kwy404/blob/main/MERGED.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/stats-dark.svg"><img src="assets/readme/stats-light.svg" alt="259 merged pull requests in 69 organizations, merges per month and the top organizations" width="100%"></picture></a>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/terminal-dark.svg"><img src="assets/readme/terminal-light.svg" alt="A terminal showing the merged pull request totals, a merged pull request and the main projects" width="100%"></picture>
 
@@ -71,7 +71,7 @@ Libraries, tools and apps I created and maintain, all MIT licensed (valkyr is MI
 ## Open source contributions
 
 
-**258 merged pull requests in 69 organizations.** Every pull request, grouped by organization, is listed in [MERGED.md](https://github.com/kwy404/kwy404/blob/main/MERGED.md).
+**259 merged pull requests in 69 organizations.** Every pull request, grouped by organization, is listed in [MERGED.md](https://github.com/kwy404/kwy404/blob/main/MERGED.md).
 
 <div align="center">
 
@@ -121,7 +121,7 @@ Libraries, tools and apps I created and maintain, all MIT licensed (valkyr is MI
 <a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Akwy404+repo%3Achartjs%2FChart.js&type=pullrequests"><img src="https://github.com/chartjs.png?size=80" width="40" height="40" alt="Chart.js: 1 merged pull request" title="Chart.js: 1 merged pull request"></a>&nbsp;
 <a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Akwy404+repo%3Adandavison%2Fdelta&type=pullrequests"><img src="https://github.com/dandavison.png?size=80" width="40" height="40" alt="delta: 2 merged pull requests" title="delta: 2 merged pull requests"></a>&nbsp;
 <a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Akwy404+repo%3Athedotmack%2Fclaude-mem&type=pullrequests"><img src="https://github.com/thedotmack.png?size=80" width="40" height="40" alt="claude-mem: 3 merged pull requests" title="claude-mem: 3 merged pull requests"></a>&nbsp;
-<a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Akwy404+org%3Anextlevelbuilder&type=pullrequests"><img src="https://github.com/nextlevelbuilder.png?size=80" width="40" height="40" alt="UI UX Pro Max: 2 merged pull requests" title="UI UX Pro Max: 2 merged pull requests"></a>&nbsp;
+<a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Akwy404+org%3Anextlevelbuilder&type=pullrequests"><img src="https://github.com/nextlevelbuilder.png?size=80" width="40" height="40" alt="UI UX Pro Max: 3 merged pull requests" title="UI UX Pro Max: 3 merged pull requests"></a>&nbsp;
 <a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Akwy404+repo%3Aultraworkers%2Fclaw-code&type=pullrequests"><img src="https://github.com/ultraworkers.png?size=80" width="40" height="40" alt="claw-code: 1 merged pull request" title="claw-code: 1 merged pull request"></a>&nbsp;
 <a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Akwy404+repo%3Aharry0703%2FMoneyPrinterTurbo&type=pullrequests"><img src="https://github.com/harry0703.png?size=80" width="40" height="40" alt="MoneyPrinterTurbo: 1 merged pull request" title="MoneyPrinterTurbo: 1 merged pull request"></a>&nbsp;
 <a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Akwy404+repo%3Acareer-ops-hq%2Fcareer-ops&type=pullrequests"><img src="https://github.com/career-ops-hq.png?size=80" width="40" height="40" alt="career-ops: 1 merged pull request" title="career-ops: 1 merged pull request"></a>&nbsp;
@@ -142,7 +142,7 @@ Libraries, tools and apps I created and maintain, all MIT licensed (valkyr is MI
 
 </div>
 
-**Merged pull requests by organization:** Google (40), ByteDance (26), Microsoft (18), Mozilla (11), Apple (11), React (8), Uber (8), Portugol Webstudio (6), Meta (6), GitHub (6), Capital One (6), Amazon Web Services (6), Adobe (5), Cloudflare (5), Netflix (4), Vue (4), three.js (3), NVIDIA (3), Red Hat (3), Tailwind Labs (3), Patroni (3), claude-mem (3), Salesforce (2), LinkedIn (2), Valve (2), MUI (2), Samsung (2), JetBrains (2), Tencent (2), OpenSSF (2), Automattic (2), Puppeteer (2), FINOS (2), Siemens (2), Slack (2), IBM (2), DiDi (2), Redux (2), lichess-bot (2), JD.com Taro (2), Bluesky (2), h3 (2), Strapi (2), delta (2), UI UX Pro Max (2), Esri, Auth0, Preact, Discord, Epic Games, Excalidraw, Bootstrap, Shopify, Remix, tRPC, Intel, Disney, Python Poetry, python-chess, Chart.js, Brazilian Utils, Sony, GitHub Linguist, Hugging Face, claw-code, MoneyPrinterTurbo, career-ops, ruanyf/weekly and ECC (1 each).
+**Merged pull requests by organization:** Google (40), ByteDance (26), Microsoft (18), Mozilla (11), Apple (11), React (8), Uber (8), Portugol Webstudio (6), Meta (6), GitHub (6), Capital One (6), Amazon Web Services (6), Adobe (5), Cloudflare (5), Netflix (4), Vue (4), three.js (3), NVIDIA (3), Red Hat (3), Tailwind Labs (3), Patroni (3), claude-mem (3), UI UX Pro Max (3), Salesforce (2), LinkedIn (2), Valve (2), MUI (2), Samsung (2), JetBrains (2), Tencent (2), OpenSSF (2), Automattic (2), Puppeteer (2), FINOS (2), Siemens (2), Slack (2), IBM (2), DiDi (2), Redux (2), lichess-bot (2), JD.com Taro (2), Bluesky (2), h3 (2), Strapi (2), delta (2), Esri, Auth0, Preact, Discord, Epic Games, Excalidraw, Bootstrap, Shopify, Remix, tRPC, Intel, Disney, Python Poetry, python-chess, Chart.js, Brazilian Utils, Sony, GitHub Linguist, Hugging Face, claw-code, MoneyPrinterTurbo, career-ops, ruanyf/weekly and ECC (1 each).
 
 ### Highlights
 
