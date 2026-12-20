@@ -1,6 +1,6 @@
 # All merged pull requests
 
-253 merged pull requests in 64 organizations and community projects, grouped by organization.
+254 merged pull requests in 65 organizations and community projects, grouped by organization.
 
 Back to the [profile](https://github.com/kwy404).
 
@@ -561,6 +561,14 @@ Community project with design guidance for building interfaces.
 | --- | --- |
 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)<br><sub>Design systems, styles and checks for web and mobile interfaces</sub> | [fix(design-system): skip multi-line block comments in validate-tokens](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/pull/693) |
 | | [fix(design-system): link design-tokens.css relative to the saved deck](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/pull/700) |
+
+### <a href="https://github.com/ultraworkers/claw-code"><img src="https://github.com/ultraworkers.png?size=80" width="20" height="20" align="top" alt=""></a> claw-code <sub>1</sub>
+
+Community project, a terminal coding tool written in Rust.
+
+| Repository | Pull request |
+| --- | --- |
+| [ultraworkers/claw-code](https://github.com/ultraworkers/claw-code)<br><sub>Terminal coding tool with file, search and shell commands</sub> | [fix(runtime): expand braces in grep_search glob filters](https://github.com/ultraworkers/claw-code/pull/3806) |
 
 ### <a href="https://github.com/niklasf/python-chess"><img src="https://github.com/niklasf.png?size=80" width="20" height="20" align="top" alt=""></a> python-chess <sub>1</sub>
 
