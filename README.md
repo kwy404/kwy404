@@ -1,4 +1,4 @@
-<a href="https://kwy404.github.io/kwy404/"><picture><source media="(prefers-color-scheme: dark)" srcset="dark.svg"><img alt="kwy404, Alexandre Kohler, Senior Full Stack Software Engineer in Brusque, Brazil, maker of Voodoo.js, Monsoon and glyphfox, with 255 merged pull requests in 66 organizations" src="light.svg" width="100%"></picture></a>
+<a href="https://kwy404.github.io/kwy404/"><picture><source media="(prefers-color-scheme: dark)" srcset="dark.svg"><img alt="kwy404, Alexandre Kohler, Senior Full Stack Software Engineer in Brusque, Brazil, maker of Voodoo.js, Monsoon and glyphfox, with 256 merged pull requests in 67 organizations" src="light.svg" width="100%"></picture></a>
 
 <p align="center">
 <a href="https://kwy404.github.io/kwy404/"><b>Portfolio</b></a> &nbsp;·&nbsp;
@@ -18,7 +18,7 @@
 
 Senior full stack engineer in Brusque, Brazil, more than 10 years in TypeScript, Node.js, Python, Go and Rust. I make Voodoo.js, Monsoon and glyphfox, and I send fixes upstream to Google, Microsoft, Meta, Apple, Amazon, Mozilla, NVIDIA, Netflix and Cloudflare. Every pull request starts from a failing test and explains the root cause. Founder of Zupte, an event ticketing platform in Brazil. [zupte.com](https://zupte.com)
 
-<a href="https://github.com/kwy404/kwy404/blob/main/MERGED.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/stats-dark.svg"><img src="assets/readme/stats-light.svg" alt="255 merged pull requests in 66 organizations, merges per month and the top organizations" width="100%"></picture></a>
+<a href="https://github.com/kwy404/kwy404/blob/main/MERGED.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/stats-dark.svg"><img src="assets/readme/stats-light.svg" alt="256 merged pull requests in 67 organizations, merges per month and the top organizations" width="100%"></picture></a>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/terminal-dark.svg"><img src="assets/readme/terminal-light.svg" alt="A terminal showing the merged pull request totals, a merged pull request and the main projects" width="100%"></picture>
 
@@ -71,7 +71,7 @@ Libraries, tools and apps I created and maintain, all MIT licensed (valkyr is MI
 ## Open source contributions
 
 
-**255 merged pull requests in 66 organizations.** Every pull request, grouped by organization, is listed in [MERGED.md](https://github.com/kwy404/kwy404/blob/main/MERGED.md).
+**256 merged pull requests in 67 organizations.** Every pull request, grouped by organization, is listed in [MERGED.md](https://github.com/kwy404/kwy404/blob/main/MERGED.md).
 
 <div align="center">
 
@@ -124,6 +124,7 @@ Libraries, tools and apps I created and maintain, all MIT licensed (valkyr is MI
 <a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Akwy404+org%3Anextlevelbuilder&type=pullrequests"><img src="https://github.com/nextlevelbuilder.png?size=80" width="40" height="40" alt="UI UX Pro Max: 2 merged pull requests" title="UI UX Pro Max: 2 merged pull requests"></a>&nbsp;
 <a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Akwy404+repo%3Aultraworkers%2Fclaw-code&type=pullrequests"><img src="https://github.com/ultraworkers.png?size=80" width="40" height="40" alt="claw-code: 1 merged pull request" title="claw-code: 1 merged pull request"></a>&nbsp;
 <a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Akwy404+repo%3Aharry0703%2FMoneyPrinterTurbo&type=pullrequests"><img src="https://github.com/harry0703.png?size=80" width="40" height="40" alt="MoneyPrinterTurbo: 1 merged pull request" title="MoneyPrinterTurbo: 1 merged pull request"></a>&nbsp;
+<a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Akwy404+repo%3Acareer-ops-hq%2Fcareer-ops&type=pullrequests"><img src="https://github.com/career-ops-hq.png?size=80" width="40" height="40" alt="career-ops: 1 merged pull request" title="career-ops: 1 merged pull request"></a>&nbsp;
 <a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Akwy404+repo%3Aniklasf%2Fpython-chess&type=pullrequests"><img src="https://github.com/niklasf.png?size=80" width="40" height="40" alt="python-chess: 1 merged pull request" title="python-chess: 1 merged pull request"></a>&nbsp;
 <a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Akwy404+org%3Amui&type=pullrequests"><img src="https://github.com/mui.png?size=80" width="40" height="40" alt="MUI: 2 merged pull requests" title="MUI: 2 merged pull requests"></a>&nbsp;
 <a href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3Akwy404+org%3Atwbs&type=pullrequests"><img src="https://github.com/twbs.png?size=80" width="40" height="40" alt="Bootstrap: 1 merged pull request" title="Bootstrap: 1 merged pull request"></a>&nbsp;
@@ -139,7 +140,7 @@ Libraries, tools and apps I created and maintain, all MIT licensed (valkyr is MI
 
 </div>
 
-**Merged pull requests by organization:** Google (40), ByteDance (26), Microsoft (18), Mozilla (11), Apple (11), React (8), Uber (8), Portugol Webstudio (6), Meta (6), GitHub (6), Capital One (6), Amazon Web Services (6), Adobe (5), Cloudflare (5), Netflix (4), Vue (4), three.js (3), NVIDIA (3), Red Hat (3), Tailwind Labs (3), Patroni (3), claude-mem (3), Salesforce (2), LinkedIn (2), Valve (2), MUI (2), Samsung (2), JetBrains (2), Tencent (2), OpenSSF (2), Automattic (2), Puppeteer (2), FINOS (2), Siemens (2), Slack (2), IBM (2), DiDi (2), Redux (2), lichess-bot (2), JD.com Taro (2), Bluesky (2), h3 (2), Strapi (2), delta (2), UI UX Pro Max (2), Esri, Auth0, Preact, Discord, Epic Games, Excalidraw, Bootstrap, Shopify, Remix, tRPC, Intel, Disney, Python Poetry, python-chess, Chart.js, Brazilian Utils, Sony, GitHub Linguist, Hugging Face, claw-code and MoneyPrinterTurbo (1 each).
+**Merged pull requests by organization:** Google (40), ByteDance (26), Microsoft (18), Mozilla (11), Apple (11), React (8), Uber (8), Portugol Webstudio (6), Meta (6), GitHub (6), Capital One (6), Amazon Web Services (6), Adobe (5), Cloudflare (5), Netflix (4), Vue (4), three.js (3), NVIDIA (3), Red Hat (3), Tailwind Labs (3), Patroni (3), claude-mem (3), Salesforce (2), LinkedIn (2), Valve (2), MUI (2), Samsung (2), JetBrains (2), Tencent (2), OpenSSF (2), Automattic (2), Puppeteer (2), FINOS (2), Siemens (2), Slack (2), IBM (2), DiDi (2), Redux (2), lichess-bot (2), JD.com Taro (2), Bluesky (2), h3 (2), Strapi (2), delta (2), UI UX Pro Max (2), Esri, Auth0, Preact, Discord, Epic Games, Excalidraw, Bootstrap, Shopify, Remix, tRPC, Intel, Disney, Python Poetry, python-chess, Chart.js, Brazilian Utils, Sony, GitHub Linguist, Hugging Face, claw-code, MoneyPrinterTurbo and career-ops (1 each).
 
 ### Highlights
 
@@ -163,6 +164,7 @@ Features first, then selected fixes in widely used projects.
 | [mui/material-ui](https://github.com/mui/material-ui) | 99k | [\[slider\] Fix `disableSwap` when a neighbour thumb is at 0](https://github.com/mui/material-ui/pull/49234) |
 | [tailwindlabs/tailwindcss](https://github.com/tailwindlabs/tailwindcss) | 98k | [Sort breakpoint variants with decimal values numerically](https://github.com/tailwindlabs/tailwindcss/pull/20512) |
 | [puppeteer/puppeteer](https://github.com/puppeteer/puppeteer) | 96k | [fix: remove injected scripts when clearing custom query handlers](https://github.com/puppeteer/puppeteer/pull/15507) |
+| [career-ops-hq/career-ops](https://github.com/career-ops-hq/career-ops) | 89k | [fix(weekly-digest): keep a company's gaps under sub-headings and match its whole name](https://github.com/career-ops-hq/career-ops/pull/9576) |
 | [chartjs/Chart.js](https://github.com/chartjs/Chart.js) | 68k | [Fix resize update mode being an array when resizeDelay is set](https://github.com/chartjs/Chart.js/pull/12323) |
 | [vuejs/core](https://github.com/vuejs/core) | 54k | [fix(compat): expose _setupProxy for Vue 2.7 compiled script setup](https://github.com/vuejs/core/pull/15618) |
 | [python-poetry/poetry](https://github.com/python-poetry/poetry) | 34k | [fix: do not fail when uninstalling a path dependency whose source is gone](https://github.com/python-poetry/poetry/pull/11093) |

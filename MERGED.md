@@ -1,6 +1,6 @@
 # All merged pull requests
 
-255 merged pull requests in 66 organizations and community projects, grouped by organization.
+256 merged pull requests in 67 organizations and community projects, grouped by organization.
 
 Back to the [profile](https://github.com/kwy404).
 
@@ -577,6 +577,14 @@ Community project, makes short videos from a topic.
 | Repository | Pull request |
 | --- | --- |
 | [harry0703/MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo)<br><sub>Makes short videos from a topic or keyword</sub> | [fix(subtitle): keep vs., e.g. and i.e. in one line with the words after them](https://github.com/harry0703/MoneyPrinterTurbo/pull/1931) |
+
+### <a href="https://github.com/career-ops-hq/career-ops"><img src="https://github.com/career-ops-hq.png?size=80" width="20" height="20" align="top" alt=""></a> career-ops <sub>1</sub>
+
+Community project, a popular open source job search tool.
+
+| Repository | Pull request |
+| --- | --- |
+| [career-ops-hq/career-ops](https://github.com/career-ops-hq/career-ops)<br><sub>Job search tool that scores openings against a CV, tailors resumes and tracks applications</sub> | [fix(weekly-digest): keep a company's gaps under sub-headings and match its whole name](https://github.com/career-ops-hq/career-ops/pull/9576) |
 
 ### <a href="https://github.com/niklasf/python-chess"><img src="https://github.com/niklasf.png?size=80" width="20" height="20" align="top" alt=""></a> python-chess <sub>1</sub>
 
