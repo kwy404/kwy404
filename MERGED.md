@@ -1,6 +1,6 @@
 # All merged pull requests
 
-256 merged pull requests in 67 organizations and community projects, grouped by organization.
+257 merged pull requests in 68 organizations and community projects, grouped by organization.
 
 Back to the [profile](https://github.com/kwy404).
 
@@ -585,6 +585,14 @@ Community project, a popular open source job search tool.
 | Repository | Pull request |
 | --- | --- |
 | [career-ops-hq/career-ops](https://github.com/career-ops-hq/career-ops)<br><sub>Job search tool that scores openings against a CV, tailors resumes and tracks applications</sub> | [fix(weekly-digest): keep a company's gaps under sub-headings and match its whole name](https://github.com/career-ops-hq/career-ops/pull/9576) |
+
+### <a href="https://github.com/ruanyf/weekly"><img src="https://github.com/ruanyf.png?size=80" width="20" height="20" align="top" alt=""></a> ruanyf/weekly <sub>1</sub>
+
+Community project, a weekly technology newsletter in Chinese.
+
+| Repository | Pull request |
+| --- | --- |
+| [ruanyf/weekly](https://github.com/ruanyf/weekly)<br><sub>Weekly technology newsletter in Chinese, published every Friday</sub> | [fix(issue-424): 修正宇宙诞生时间](https://github.com/ruanyf/weekly/pull/15431) |
 
 ### <a href="https://github.com/niklasf/python-chess"><img src="https://github.com/niklasf.png?size=80" width="20" height="20" align="top" alt=""></a> python-chess <sub>1</sub>
 
