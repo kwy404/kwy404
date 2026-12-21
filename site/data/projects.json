@@ -249,6 +249,38 @@
       }
     },
     {
+      "slug": "how-to-get-merged",
+      "name": "how-to-get-merged",
+      "category": "tools",
+      "logo": "assets/logos/how-to-get-merged.svg",
+      "repo": "kwy404/how-to-get-merged",
+      "site": "https://kwy404.github.io/how-to-get-merged/",
+      "tags": [
+        "Guide",
+        "Open source",
+        "Pull requests",
+        "Five languages"
+      ],
+      "i18n": {
+        "en": {
+          "tagline": "How to get a pull request merged",
+          "description": "A practical guide in ten short chapters, with a checklist, templates and 18 case studies of real merged pull requests. In English, Portuguese, Spanish, Japanese and Chinese."
+        },
+        "pt": {
+          "tagline": "Como ter um pull request aceito",
+          "description": "Um guia prático em dez capítulos curtos, com checklist, modelos e 18 estudos de caso de pull requests reais que foram aceitos. Em inglês, português, espanhol, japonês e chinês."
+        },
+        "es": {
+          "tagline": "Cómo lograr que acepten tu pull request",
+          "description": "Una guía práctica en diez capítulos cortos, con checklist, plantillas y 18 casos de estudio de pull requests reales aceptados. En inglés, portugués, español, japonés y chino."
+        },
+        "ja": {
+          "tagline": "プルリクエストをマージしてもらう方法",
+          "description": "10 の短い章からなる実践ガイド。チェックリスト、テンプレート、実際にマージされたプルリクエスト 18 件の事例付き。英語、ポルトガル語、スペイン語、日本語、中国語で読めます。"
+        }
+      }
+    },
+    {
       "slug": "hivedesk",
       "name": "hivedesk",
       "category": "apps",
