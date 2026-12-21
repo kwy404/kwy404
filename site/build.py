@@ -728,8 +728,15 @@ def build_what(ctx):
     """The personal /what/ page. Its text and pictures come from WHAT.md; it stays out of search results."""
     P = ctx['profile']
     icons = {'door': 'eye', 'window': 'app-window', 'stars': 'heart', 'tree': 'git-merge', 'blame': 'code', 'light': 'users'}
+    # the age is computed: each build refreshes WHAT.md, and the page itself recomputes it for the reader
+    src = os.path.join(ROOT, 'WHAT.md')
+    today = date.today()
+    age = today.year - 1999 - (today.month < 7)
+    text = re.sub(r'Brasileiro, \d+ anos', 'Brasileiro, %d anos' % age, read(src))
+    with open(src, 'w', encoding='utf-8', newline='\n') as f:
+        f.write(text)
     scenes, end = [], ''
-    for block in read(os.path.join(ROOT, 'WHAT.md')).split('\n\n')[1:]:
+    for block in text.split('\n\n')[1:]:
         block = block.strip()
         m = re.match(r'<img src="assets/what/([a-z]+)\.svg" alt="([^"]*)"', block)
         if m:
@@ -747,6 +754,8 @@ def build_what(ctx):
     doc = page(ctx, 'pt', '/what | kwy404', 'Uma página pessoal de kwy404, para quem foi fuçar.', 'what/', [(l, url_for(l)) for l in LANGS], body, [], 'what')
     doc = re.sub(r'<link rel="alternate" hreflang[^>]*>\n', '', doc)
     doc = doc.replace('content="index,follow,max-image-preview:large"', 'content="noindex,follow"')
+    doc = doc.replace('Brasileiro, %d anos' % age, 'Brasileiro, <span id="age">%d</span> anos' % age)
+    doc = doc.replace('</body>', '<script>(function(){var d=new Date();document.getElementById("age").textContent=d.getFullYear()-1999-(d.getMonth()<6?1:0)})()</script>\n</body>')
     write('what/index.html', doc)
 
 

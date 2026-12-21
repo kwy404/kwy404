@@ -8,7 +8,7 @@ Você abriu. Então aqui não tem currículo, não tem número, não tem pose. S
 
 <img src="assets/what/window.svg" alt="Um prédio à noite com uma única janela acesa" width="100%">
 
-Eu sou o kwy404. Brasileiro, 25 anos.
+Eu sou o kwy404. Brasileiro, 27 anos.
 
 Passei quase a vida inteira sozinho. Muita gente conhece o meu código. Pouca gente me conhece.
 
