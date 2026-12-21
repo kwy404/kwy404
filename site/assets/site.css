@@ -418,3 +418,15 @@ code{font-family:var(--mono);font-size:.92em}
 @media (prefers-reduced-motion:reduce){.lite *,.lite *::before,.lite *::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}
 .lite .k-edge{opacity:.75}.lite.js .k-h1 .w,.lite.js .rv{opacity:1;transform:none;filter:none}.lite .k-caret{opacity:1}}
 @media print{.k-edge,.k-head,.k-orb,.k-body::after{display:none}}
+
+/* /what: the personal page */
+.k-what{max-width:860px;padding-top:120px;padding-bottom:96px}
+.k-what-s{margin-top:56px}
+.k-what-s img{width:100%;height:auto;border-radius:16px}
+.k-what-t{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;margin-top:24px}
+.k-what-i{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--hair2);border-radius:50%;color:var(--ice)}
+.k-what-t p{font-size:clamp(18px,2.4vw,22px);line-height:1.6;color:var(--fg)}
+.k-what-t p+p{margin-top:16px}
+.k-what-t code{font-family:var(--mono);font-size:.9em;color:var(--ice)}
+.k-what-end{margin:56px 0 0 60px;font:500 18px var(--mono);color:var(--mut)}
+.k-foot-what{font-family:var(--mono);display:inline-flex;align-items:center;min-height:44px}

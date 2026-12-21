@@ -333,9 +333,9 @@ def footer(ctx, lang):
    <div><h2 class="k-foot-h">{fe}</h2><ul><li><a href="{gh}">GitHub</a></li><li><a href="{npm}">npm</a></li><li><a href="https://github.com/sponsors/kwy404" rel="noopener">Sponsor</a></li><li><a href="{li}">LinkedIn</a></li><li><a href="mailto:{mail}">{mail}</a></li></ul></div>
    <div><h2 class="k-foot-h">{fs}</h2><ul>{langs}</ul></div>
   </div>
-  <div class="k-foot-bar"><p>&copy; {year} {name}. {lic}</p><a class="k-top" href="#top">{arrow}<span>{top}</span></a></div>
+  <div class="k-foot-bar"><p>&copy; {year} {name}. {lic}</p><a class="k-foot-what" href="{base}what/">/what</a><a class="k-top" href="#top">{arrow}<span>{top}</span></a></div>
  </div>
-</footer>'''.format(home=home, mark=ctx['mark'], tagline=e(F['tagline']), built=built, fp=e(F['projects']), feats=feats,
+</footer>'''.format(base=P['base_path'], home=home, mark=ctx['mark'], tagline=e(F['tagline']), built=built, fp=e(F['projects']), feats=feats,
                     fo=e(F['oss']), merged=P['merged_md'], fm=e(F['merged']), oss=e(T['nav']['oss']), gh=P['github'],
                     fpro=e(F['profile']), fe=e(F['elsewhere']), npm=P['npm'], li=P['linkedin'], mail=P['email'],
                     fs=e(F['site']), langs=langs, year=date.today().year, name=e(P['name']), lic=e(F['license']),
@@ -724,6 +724,32 @@ def build_404(ctx):
     write('404.html', html_)
 
 
+def build_what(ctx):
+    """The personal /what/ page. Its text and pictures come from WHAT.md; it stays out of search results."""
+    P = ctx['profile']
+    icons = {'door': 'eye', 'window': 'app-window', 'stars': 'heart', 'tree': 'git-merge', 'blame': 'code', 'light': 'users'}
+    scenes, end = [], ''
+    for block in read(os.path.join(ROOT, 'WHAT.md')).split('\n\n')[1:]:
+        block = block.strip()
+        m = re.match(r'<img src="assets/what/([a-z]+)\.svg" alt="([^"]*)"', block)
+        if m:
+            scenes.append([m.group(1), m.group(2), []])
+        elif block.startswith('**'):
+            end = block.strip('*')
+        elif block:
+            scenes[-1][2].append(md_inline(block))
+    out = []
+    for name, alt, paras in scenes:
+        write('assets/what/%s.svg' % name, read(os.path.join(ROOT, 'assets', 'what', name + '.svg')))
+        out.append('<section class="k-what-s rv"><img src="%sassets/what/%s.svg" alt="%s" width="1200" height="420"%s><div class="k-what-t"><span class="k-what-i">%s</span><div>%s</div></div></section>' % (
+            P['base_path'], name, e(alt), '' if name == 'door' else ' loading="lazy"', icon(icons.get(name, 'heart')), ''.join('<p>%s</p>' % x for x in paras)))
+    body = '<article class="k-wrap k-what"><h1 class="k-h1 k-h1-sub">/what</h1>%s<p class="k-what-end">%s</p></article>' % (''.join(out), e(end))
+    doc = page(ctx, 'pt', '/what | kwy404', 'Uma página pessoal de kwy404, para quem foi fuçar.', 'what/', [(l, url_for(l)) for l in LANGS], body, [], 'what')
+    doc = re.sub(r'<link rel="alternate" hreflang[^>]*>\n', '', doc)
+    doc = doc.replace('content="index,follow,max-image-preview:large"', 'content="noindex,follow"')
+    write('what/index.html', doc)
+
+
 def build_redirects(ctx):
     """Old addresses (per organization pages of the previous site) keep working: they forward to the new section."""
     P = ctx['profile']
@@ -997,6 +1023,7 @@ def main():
         build_home(ctx, lang)
         build_hire(ctx, lang)
     build_404(ctx)
+    build_what(ctx)
     n_redirects = build_redirects(ctx)
     build_meta_files(ctx)
     n_og = build_og(ctx)
