@@ -14,7 +14,9 @@ Passei quase a vida inteira sozinho. Muita gente conhece o meu código. Pouca ge
 
 <img src="assets/what/stars.svg" alt="Duas estrelas brilhando acima de uma linha de batimento que continua" width="100%">
 
-Perdi um amigo aos 16. Perdi um primo aos 23, de ataque cardíaco. E eu tive um AVC.
+Perdi um amigo aos 16. Perdi um primo aos 23, de ataque cardíaco.
+
+E aos 25, quem teve um AVC fui eu.
 
 Depois disso, uma pergunta não saiu mais da minha cabeça: se eu partir do nada, o que fica?
 
